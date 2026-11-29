@@ -31,6 +31,10 @@
     "width": 308,
     "height": 92
   },
+  "/images/icons/arsya-att-icon.svg": {
+    "width": 24,
+    "height": 24
+  },
   "/images/icons/iitmz-crest.webp": {
     "width": 64,
     "height": 64
@@ -59,9 +63,17 @@
     "width": 1600,
     "height": 900
   },
+  "/images/news/arsya-tech-journal-att.webp": {
+    "width": 2544,
+    "height": 1144
+  },
   "/images/news/cara-fm-dli-spotlight.webp": {
     "width": 1200,
     "height": 1696
+  },
+  "/images/news/cara-fm-pmlr-vol302.webp": {
+    "width": 1024,
+    "height": 892
   },
   "/images/news/cara-fm-poster-dli2025.webp": {
     "width": 990,
@@ -143,6 +155,10 @@
     "width": 1080,
     "height": 1080
   },
+  "/images/news/ifac-agricontrol-2027.webp": {
+    "width": 1280,
+    "height": 720
+  },
   "/images/news/iit-join-oct2024.webp": {
     "width": 1219,
     "height": 1214
@@ -170,6 +186,10 @@
   "/images/news/wsai-talk-sept2025.webp": {
     "width": 1600,
     "height": 1200
+  },
+  "/images/news/zrcp-5th-conference-2026.webp": {
+    "width": 1080,
+    "height": 1350
   },
   "/images/og-innocent-nyalala.png": {
     "width": 1200,

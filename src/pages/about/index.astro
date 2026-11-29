@@ -37,6 +37,11 @@ const aboutSchema = {
   description="Biography, faculty appointments at IIT Madras Zanzibar and Egerton University, research training, awards, and editorial roles of Innocent Nyalala."
   canonical="https://inyalala.github.io/about/"
   ogType="profile"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/about/' },
+    { hreflang: 'sw', href: 'https://inyalala.github.io/sw/about/' },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/about/' }
+  ]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />

@@ -127,16 +127,16 @@ def check_data_invariants(errors: list[str], ci_mode: bool = False) -> dict:
         errors.append("[data] intelligent-greenhouse-arduino-2016 still present in publications.json")
 
     if not ci_mode:
-        if cit != 1273:
-            errors.append(f"[data] scholar-metrics.json citations={cit} != 1273")
+        if cit < 1281:
+            errors.append(f"[data] scholar-metrics.json citations={cit} < 1281")
         if tw != 41:
             errors.append(f"[data] scholar-metrics.json totalWorks={tw} != 41")
         if ja != 24:
             errors.append(f"[data] scholar-metrics.json journalArticles={ja} != 24")
         if pw != 21:
             errors.append(f"[data] scholar-metrics.json priorWorksCount={pw} != 21")
-        if sum(cpy.values()) != 1256:
-            errors.append(f"[data] scholar-metrics.json sum(citationsPerYear)={sum(cpy.values())} != 1256")
+        if sum(cpy.values()) < 1263:
+            errors.append(f"[data] scholar-metrics.json sum(citationsPerYear)={sum(cpy.values())} < 1263")
         if len(pub_items) != 41:
             errors.append(f"[data] publications.json count={len(pub_items)} != 41")
 

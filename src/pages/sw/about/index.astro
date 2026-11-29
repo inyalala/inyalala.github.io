@@ -1,0 +1,527 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MonographRail from '../../../components/MonographRail.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { PROFILE } from '../../../data/profile';
+import metrics from '../../../data/scholar-metrics.json';
+import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+
+const pageUrl = 'https://inyalala.github.io/sw/about/';
+
+const appointmentsSw = [
+  {
+    period: 'Oktoba 2024 - Sasa',
+    current: true,
+    role: 'Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba',
+    institution: 'Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar',
+    location: 'Zanzibar, Tanzania'
+  },
+  {
+    period: 'Oktoba 2024 - Sasa',
+    current: true,
+    role: 'Mwanzilishi na Mkuu wa Utafiti (PI), Maabara ya SAAIL',
+    institution: 'Chuo Kikuu cha IIT Madras Zanzibar',
+    location: 'Zanzibar, Tanzania'
+  },
+  {
+    period: '2024 - Sasa',
+    current: true,
+    role: 'Mtafiti Shirikishi',
+    institution: 'Kituo cha Wadhwani cha Sayansi ya Data na Akili Mnemba (WSAI), IIT Madras',
+    location: 'Chennai, India'
+  },
+  {
+    period: 'Aprili 2022 - Desemba 2024',
+    current: false,
+    role: 'Mhadhiri wa Muda, Idara ya Sayansi ya Kompyuta',
+    institution: 'Chuo Kikuu cha Egerton',
+    location: 'Nakuru, Kenya'
+  }
+];
+
+const educationSw = [
+  {
+    institution: 'Chuo Kikuu cha Kilimo cha Nanjing',
+    location: 'Nanjing, China',
+    period: 'Septemba 2017 - Desemba 2023',
+    degree: 'Shahada ya Uzamivu (Ph.D.) katika Uhandisi: Umeme wa Kilimo na Uotomatiki',
+    thesis: 'Mbinu ya Kukadiria Ujazo wa Mazao ya Kilimo kwa Kutumia Picha za Kina na Ujifunzaji Mashine',
+    supervisors: 'Prof. Chen Kunjie',
+    detail: 'Ufadhili wa Masomo wa Serikali ya China (CSC). Utafiti wa kompyuta ya kuona (2-D), vihisi vya kina, ujenzi wa mawingu ya nukta (3-D), na modeli za ubashiri kwa nyanya, mayai, na ufugaji.'
+  },
+  {
+    institution: 'Chuo Kikuu cha Kilimo cha Nanjing',
+    location: 'Nanjing, China',
+    period: 'Septemba 2013 - Julai 2016',
+    degree: 'Shahada ya Uzamili (M.Sc.) katika Uhandisi: Sayansi ya Kompyuta na Teknolojia',
+    thesis: 'Mfumo Mahiri wa Kudhibiti na Kufuatilia Mazingira ya Nyumba ya Kioo kwa Kutumia Arduino',
+    supervisors: 'Prof. Bai Zhentian na Prof. Xu Huanliang',
+    detail: 'Ufadhili wa Masomo wa Serikali ya China (CSC). Vifaa vya maunzi ya vihisi mbalimbali na udhibiti wa kiotomatiki wa halijoto na unyevu kwenye nyumba za kioo.'
+  }
+];
+
+const awardsSw = [
+  {
+    year: '2026 - 2027',
+    title: 'Mjumbe wa Kamati ya Kimataifa ya Programu, Kongamano la IFAC la Roboti za Kilimo na Uotomatiki (Agri-Control 2027)',
+    detail: 'Kushiriki katika kamati ya kitaaluma kukagua makala za kongamano la kwanza la kimataifa linalofadhiliwa na IFAC (23-24 Septemba 2027, Wageningen, Uholanzi).'
+  },
+  {
+    year: '2026 - Sasa',
+    title: 'Mjumbe wa Bodi ya Uhariri na Mhariri wa Sehemu, Jarida la Arsya Tech (ATT)',
+    detail: 'Kusimamia mapitio ya rika kwa makala za uotomatiki wa kilimo, roboti, IoT, na teknolojia ya usindikaji wa chakula (PT Arsya Rahmani Kreatif).'
+  },
+  {
+    year: '2026',
+    title: 'Tuzo ya Bango Bora, Deep Learning Indaba 2026 (Lagos, Nigeria)',
+    detail: 'Kazi ya DGS-Bench ilitunukiwa bango bora kati ya makala 114 zilizowasilishwa (18 zilikubaliwa).'
+  },
+  {
+    year: '2026',
+    title: 'Ruzuku ya Utafiti ya Awali (ERP 2026-27), IC&SR, IIT Madras',
+    detail: 'Rupia laki 9.35 kwa mradi wa CashewAI wa ufuatiliaji wa mikorosho ya wakulima wadogo Tanzania (Ago 2026 - Jul 2027).'
+  },
+  {
+    year: '2026',
+    title: 'Ruzuku ya Safari ya AI4EAC / Kongamano la 4 la EAC STI ($980)',
+    detail: 'Ufadhili wa ushindani kuwasilisha utafiti wa ZSTC-Clove-V1 huko Kigali, Rwanda.'
+  },
+  {
+    year: '2025',
+    title: 'Tuzo ya Bango Bora, Deep Learning Indaba 2025 (Kigali, Rwanda)',
+    detail: 'Kazi ya CARA-FM (iliyochapishwa katika PMLR Vol. 302) ilishinda tuzo katika kundi la Machapisho na Hifadhidata.'
+  },
+  {
+    year: '2025 - Sasa',
+    title: 'Mjumbe wa Bodi ya Uhariri, Discover Artificial Intelligence (Springer Nature)',
+    detail: 'Ushauri wa uhariri katika ujifunzaji mashine, AI inayowajibika, na maono ya kompyuta katika kilimo.'
+  },
+  {
+    year: '2025 - Sasa',
+    title: 'Mkaguzi wa Makala (Peer Reviewer), ICML na NeurIPS',
+    detail: 'Mkaguzi wa kitaaluma kwa mikutano mikubwa ya ujifunzaji mashine na majarida ya Q1 ya uhandisi wa kilimo.'
+  }
+];
+
+const swAboutSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personEntity('sw'),
+    {
+      ...websiteEntity(),
+      inLanguage: ['en-US', 'sw-TZ']
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Wasifu wa Kitaaluma | Dkt. Innocent Nyalala · IITMZ',
+      inLanguage: 'sw-TZ',
+      dateModified: metrics.updatedAt,
+      isPartOf: { '@id': 'https://inyalala.github.io/#website' },
+      mainEntity: { '@id': 'https://inyalala.github.io/#person' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` }
+    },
+    breadcrumbList(
+      [
+        { name: 'Nyumbani (Kiswahili)', url: 'https://inyalala.github.io/sw/' },
+        { name: 'Wasifu (About)', url: pageUrl }
+      ],
+      `${pageUrl}#breadcrumb`
+    )
+  ]
+};
+---
+
+<BaseLayout
+  title="Wasifu wa Kitaaluma | Dkt. Innocent Nyalala · IITMZ"
+  description="Wasifu kamili, nyadhifa katika IIT Madras Zanzibar na Chuo Kikuu cha Egerton, elimu ya uzamivu, tuzo, na bodi za uhariri za Dkt. Innocent Nyalala."
+  canonical={pageUrl}
+  ogType="profile"
+  lang="sw"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/about/' },
+    { hreflang: 'sw', href: pageUrl },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/about/' }
+  ]}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(swAboutSchema)} />
+  </Fragment>
+
+  <MonographRail currentPage="about" lang="sw" />
+
+  <div class="monograph-canvas">
+    <main id="main-content">
+      <header class="page-masthead">
+        <div class="about-grid">
+          <div>
+            <span class="mono-eyebrow">Wasifu na Historia ya Kitaaluma</span>
+            <h1 class="page-title">Dkt. Innocent Nyalala</h1>
+            <p class="page-lead">
+              Dkt. Innocent Nyalala ni Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar, Tanzania, na Mtafiti Shirikishi katika Kituo cha Wadhwani cha Sayansi ya Data na Akili Mnemba (WSAI), IIT Madras, Chennai. Kabla ya kujiunga na IIT Madras Zanzibar Oktoba 2024, alifundisha katika Idara ya Sayansi ya Kompyuta ya Chuo Kikuu cha Egerton nchini Kenya, baada ya kuhitimu Shahada ya Uzamili (2016) na Uzamivu (2023) katika Chuo Kikuu cha Kilimo cha Nanjing nchini China. Katika IIT Madras Zanzibar alianzisha Maabara ya SAAIL akisimamia watafiti wa uzamivu, uzamili, na shahada ya kwanza katika maono ya kompyuta kwa mazao na karafuu za Afrika Mashariki, lugha ya Kiswahili asilia, uhakiki wa haki na uwajibikaji wa AI, na tiba ya mama na mtoto. Rekodi yake inajumuisha machapisho {metrics.totalWorks}, nukuu {metrics.citations.toLocaleString('en-US')} kwenye Google Scholar (h-index {metrics.hIndex}), tuzo mbili mfululizo za bango bora za Deep Learning Indaba (Kigali 2025 na Lagos 2026), ujumbe wa bodi za uhariri za Discover Artificial Intelligence na Arsya Tech Journal (ATT), na Kamati ya Programu ya IFAC Agri-Control 2027.
+            </p>
+            <div class="about-actions">
+              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="btn-mono">Pakua Wasifu Kamili (CV) &#8599;</a>
+              <a href="/media-kit/" class="btn-mono-outline">Vifaa vya Habari (EN) &rarr;</a>
+              <a href="/sw/faq/" class="text-action">Soma Maswali (FAQ) &rarr;</a>
+            </div>
+          </div>
+
+          <aside class="about-portrait" aria-label="Picha na takwimu za kitaaluma">
+            <div class="about-cutout-stage">
+              <picture>
+                <source srcset="/images/innocent-nyalala-cutout.webp" type="image/webp" />
+                <img
+                  src="/images/innocent-nyalala-cutout.webp"
+                  alt="Dkt. Innocent Nyalala, Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika IIT Madras Zanzibar"
+                  width="640"
+                  height="640"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <dl class="about-snap-meta">
+              <div>
+                <dt>Ofisi</dt>
+                <dd>Chumba 105 (F1) &middot; Bweleo</dd>
+              </div>
+              <div>
+                <dt>Kumbukumbu</dt>
+                <dd class="tabular-nums">Machapisho {metrics.totalWorks} &middot; Nukuu {metrics.citations.toLocaleString('en-US')}</dd>
+              </div>
+              <div>
+                <dt>Viwango</dt>
+                <dd class="tabular-nums">h-index {metrics.hIndex} &middot; i10-index {metrics.i10Index}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <section class="rule-section" style="padding-top: 0;">
+        <span class="mono-eyebrow">Nyadhifa za Kitaaluma</span>
+        <h2 class="section-h" style="margin-bottom: 1.25rem;">Ufundishaji na Uongozi wa Utafiti</h2>
+        <ol class="ap-ledger">
+          {appointmentsSw.map((ap) => (
+            <li class="ap-row">
+              <div class="ap-left">
+                <span class="ap-period tabular-nums">{ap.period}</span>
+                {ap.current && <span class="ap-curr">Inaendelea</span>}
+              </div>
+              <div class="ap-right">
+                <h3>{ap.role}</h3>
+                <p class="ap-inst">{ap.institution}</p>
+                <p class="ap-loc">{ap.location}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">Elimu ya Juu na Viashiria</span>
+        <div class="two-col-bio">
+          <div>
+            <h2 class="section-h" style="margin-bottom: 1rem;">Mafunzo ya Uzamili na Uzamivu</h2>
+            {educationSw.map((ed) => (
+              <article class="edu-block">
+                <span class="edu-inst">{ed.institution} &middot; {ed.location} &middot; {ed.period}</span>
+                <h3>{ed.degree}</h3>
+                <p class="edu-thesis"><strong>Tasnifu:</strong> {ed.thesis}</p>
+                <p class="edu-sup"><strong>Wasimamizi:</strong> {ed.supervisors}</p>
+                <p>{ed.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="monograph-panel">
+            <span class="mono-eyebrow">Muhtasari wa Matokeo ({metrics.updatedAt})</span>
+            <p class="snap-line tabular-nums">
+              Nukuu {metrics.citations.toLocaleString('en-US')} kwenye Google Scholar &middot; h-index {metrics.hIndex} &middot; i10-index {metrics.i10Index} &middot; machapisho {metrics.totalWorks} ({metrics.saailPublishedCount + metrics.priorWorksCount} yamechapishwa au kukubaliwa, {metrics.saailUnderReviewCount} yapo chini ya mapitio) &middot; ORCID{' '}
+              <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener" class="inline-link nowrap-link">0000-0002-7969-437X &#8599;</a>
+            </p>
+            <p class="snap-actions">
+              <a href="/sw/publications/" class="text-action">Fungua Orodha ya Machapisho &rarr;</a>
+              <a href="/publications/theses/phd-dissertation-2023/" class="text-action">Tasnifu ya Uzamivu (Ph.D., 2023) &rarr;</a>
+              <a href="/publications/theses/msc-thesis-2016/" class="text-action">Tasnifu ya Uzamili (M.Sc., 2016) &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">Utambuzi na Huduma</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Tuzo, Ruzuku na Huduma za Kitaaluma</h2>
+        <ol class="awards-list">
+          {awardsSw.map((aw) => (
+            <li>
+              <span class="aw-yr tabular-nums">{aw.year}</span>
+              <div>
+                <strong>{aw.title}</strong>
+                <p>{aw.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">Wasifu Rasmi Mtandaoni</span>
+        <h2 class="section-h" style="margin-bottom: 1.1rem;">Viungo vya Kitaaluma Vilivyothibitishwa</h2>
+        <dl class="id-grid">
+          {PROFILE.academicIdentifiers.map((idItem) => (
+            <div class="id-cell">
+              <dt class="id-dt">
+                <img
+                  src={idItem.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                  class={`id-icon${idItem.label === 'GitHub' ? ' icon-dark-invert' : idItem.label === 'OpenAlex' ? ' icon-dark-brighten' : ''}`}
+                />
+                <span>{idItem.label}</span>
+              </dt>
+              <dd>
+                <a href={idItem.url} target="_blank" rel="noopener" class="inline-link tabular-nums">
+                  {idItem.value} &#8599;
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </main>
+
+    <SiteFooter lang="sw" />
+  </div>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.4rem;
+  }
+  .about-portrait {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-cutout-stage {
+    border-bottom: 1px solid var(--rule-strong);
+    line-height: 0;
+  }
+  .about-portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .about-snap-meta {
+    margin: 0;
+  }
+  .about-snap-meta > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+  }
+  .about-snap-meta dt {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-clove);
+  }
+  .about-snap-meta dd {
+    margin: 0;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+  .ap-ledger {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .ap-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .ap-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .ap-period {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-clove);
+  }
+  .ap-curr {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-forest);
+    font-weight: 600;
+  }
+  .ap-right h3 {
+    font-size: 1.24rem;
+    margin-bottom: 0.2rem;
+  }
+  .ap-inst {
+    font-size: 0.98rem;
+    color: var(--accent-forest);
+  }
+  .ap-loc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .two-col-bio {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .edu-block + .edu-block {
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .edu-inst {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-clove);
+    margin-bottom: 0.3rem;
+  }
+  .edu-block h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .edu-thesis,
+  .edu-sup {
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+  }
+  .edu-block p,
+  .snap-line {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .nowrap-link {
+    white-space: nowrap;
+  }
+  .snap-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .awards-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .awards-list li {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .aw-yr {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-clove);
+  }
+  .awards-list strong {
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+  .awards-list p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+  }
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-left: 1px solid var(--rule);
+  }
+  .id-cell {
+    padding: 0.85rem 0.95rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .id-dt {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-clove);
+    margin-bottom: 0.25rem;
+  }
+  .id-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+  }
+  :global([data-theme="dark"]) .icon-dark-invert {
+    filter: invert(1);
+  }
+  :global([data-theme="dark"]) .icon-dark-brighten {
+    filter: brightness(2.0) saturate(1.15);
+  }
+  .id-cell dd {
+    margin: 0;
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+  @media (max-width: 820px) {
+    .id-grid,
+    .awards-list {
+      grid-template-columns: 1fr;
+    }
+    .about-grid,
+    .two-col-bio,
+    .ap-row,
+    .awards-list li {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .about-portrait {
+      max-width: 240px;
+    }
+  }
+</style>

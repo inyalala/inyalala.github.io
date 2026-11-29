@@ -185,6 +185,11 @@ const schemaCollection = {
   title={`Publications (${sortedPubs.length}) | Innocent Nyalala · IITM Zanzibar`}
   description={`Bibliography of ${sortedPubs.length} papers by Innocent Nyalala in agricultural vision, Swahili NLP, responsible AI, and clinical ML (${metrics.citations.toLocaleString()} citations).`}
   canonical="https://inyalala.github.io/publications/"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/publications/' },
+    { hreflang: 'sw', href: 'https://inyalala.github.io/sw/publications/' },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/publications/' }
+  ]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(schemaCollection)} />

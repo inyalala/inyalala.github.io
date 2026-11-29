@@ -21,7 +21,10 @@ export const GET: APIRoute = () => {
     { path: '/sw/', priority: '0.9', changefreq: 'weekly', lastmod: latestNewsDate },
     { path: '/sw/courses/', priority: '0.85', changefreq: 'weekly', lastmod: latestNewsDate },
     { path: '/sw/research/', priority: '0.85', changefreq: 'monthly', lastmod: siteUpdated },
+    { path: '/sw/publications/', priority: '0.85', changefreq: 'weekly', lastmod: siteUpdated },
     { path: '/sw/writing/', priority: '0.85', changefreq: 'weekly', lastmod: clampDate(WRITING_POSTS[0]?.date || siteUpdated) },
+    { path: '/sw/news/', priority: '0.85', changefreq: 'weekly', lastmod: latestNewsDate },
+    { path: '/sw/about/', priority: '0.8', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/sw/contact/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/sw/faq/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/courses/', priority: '0.95', changefreq: 'weekly', lastmod: latestNewsDate },
@@ -82,10 +85,25 @@ export const GET: APIRoute = () => {
       { hreflang: 'sw', href: 'https://inyalala.github.io/sw/research/' },
       { hreflang: 'x-default', href: 'https://inyalala.github.io/research/' }
     ],
+    '/publications/': [
+      { hreflang: 'en', href: 'https://inyalala.github.io/publications/' },
+      { hreflang: 'sw', href: 'https://inyalala.github.io/sw/publications/' },
+      { hreflang: 'x-default', href: 'https://inyalala.github.io/publications/' }
+    ],
     '/writing/': [
       { hreflang: 'en', href: 'https://inyalala.github.io/writing/' },
       { hreflang: 'sw', href: 'https://inyalala.github.io/sw/writing/' },
       { hreflang: 'x-default', href: 'https://inyalala.github.io/writing/' }
+    ],
+    '/news/': [
+      { hreflang: 'en', href: 'https://inyalala.github.io/news/' },
+      { hreflang: 'sw', href: 'https://inyalala.github.io/sw/news/' },
+      { hreflang: 'x-default', href: 'https://inyalala.github.io/news/' }
+    ],
+    '/about/': [
+      { hreflang: 'en', href: 'https://inyalala.github.io/about/' },
+      { hreflang: 'sw', href: 'https://inyalala.github.io/sw/about/' },
+      { hreflang: 'x-default', href: 'https://inyalala.github.io/about/' }
     ],
     '/faq/': [
       { hreflang: 'en', href: 'https://inyalala.github.io/faq/' },
@@ -101,7 +119,10 @@ export const GET: APIRoute = () => {
   pairedClusters['/sw/'] = pairedClusters['/'];
   pairedClusters['/sw/courses/'] = pairedClusters['/courses/'];
   pairedClusters['/sw/research/'] = pairedClusters['/research/'];
+  pairedClusters['/sw/publications/'] = pairedClusters['/publications/'];
   pairedClusters['/sw/writing/'] = pairedClusters['/writing/'];
+  pairedClusters['/sw/news/'] = pairedClusters['/news/'];
+  pairedClusters['/sw/about/'] = pairedClusters['/about/'];
   pairedClusters['/sw/faq/'] = pairedClusters['/faq/'];
   pairedClusters['/sw/contact/'] = pairedClusters['/contact/'];
 

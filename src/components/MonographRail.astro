@@ -25,11 +25,11 @@ const navLinksSw = [
   { href: '/sw/', label: 'Nyumbani', key: 'home' },
   { href: '/sw/courses/', label: 'Ufundishaji na Kozi', key: 'courses' },
   { href: '/sw/research/', label: 'Ajenda ya Utafiti', key: 'research' },
-  { href: '/publications/', label: `Machapisho (${PUBLICATIONS.length})`, key: 'publications' },
+  { href: '/sw/publications/', label: `Machapisho (${PUBLICATIONS.length})`, key: 'publications' },
   { href: '/sw/writing/', label: 'Makala na Miongozo', key: 'writing' },
-  { href: '/news/', label: 'Habari na Mihadhara', key: 'news' },
+  { href: '/sw/news/', label: 'Habari na Mihadhara', key: 'news' },
   { href: '/work-with-me/', label: 'Ushirikiano', key: 'collaborate' },
-  { href: '/about/', label: 'Wasifu', key: 'about' },
+  { href: '/sw/about/', label: 'Wasifu', key: 'about' },
   { href: '/media-kit/', label: 'Vifaa vya Habari', key: 'media-kit' },
   { href: '/sw/faq/', label: 'Maswali', key: 'faq' },
   { href: '/sw/contact/', label: 'Mawasiliano', key: 'contact' }
@@ -42,7 +42,10 @@ const swPairedKeys: Record<string, { en: string; sw: string }> = {
   home: { en: '/', sw: '/sw/' },
   courses: { en: '/courses/', sw: '/sw/courses/' },
   research: { en: '/research/', sw: '/sw/research/' },
+  publications: { en: '/publications/', sw: '/sw/publications/' },
   writing: { en: '/writing/', sw: '/sw/writing/' },
+  news: { en: '/news/', sw: '/sw/news/' },
+  about: { en: '/about/', sw: '/sw/about/' },
   faq: { en: '/faq/', sw: '/sw/faq/' },
   contact: { en: '/contact/', sw: '/sw/contact/' }
 };

@@ -2,7 +2,7 @@ name: Refresh Google Scholar Metrics
 
 on:
   schedule:
-    - cron: "15 3 * * 1"
+    - cron: "15 3 */3 * *"
   workflow_dispatch:
 
 permissions:

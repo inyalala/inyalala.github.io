@@ -210,8 +210,8 @@
         "Innocent Nyalala",
         "Patrick Vincent Ndowo"
       ],
-      "venue": "CVPR 2026: 7th Workshop on Vision for Agriculture (CV4A / V4A), Denver, USA",
-      "venueShort": "CV4A @ CVPR 2026",
+      "venue": "CVPR 2026: 7th Workshop on Vision for Agriculture (V4A 2026), Denver, USA",
+      "venueShort": "V4A @ CVPR 2026",
       "year": 2026,
       "month": "May",
       "dateISO": "2026-05-15",
@@ -235,7 +235,7 @@
         "Benchmarking",
         "Deep Learning"
       ],
-      "bibtex": "@inproceedings{nyalala2026cloves4603,\n  title={CLOVES-4603: Benchmarking Classical Texture Features and Fine-Tuned Deep Models for Clove Quality Grading},\n  author={Nyalala, Innocent and Ndowo, Patrick Vincent},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops -- Vision for Agriculture (CV4A)},\n  address={Denver, USA},\n  year={2026},\n  url={https://openreview.net/pdf?id=V1UbAtXS4M}\n}"
+      "bibtex": "@inproceedings{nyalala2026cloves4603,\n  title={CLOVES-4603: Benchmarking Classical Texture Features and Fine-Tuned Deep Models for Clove Quality Grading},\n  author={Nyalala, Innocent and Ndowo, Patrick Vincent},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops -- Vision for Agriculture (V4A 2026)},\n  address={Denver, USA},\n  year={2026},\n  url={https://openreview.net/pdf?id=V1UbAtXS4M}\n}"
     },
     {
       "slug": "trustworthy-ai-iclr2026",
@@ -281,8 +281,8 @@
       "venue": "Deep Learning Indaba 2025 Research Track, Proceedings of Machine Learning Research (PMLR Vol. 302, pp. 1–11, 2026)",
       "venueShort": "PMLR Vol. 302 · DLI 2025/2026",
       "year": 2026,
-      "month": "Jan",
-      "dateISO": "2026-01-20",
+      "month": "Feb",
+      "dateISO": "2026-02-13",
       "category": "conference",
       "status": "Published in PMLR Vol. 302 · Oral & Poster",
       "award": "Best Poster Award (Publication & Dataset Category), Deep Learning Indaba 2025, Kigali",
@@ -492,8 +492,8 @@
       "venue": "3rd Technical AI Safety Conference (TAIS 2026), University of Oxford, UK",
       "venueShort": "TAIS 2026 · University of Oxford",
       "year": 2026,
-      "month": "Mar",
-      "dateISO": "2026-03-15",
+      "month": "May",
+      "dateISO": "2026-05-14",
       "category": "conference",
       "status": "Published · Oxford TAIS 2026",
       "award": "",
@@ -512,7 +512,7 @@
         "AI Policy & GovTech",
         "East Africa"
       ],
-      "bibtex": "@inproceedings{mccoy2026harmonization,\n  title={AI Policy Harmonization in East Africa: Cultural Sustainability in the New Technological Age},\n  author={McCoy, Hope K. and Nyalala, Innocent},\n  booktitle={3rd Technical AI Safety Conference (TAIS 2026)},\n  address={University of Oxford, UK},\n  year={2026},\n  month={March},\n  doi={10.13140/rg.2.2.19812.13443}\n}"
+      "bibtex": "@inproceedings{mccoy2026harmonization,\n  title={AI Policy Harmonization in East Africa: Cultural Sustainability in the New Technological Age},\n  author={McCoy, Hope K. and Nyalala, Innocent},\n  booktitle={3rd Technical AI Safety Conference (TAIS 2026)},\n  address={University of Oxford, UK},\n  year={2026},\n  month={May},\n  doi={10.13140/rg.2.2.19812.13443}\n}"
     },
     {
       "slug": "ai-sovereignty-global-south-aaai2026",
@@ -525,11 +525,11 @@
         "Nirav Bhatt",
         "Soumya Banerjee"
       ],
-      "venue": "AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI), Philadelphia, USA",
+      "venue": "AAAI 2026 Empowering Global South AI Community Activity (EGSAI), Singapore",
       "venueShort": "AAAI 2026 Workshop (EGSAI)",
       "year": 2026,
       "month": "Jan",
-      "dateISO": "2026-01-25",
+      "dateISO": "2026-01-24",
       "category": "workshop",
       "status": "Published · AAAI 2026 Workshop",
       "award": "",
@@ -548,7 +548,7 @@
         "AI Policy & GovTech",
         "Global South"
       ],
-      "bibtex": "@inproceedings{davies2026sovereignty,\n  title={AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures},\n  author={Davies, S. and Nagaraja, V. H. and Nyalala, Innocent and Bhatt, N. and Banerjee, S.},\n  booktitle={AAAI 2026 Workshop on Equitable and Sustainable Global AI (EGSAI)},\n  address={Philadelphia, USA},\n  year={2026},\n  month={January}\n}"
+      "bibtex": "@inproceedings{davies2026sovereignty,\n  title={AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures},\n  author={Davies, S. and Nagaraja, V. H. and Nyalala, Innocent and Bhatt, N. and Banerjee, S.},\n  booktitle={AAAI 2026 Empowering Global South AI Community Activity (EGSAI)},\n  address={Singapore},\n  year={2026},\n  month={January}\n}"
     },
     {
       "slug": "bafnet-polyp-2025",
@@ -675,7 +675,7 @@
       "venueShort": "AfriCHI 2025 · ACM",
       "year": 2025,
       "month": "Nov",
-      "dateISO": "2025-11-10",
+      "dateISO": "2025-11-08",
       "category": "conference",
       "status": "Published · ACM AfriCHI 2025",
       "award": "",

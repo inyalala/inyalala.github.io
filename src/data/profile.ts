@@ -100,7 +100,8 @@ export const PROFILE = {
     { label: 'Frontiers Loop', value: 'Research Profile (277165)', url: 'https://loop.frontiersin.org/people/277165/overview', icon: '/images/icons/frontiers-loop-icon.svg' },
     { label: 'SciProfiles (MDPI)', value: 'Author Profile (1588237)', url: 'https://sciprofiles.com/profile/1588237', icon: '/images/icons/sciprofiles-icon.svg' },
     { label: 'IIT Madras Zanzibar Faculty', value: 'School of Engineering & Science', url: 'https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala', icon: '/images/icons/iitmz-crest.webp' },
-    { label: 'Discover AI Editorial Board', value: 'Springer Nature', url: 'https://link.springer.com/journal/44163/editorial-board', icon: '/images/icons/springer-discover-icon.svg' }
+    { label: 'Discover AI Editorial Board', value: 'Springer Nature', url: 'https://link.springer.com/journal/44163/editorial-board', icon: '/images/icons/springer-discover-icon.svg' },
+    { label: 'Arsya Tech Journal (ATT)', value: 'Editorial Board & Section Editor', url: 'https://journal.arsya-kreatif.org/index.php/ATT/editorial', icon: '/images/icons/arsya-att-icon.svg' }
   ],
   appointments: [
     {
@@ -154,6 +155,16 @@ export const PROFILE = {
   ],
   awardsAndService: [
     {
+      year: '2026 - 2027',
+      title: 'International Program Committee Member, IFAC Conference on Agricultural Robotics and Automation (Agri-Control 2027)',
+      detail: 'Serving on the International Program Committee reviewing manuscripts for the first IFAC-sponsored International Conference on Agricultural Robotics and Automation (23-24 September 2027, Wageningen, The Netherlands).'
+    },
+    {
+      year: '2026 - Present',
+      title: 'Editorial Board Member & Section Editor, Arsya Tech Journal: Applied Research in Science, Yield and Automation Technology (ATT)',
+      detail: 'Serving on the international editorial board and as Section Editor handling open-access manuscripts in agricultural automation, robotics, IoT, and food process technology (PT Arsya Rahmani Kreatif).'
+    },
+    {
       year: '2026',
       title: 'Best Poster Award, Deep Learning Indaba 2026 (Lagos, Nigeria)',
       detail: 'Awarded for DGS-Bench: Measuring the Deployment Gap in African Agricultural AI Requires Balanced Metrics (18 accepted out of 114 submissions).'
@@ -187,6 +198,6 @@ export const PROFILE = {
   bios: {
     oneLine: 'Innocent Nyalala is an Assistant Professor of Data Science and Artificial Intelligence at the School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, and Principal Investigator of SAAIL Lab.',
     short: 'Innocent Nyalala is an Assistant Professor of Data Science and Artificial Intelligence at the School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, and an Associate Research Fellow at the Wadhwani School of Data Science and Artificial Intelligence, IIT Madras. He founded and directs the Sustainable AI for Agriculture and Intelligent Livelihoods (SAAIL) Lab in Zanzibar, Tanzania, developing lightweight computer vision systems for African agriculture and blue-economy commodities, native Swahili language evaluation benchmarks, deployment-gap audits, and clinical machine learning models. His work has appeared in ETRI Journal, Computers and Electronics in Agriculture, Expert Systems with Applications, PMLR, workshops at CVPR, ICLR, and AAAI, Oxford TAIS, and Deep Learning Indaba, where he earned consecutive Best Poster Awards in 2025 and 2026.',
-    long: `Innocent Nyalala serves as Assistant Professor of Data Science and Artificial Intelligence within the School of Engineering and Science at the Indian Institute of Technology Madras Zanzibar, Tanzania, and as Associate Research Fellow at the Wadhwani School of Data Science and Artificial Intelligence, IIT Madras, Chennai. Prior to joining IIT Madras Zanzibar in October 2024, he served as Part-Time Lecturer in the Department of Computer Science at Egerton University in Kenya, after earning his M.Sc. in Engineering (2016, supervised by Prof. Bai Zhentian and Prof. Xu Huanliang) and Ph.D. in Engineering in Agricultural Electrification and Automation Engineering (2023, supervised by Prof. Chen Kunjie) at Nanjing Agricultural University. At IIT Madras Zanzibar, he founded SAAIL Lab, supervising PhD, MTech, and undergraduate researchers across four areas: computer vision for East African agricultural commodities and coastal seaweed cultivation systems, Swahili natural language processing and translationese provenance auditing, explainable and culturally grounded AI safety governance, and maternal-neonatal clinical machine learning. His research record comprises ${dynamicPaperCount} journal articles, peer-reviewed conference papers, and manuscripts under review alongside both graduate thesis monographs, ${dynamicCitationStr} Google Scholar citations, an h-index of ${metrics.hIndex}, two consecutive Deep Learning Indaba Best Poster Awards (Kigali 2025 and Lagos 2026), and editorial board service on Discover Artificial Intelligence (Springer Nature).`
+    long: `Innocent Nyalala serves as Assistant Professor of Data Science and Artificial Intelligence within the School of Engineering and Science at the Indian Institute of Technology Madras Zanzibar, Tanzania, and as Associate Research Fellow at the Wadhwani School of Data Science and Artificial Intelligence, IIT Madras, Chennai. Prior to joining IIT Madras Zanzibar in October 2024, he served as Part-Time Lecturer in the Department of Computer Science at Egerton University in Kenya, after earning his M.Sc. in Engineering (2016, supervised by Prof. Bai Zhentian and Prof. Xu Huanliang) and Ph.D. in Engineering in Agricultural Electrification and Automation Engineering (2023, supervised by Prof. Chen Kunjie) at Nanjing Agricultural University. At IIT Madras Zanzibar, he founded SAAIL Lab, supervising PhD, MTech, and undergraduate researchers across four areas: computer vision for East African agricultural commodities and coastal seaweed cultivation systems, Swahili natural language processing and translationese provenance auditing, explainable and culturally grounded AI safety governance, and maternal-neonatal clinical machine learning. His research record comprises ${dynamicPaperCount} journal articles, peer-reviewed conference papers, and manuscripts under review alongside both graduate thesis monographs, ${dynamicCitationStr} Google Scholar citations, an h-index of ${metrics.hIndex}, two consecutive Deep Learning Indaba Best Poster Awards (Kigali 2025 and Lagos 2026), editorial board service on Discover Artificial Intelligence (Springer Nature) and Arsya Tech Journal (ATT), and International Program Committee service for IFAC Agri-Control 2027.`
   }
 } as const;
