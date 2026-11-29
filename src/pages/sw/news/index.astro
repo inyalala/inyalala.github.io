@@ -1,0 +1,748 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MonographRail from '../../../components/MonographRail.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import newsData from '../../../data/news.json';
+import { getImageDim, getThumbSrc } from '../../../data/media';
+import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+
+interface GalleryItem {
+  src: string;
+  alt: string;
+  fit?: 'contain' | 'cover';
+}
+
+interface NewsEntry {
+  id: string;
+  date: string;
+  dateRange?: string;
+  category: string;
+  featured?: boolean;
+  headline: string;
+  summary?: string;
+  body: string;
+  link?: string | null;
+  linkLabel?: string | null;
+  image?: string | null;
+  imageAlt?: string | null;
+  focal?: string | null;
+  fit?: 'contain' | 'cover';
+  gallery?: GalleryItem[];
+  source?: string | null;
+  sourceUrl?: string | null;
+}
+
+const pageUrl = 'https://inyalala.github.io/sw/news/';
+
+const CAT_SW: Record<string, string> = {
+  Appointment: 'Uteuzi',
+  Conference: 'Mikutano',
+  Publication: 'Machapisho',
+  Grant: 'Ruzuku',
+  Award: 'Tuzo',
+  Teaching: 'Ufundishaji',
+  Talk: 'Mihadhara',
+  Media: 'Vyombo vya Habari'
+};
+
+const SW_NEWS_MAP: Record<string, { headline: string; body: string; linkLabel?: string }> = {
+  '2026-12-02-zrcp-5th-conference': {
+    headline: 'Kushiriki Kongamano la 5 la ZRCP/D4T Jijini Zanzibar (2-3 Desemba 2026)',
+    body: 'Dkt. Innocent Nyalala anashiriki Kongamano la 5 la Pamoja la Kila Mwaka la ZRCP na Digital4Tanzania (D4T) kuhusu Miundombinu ya Kidijitali ya Umma (DPI) tarehe 2 Desemba katika Hoteli ya Madinat Al Bahr, likifuatiwa na Warsha ya Watendaji kuhusu DPI tarehe 3 Desemba katika Hoteli ya Golden Tulip, Zanzibar.',
+    linkLabel: 'Tovuti Rasmi ya Kongamano la 5 la ZRCP'
+  },
+  '2026-11-26-ifac-agricontrol-2027-ipc': {
+    headline: 'Uteuzi katika Kamati ya Kimataifa ya Programu ya IFAC Agri-Control 2027',
+    body: 'Amekubali mwaliko kutoka Chuo Kikuu cha Wageningen (Uholanzi) kujiunga na Kamati ya Kimataifa ya Programu (IPC) kwa Kongamano la Kwanza la IFAC kuhusu Roboti na Uotomatiki wa Kilimo (Agri-Control 2027), litakalofanyika tarehe 23 hadi 24 Septemba 2027 huko Wageningen, Uholanzi.',
+    linkLabel: 'Tovuti ya Agri-Control 2027'
+  },
+  '2026-11-17-arsya-tech-journal-editorial-board': {
+    headline: 'Kujiunga na Bodi ya Uhariri na Mhariri wa Sehemu wa Jarida la Arsya Tech (ATT)',
+    body: 'Ameteuliwa kuwa Mjumbe wa Bodi ya Uhariri na Mhariri wa Sehemu katika Jarida la Arsya Tech: Utafiti Tumizi katika Sayansi, Mavuno na Teknolojia ya Uotomatiki (ATT), jarida huria linaloendeshwa chini ya miongozo ya COPE kwa maeneo ya kilimo, roboti, na teknolojia ya chakula.',
+    linkLabel: 'Orodha ya Bodi ya Uhariri (ATT)'
+  },
+  '2026-11-16-odd-semester-teaching-2026-27': {
+    headline: 'Tovuti za Kozi za Muhula wa Kwanza 2026-27 kwa Z5007 na Z3003 Zimefunguliwa',
+    body: 'Madaftari ya mihadhara, slaidi za PDF, faili za Google Colab, mazoezi ya maabara, na benki za maswali zimechapishwa kwa kozi za Z5007 (MTech Core) na Z3003 (BS Core pamoja na Dkt. Mahendran V), sambamba na kumbukumbu za kozi za Z2005, Z2004, na Z5008.',
+    linkLabel: 'Fungua Tovuti ya Kozi'
+  },
+  '2026-10-05-etri-journal-clove-xai': {
+    headline: 'Jarida la ETRI Lachapisha Utafiti wa AI Inayofafanua Ubora wa Karafuu za Zanzibar',
+    body: 'Katika sampuli 4,603 za karafuu za ZSTC kwenye ETRI Journal (Juzuu 48, Toleo la 5), mbinu ya kuchambua maeneo ya karafuu kabla ya uainishaji ilifikia alama ya macro-F1 99.45% na uwiano kamili wa ushahidi wa ufafanuzi (EER) 100%.',
+    linkLabel: 'Soma Chapisho la DOI'
+  },
+  '2026-08-18-icsr-cashew-ai-grant': {
+    headline: 'IC&SR IIT Madras Yatoa Ruzuku ya Utafiti kwa Mradi wa Korosho (CashewAI)',
+    body: 'Kitengo cha Utafiti cha IIT Madras (IC&SR) kilitoa ruzuku ya Rupia laki 9.35 (ERP 2026-27) kwa utafiti wa CashewAI unaotumia maono ya kompyuta kutambua magonjwa ya mikorosho kwa wakulima wadogo nchini Tanzania.',
+    linkLabel: 'Tazama Mradi wa CashewAI'
+  },
+  '2026-08-08-dli-2026-best-poster-award': {
+    headline: 'Tuzo ya Bango Bora katika Deep Learning Indaba 2026, Lagos',
+    body: 'Kazi ya DGS-Bench ilitunukiwa Tuzo ya Bango Bora mjini Lagos, Nigeria (kiwango cha kukubalika 15.79% kati ya mawasilisho 114), ikiashiria ushindi wa pili mfululizo wa bango bora katika Deep Learning Indaba baada ya Kigali 2025.',
+    linkLabel: 'Soma Ukurasa wa DGS-Bench'
+  },
+  '2026-07-24-data-science-africa-2026-kampala': {
+    headline: 'Tafiti Tatu Zawasilishwa katika Data Science Africa 2026, Kampala',
+    body: 'Katika Chuo Kikuu cha Makerere mjini Kampala, tuliwasilisha mhadhara wa mdomo kuhusu kushindwa kwa DCGAN pamoja na mabango mawili ya uhakiki wa hifadhidata za mazao na ugonjwa wa muhogo.',
+    linkLabel: 'Tazama Picha za DSA 2026'
+  },
+  '2026-03-15-oxford-tais-2026-policy': {
+    headline: 'Uoanishaji wa Sera za AI Afrika Mashariki Wawasilishwa Oxford TAIS 2026',
+    body: 'Kwa ushirikiano na Hope K. McCoy katika Mkutano wa 3 wa Technical AI Safety (TAIS 2026) tarehe 14 Mei 2026 katika Chuo Kikuu cha Oxford, tulilinganisha mikakati ya AI ya Ethiopia, Kenya, na Rwanda tukielekeza sera katika maadili ya Ubuntu, Harambee, na Ujamaa.',
+    linkLabel: 'Soma Chapisho la TAIS 2026'
+  },
+  '2026-04-15-cvpr-2026-cloves-4603': {
+    headline: 'Hifadhidata ya Karafuu CLOVES-4603 Yakubaliwa Warsha ya CVPR 2026 (V4A)',
+    body: 'Kwa ushirikiano na Patrick Vincent Ndowo, CLOVES-4603 ilikubaliwa katika Warsha ya 7 ya Vision for Agriculture (V4A 2026) ndani ya CVPR 2026 mjini Denver, ikilinganisha mbinu za kijadi (92.94%) dhidi ya modeli za kina (99.67%) kwenye picha 4,603 za karafuu za Zanzibar.',
+    linkLabel: 'Soma Makala ya CVPR 2026'
+  },
+  '2026-04-10-iclr-2026-trustworthy-ai': {
+    headline: 'Mbinu ya Haki katika Data Yakubaliwa Warsha ya ICLR 2026 Trustworthy AI',
+    body: 'Iliyoandikwa pamoja na Patrick Vincent Ndowo kwa Warsha ya ICLR 2026 (27 Aprili 2026, Rio de Janeiro), mbinu ya kuweka uzito upya wa data inapunguza upendeleo bila kuhitaji lebo za makundi nyeti.',
+    linkLabel: 'Tazama Jukwaa la OpenReview'
+  },
+  '2026-04-05-cara-fm-ai4africa-feature': {
+    headline: 'Mfumo wa CARA-FM Waangaziwa na Jarida la AI4Africa',
+    body: 'Mtandao wa AI4Africa uliangazia mfumo wetu wa CARA-FM uliochapishwa katika PMLR Juzuu 302 kwa ajili ya modeli zinazozingatia uwezo halisi wa vifaa barani Afrika Mashariki.',
+    linkLabel: 'Soma Taarifa ya AI4Africa'
+  },
+  '2026-03-01-eac-sti-2026-kigali': {
+    headline: 'Utafiti wa ZSTC-Clove-V1 Wawasilishwa Kongamano la 4 la EAC STI, Kigali ($980)',
+    body: 'Tuliwasilisha kipimo cha picha 5,298 za karafuu za ZSTC mjini Kigali baada ya kupokea ruzuku ya ushindani ya safari ya dola 980 kutoka AI4EAC.',
+    linkLabel: 'Tazama Utafiti wa ZSTC-Clove-V1'
+  },
+  '2026-02-20-cara-fm-pmlr-vol-302': {
+    headline: 'CARA-FM Yachapishwa katika Proceedings of Machine Learning Research (PMLR Vol. 302)',
+    body: 'Baada ya kushinda Tuzo ya Bango Bora huko Kigali 2025, makala ya CARA-FM (Innocent Nyalala na Nirav Bhatt) ilichapishwa tarehe 13 Februari 2026 katika PMLR Juzuu 302 (uk. 1-11) ikiweka vipimo vya CEI na DFS kwa simu zenye RAM ya GB 1-4.',
+    linkLabel: 'Soma Chapisho la PMLR 302'
+  },
+  '2026-02-11-alliance4ai-invited-talk': {
+    headline: 'Mhadhara wa Mwaliko Kuhusu AI katika Kilimo na Usalama wa Chakula na Alliance4AI',
+    body: 'Mjadala wa bara zima na Alliance4AI kuhusu hifadhidata za kilimo na programu zinazofanya kazi nje ya mtandao kwa wakulima barani Afrika.',
+    linkLabel: 'Tovuti ya Alliance4AI'
+  },
+  '2026-01-25-aaai-2026-egsai-ai-sovereignty': {
+    headline: 'Utafiti wa Uhuru wa AI kwa Nchi za Kusini Wawasilishwa AAAI 2026 EGSAI, Singapore',
+    body: 'Uliwasilishwa tarehe 24 Januari 2026 katika warsha ya EGSAI kwenye kongamano la AAAI-26 huko Singapore EXPO, ukichambua mihimili saba ya uhuru wa kikompyuta, data, na usimamizi wa AI.',
+    linkLabel: 'Soma Utafiti wa AAAI 2026'
+  },
+  '2025-12-05-discover-ai-editorial-board': {
+    headline: 'Uteuzi katika Bodi ya Uhariri ya Jarida la Discover Artificial Intelligence',
+    body: 'Alijiunga na bodi ya kimataifa ya uhariri ya jarida la Springer Nature la Discover Artificial Intelligence akisimamia machapisho ya ujifunzaji mashine na maono ya kompyuta.',
+    linkLabel: 'Bodi ya Uhariri (Springer)'
+  },
+  '2025-12-01-fumba-times-malaria': {
+    headline: 'Makala katika Gazeti la The Fumba Times Kuhusu AI Dhidi ya Malaria Zanzibar',
+    body: 'Dkt. Innocent Nyalala aliandika makala maalumu katika Toleo la 26 la gazeti la The Fumba Times (Des 2025 - Feb 2026) akieleza jinsi mitego mahiri ya mbu na uchunguzi wa picha za damu unavyosaidia kutokomeza malaria visiwani Zanzibar.',
+    linkLabel: 'Soma Toleo la Gazeti (PDF)'
+  },
+  '2025-11-10-africhi-2025-cairo': {
+    headline: 'Ushirikiano na Wakaguzi wa Karafuu za Zanzibar Wawasilishwa ACM AfriCHI 2025, Cairo',
+    body: 'Kwa ushirikiano na Patrick Vincent Ndowo mjini Cairo (2-8 Novemba 2025), tulichanganya utafiti wa nyanjani katika maghala ya Saateni na modeli ya uainishaji karafuu yenye usahihi wa 99.0%.',
+    linkLabel: 'Soma Makala ya AfriCHI 2025'
+  },
+  '2025-09-11-wsai-faculty-talk-iitm': {
+    headline: 'Mhadhara wa Kitivo cha WSAI katika IIT Madras Chennai Kuhusu AI ya Kilimo',
+    body: 'Alitoa mhadhara wa mwaliko katika studio ya NPTEL CRC 302 mjini Chennai kuhusu ujenzi wa mifumo ya AI kwa vifaa vyenye uwezo mdogo Afrika Mashariki.',
+    linkLabel: 'Tovuti ya WSAI IIT Madras'
+  },
+  '2025-08-23-dli-2025-kigali-best-poster': {
+    headline: 'Tuzo ya Bango Bora katika Deep Learning Indaba 2025 mjini Kigali (CARA-FM)',
+    body: 'Kazi ya CARA-FM ilishinda Tuzo ya Bango Bora katika kundi la Machapisho na Hifadhidata huko Kigali, Rwanda na kuchapishwa katika PMLR Juzuu 302.',
+    linkLabel: 'Soma Ukurasa wa CARA-FM'
+  },
+  '2025-05-01-compag-cassava-weakened-signals': {
+    headline: 'Chapisho la Magonjwa ya Muhogo Katika Computers and Electronics in Agriculture',
+    body: 'Chapisho katika jarida la Q1 la Elsevier (IF 8.9) kuhusu mbinu za kurejesha ishara hafifu kutambua magonjwa ya majani ya muhogo.',
+    linkLabel: 'Soma Chapisho la DOI'
+  },
+  '2024-10-01-joined-iitmz': {
+    headline: 'Kujiunga na Chuo Kikuu cha IIT Madras Zanzibar Kama Profesa Msaidizi',
+    body: 'Aliteuliwa kuwa Profesa Msaidizi katika Kitivo cha Uhandisi na Sayansi cha IIT Madras Zanzibar na kuanzisha Maabara ya SAAIL.',
+    linkLabel: 'Wasifu wa Kitivo cha IITMZ'
+  }
+};
+
+const sortedItems = ([...newsData.items] as NewsEntry[]).sort((a, b) => b.date.localeCompare(a.date));
+const catCounts: Record<string, number> = {};
+for (const it of sortedItems) {
+  catCounts[it.category] = (catCounts[it.category] || 0) + 1;
+}
+const categories = Object.keys(catCounts).sort();
+
+let lastYear = '';
+const withDividers = sortedItems.map((item) => {
+  const year = item.date.slice(0, 4);
+  const showYear = year !== lastYear;
+  lastYear = year;
+  const swText = SW_NEWS_MAP[item.id];
+  const headline = swText?.headline || item.headline;
+  const body = swText?.body || item.body;
+  const linkLabel = swText?.linkLabel || item.linkLabel || 'Fungua';
+  const slides: GalleryItem[] = [];
+  if (item.image) {
+    slides.push({ src: item.image, alt: item.imageAlt || headline, fit: item.fit });
+  }
+  if (item.gallery) {
+    slides.push(...item.gallery);
+  }
+  return { ...item, headline, body, linkLabel, year, showYear, slides };
+});
+
+const swNewsSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personEntity('sw'),
+    {
+      ...websiteEntity(),
+      inLanguage: ['en-US', 'sw-TZ']
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Habari, Mihadhara na Matukio | Dkt. Innocent Nyalala · IITMZ',
+      inLanguage: 'sw-TZ',
+      isPartOf: { '@id': 'https://inyalala.github.io/#website' },
+      about: { '@id': 'https://inyalala.github.io/#person' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` }
+    },
+    breadcrumbList(
+      [
+        { name: 'Nyumbani (Kiswahili)', url: 'https://inyalala.github.io/sw/' },
+        { name: 'Habari (News)', url: pageUrl }
+      ],
+      `${pageUrl}#breadcrumb`
+    )
+  ]
+};
+---
+
+<BaseLayout
+  title="Habari, Mihadhara na Matukio | Dkt. Innocent Nyalala · IITMZ"
+  description="Taarifa kwa mpangilio wa tarehe kuhusu makongamano, teuzi za bodi za uhariri, ruzuku, tuzo, na ufundishaji wa Dkt. Innocent Nyalala katika IIT Madras Zanzibar."
+  canonical={pageUrl}
+  lang="sw"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/news/' },
+    { hreflang: 'sw', href: pageUrl },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/news/' }
+  ]}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(swNewsSchema)} />
+  </Fragment>
+
+  <MonographRail currentPage="news" lang="sw" />
+
+  <div class="monograph-canvas">
+    <main id="main-content">
+      <header class="page-masthead">
+        <span class="mono-eyebrow">Kumbukumbu ya Matukio &middot; 2024 - 2026</span>
+        <h1 class="page-title">Habari, Mihadhara na Matukio</h1>
+        <p class="page-lead">
+          Taarifa za ruzuku za utafiti, makala zilizochapishwa, teuzi za kitaaluma, makongamano ya Deep Learning Indaba na Data Science Africa, na matangazo ya kozi kwa mpangilio wa karibuni zaidi.
+        </p>
+
+        <div class="filter-strip" role="group" aria-label="Chuja taarifa kwa kundi">
+          <button type="button" class="filter-btn" aria-pressed="true" data-cat="all">
+            Yote ({sortedItems.length})
+          </button>
+          {categories.map((cat) => (
+            <button type="button" class="filter-btn" aria-pressed="false" data-cat={cat}>
+              {CAT_SW[cat] || cat} ({catCounts[cat]})
+            </button>
+          ))}
+        </div>
+        <p id="swNewsResultCount" class="news-count" aria-live="polite">
+          Inaonyesha taarifa {sortedItems.length} kati ya {sortedItems.length}
+        </p>
+      </header>
+
+      <section class="rule-section" style="padding-top: 0;" id="swNewsContainer">
+        {withDividers.map((item) => (
+          <>
+            {item.showYear && (
+              <div class="year-divider" data-year-group={item.year}>
+                <span>{item.year}</span>
+              </div>
+            )}
+            <article id={item.id} class="news-entry" data-category={item.category}>
+              <p class="entry-head">
+                <span class="entry-cat">{CAT_SW[item.category] || item.category}</span>
+                <span>&middot;</span>
+                <time datetime={item.date}>{item.dateRange || item.date}</time>
+                {item.source && (
+                  <>
+                    <span>&middot;</span>
+                    {item.sourceUrl ? (
+                      <a href={item.sourceUrl} target="_blank" rel="noopener" class="entry-src">
+                        {item.source} &#8599;
+                      </a>
+                    ) : (
+                      <span class="entry-src">{item.source}</span>
+                    )}
+                  </>
+                )}
+              </p>
+
+              <h2>{item.headline}</h2>
+              <p class="entry-body">{item.body}</p>
+
+              {item.slides.length > 0 && (
+                <div class="news-gallery" data-count={item.slides.length}>
+                  <div
+                    class="gallery-track"
+                    tabindex="0"
+                    role="region"
+                    aria-roledescription="picha za tukio"
+                    aria-label={`Picha za ${item.headline}`}
+                  >
+                    {item.slides.map((sl) => {
+                      const thumb = getThumbSrc(sl.src);
+                      const dim = getImageDim(thumb, 640, 420);
+                      const isContain = sl.fit === 'contain';
+                      return (
+                        <figure class="slide">
+                          <button
+                            type="button"
+                            class="zoom-btn"
+                            data-zoom-src={sl.src}
+                            data-zoom-alt={sl.alt}
+                            aria-label={`Kuza picha: ${sl.alt}`}
+                          >
+                            <img
+                              src={thumb}
+                              alt={sl.alt}
+                              width={dim.width}
+                              height={dim.height}
+                              class={isContain ? 'img-contain' : 'img-cover'}
+                              style={!isContain && item.focal ? `object-position: ${item.focal}` : undefined}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </button>
+                          <figcaption>{sl.alt}</figcaption>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                  {item.slides.length > 1 && (
+                    <div class="gallery-bar">
+                      <span>Picha {item.slides.length} (bofya kuona ukubwa kamili)</span>
+                      <div class="gallery-nav">
+                        <button type="button" class="g-prev" aria-label="Picha iliyotangulia">&larr;</button>
+                        <button type="button" class="g-next" aria-label="Picha inayofuata">&rarr;</button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {item.link && (
+                <p class="entry-foot">
+                  {item.link.startsWith('http') ? (
+                    <a href={item.link} target="_blank" rel="noopener" class="text-action">
+                      {item.linkLabel} &#8599;
+                    </a>
+                  ) : (
+                    <a href={item.link.startsWith('/') ? `/sw${item.link === '/courses/' ? '/courses/' : item.link.replace('/sw', '')}` : item.link} class="text-action">
+                      {item.linkLabel} &rarr;
+                    </a>
+                  )}
+                </p>
+              )}
+            </article>
+          </>
+        ))}
+        <div id="swNewsEmptyState" class="filter-empty-state" hidden>
+          <p>Hakuna taarifa zilizolingana na kundi lililochaguliwa.</p>
+          <button type="button" id="swResetNewsFilters" class="filter-btn">Ondoa Vichujio</button>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang="sw" />
+  </div>
+
+  <div id="swLightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="swLbCap">
+    <div class="lb-backdrop"></div>
+    <div class="lb-topbar">
+      <span id="swLbCounter" class="lb-counter tabular-nums">1 / 1</span>
+      <div class="lb-controls">
+        <button id="swLbPrev" type="button" class="lb-nav-btn" aria-label="Picha iliyotangulia">&larr; Nyuma</button>
+        <button id="swLbNext" type="button" class="lb-nav-btn" aria-label="Picha inayofuata">Mbele &rarr;</button>
+        <button id="swLbClose" type="button" class="lb-close" aria-label="Funga dirisha la picha">&times;</button>
+      </div>
+    </div>
+    <figure class="lb-figure">
+      <img
+        id="swLbImg"
+        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        alt="Mwonekano mkubwa wa picha ya tukio"
+        width="1200"
+        height="800"
+      />
+      <figcaption id="swLbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btns = document.querySelectorAll('.filter-btn[data-cat]');
+      var entries = document.querySelectorAll('.news-entry');
+      var dividers = document.querySelectorAll('.year-divider');
+      var countEl = document.getElementById('swNewsResultCount');
+      var emptyEl = document.getElementById('swNewsEmptyState');
+      var resetEl = document.getElementById('swResetNewsFilters');
+
+      function applyCat(cat) {
+        var vis = 0;
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String((b.getAttribute('data-cat') || 'all') === cat));
+        });
+        entries.forEach(function (e) {
+          var match = cat === 'all' || e.getAttribute('data-category') === cat;
+          e.style.display = match ? 'block' : 'none';
+          if (match) vis++;
+        });
+        dividers.forEach(function (d) {
+          d.style.display = cat === 'all' ? 'flex' : 'none';
+        });
+        if (emptyEl) emptyEl.hidden = vis > 0;
+        if (countEl) {
+          countEl.textContent = 'Inaonyesha taarifa ' + vis + ' kati ya ' + entries.length;
+        }
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyCat(btn.getAttribute('data-cat') || 'all');
+        });
+      });
+      resetEl && resetEl.addEventListener('click', function () { applyCat('all'); });
+
+      document.querySelectorAll('.news-gallery').forEach(function (gal) {
+        var track = gal.querySelector('.gallery-track');
+        var prev = gal.querySelector('.g-prev');
+        var next = gal.querySelector('.g-next');
+        if (!track) return;
+        prev && prev.addEventListener('click', function () { track.scrollBy({ left: -track.clientWidth * 0.85, behavior: 'smooth' }); });
+        next && next.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.85, behavior: 'smooth' }); });
+      });
+
+      var lb = document.getElementById('swLightbox');
+      var lbImg = document.getElementById('swLbImg');
+      var lbCap = document.getElementById('swLbCap');
+      var lbCounter = document.getElementById('swLbCounter');
+      var lbPrev = document.getElementById('swLbPrev');
+      var lbNext = document.getElementById('swLbNext');
+      var lbClose = document.getElementById('swLbClose');
+      var lbBackdrop = lb && lb.querySelector('.lb-backdrop');
+      var lastFocus = null;
+      var blankSrc = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      var lbItems = [];
+      var lbIndex = 0;
+
+      function showLbIndex(idx) {
+        if (!lbItems.length || !lbImg || !lbCap) return;
+        lbIndex = (idx + lbItems.length) % lbItems.length;
+        var item = lbItems[lbIndex];
+        lbImg.src = item.getAttribute('data-zoom-src') || blankSrc;
+        lbImg.alt = item.getAttribute('data-zoom-alt') || 'Picha';
+        lbCap.textContent = item.getAttribute('data-zoom-alt') || '';
+        if (lbCounter) lbCounter.textContent = (lbIndex + 1) + ' / ' + lbItems.length;
+        if (lbPrev) lbPrev.disabled = lbItems.length <= 1;
+        if (lbNext) lbNext.disabled = lbItems.length <= 1;
+      }
+
+      function closeLb() {
+        if (!lb) return;
+        lb.hidden = true;
+        document.body.style.overflow = '';
+        if (lbImg) lbImg.src = blankSrc;
+        lastFocus && lastFocus.focus();
+      }
+
+      var container = document.getElementById('swNewsContainer');
+      container && container.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.zoom-btn');
+        if (!trigger || !lb) return;
+        lastFocus = trigger;
+        var gal = trigger.closest('.news-gallery');
+        var scope = gal || trigger.closest('.news-entry');
+        lbItems = scope ? Array.prototype.slice.call(scope.querySelectorAll('.zoom-btn')) : [trigger];
+        showLbIndex(Math.max(0, lbItems.indexOf(trigger)));
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose && lbClose.focus();
+      });
+
+      lbPrev && lbPrev.addEventListener('click', function () { showLbIndex(lbIndex - 1); });
+      lbNext && lbNext.addEventListener('click', function () { showLbIndex(lbIndex + 1); });
+      lbClose && lbClose.addEventListener('click', closeLb);
+      lbBackdrop && lbBackdrop.addEventListener('click', closeLb);
+      document.addEventListener('keydown', function (e) {
+        if (!lb || lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showLbIndex(lbIndex - 1);
+        else if (e.key === 'ArrowRight') showLbIndex(lbIndex + 1);
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .news-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.85rem;
+  }
+  .filter-empty-state {
+    border: 1px solid var(--rule);
+    background: var(--bg-surface);
+    padding: 1.5rem;
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .filter-empty-state[hidden] {
+    display: none;
+  }
+  .year-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-clove);
+  }
+  .year-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule-strong);
+  }
+  .news-entry {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 28px;
+  }
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+  .entry-cat {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-clove);
+    font-weight: 600;
+  }
+  .entry-src {
+    color: var(--accent-forest);
+    text-decoration: none;
+  }
+  a.entry-src:hover {
+    text-decoration: underline;
+  }
+  .news-entry h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .entry-body {
+    color: var(--text-secondary);
+    line-height: 1.68;
+    max-width: 68ch;
+    margin-bottom: 1.15rem;
+  }
+  .news-gallery {
+    margin-bottom: 1rem;
+  }
+  .gallery-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.35rem;
+  }
+  .news-gallery[data-count='1'] .gallery-track {
+    display: block;
+    overflow: visible;
+  }
+  .slide {
+    flex: 0 0 min(420px, 84%);
+    scroll-snap-align: start;
+    border: 1px solid var(--rule);
+    background: var(--bg-surface);
+    padding: 0.45rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .news-gallery[data-count='1'] .slide {
+    max-width: 560px;
+  }
+  .zoom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 280px;
+    padding: 0;
+    border: none;
+    background: var(--bg-secondary);
+    overflow: hidden;
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .zoom-btn img.img-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .zoom-btn img.img-contain {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.45rem;
+    background: var(--bg-surface);
+    display: block;
+  }
+  .slide figcaption {
+    padding: 0.65rem 0.45rem 0.3rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .gallery-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .gallery-nav {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .g-prev,
+  .g-next {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .entry-foot {
+    margin-top: 0.35rem;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .lightbox[hidden] {
+    display: none;
+  }
+  .lb-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 15, 13, 0.9);
+  }
+  .lb-topbar {
+    position: fixed;
+    top: 1rem;
+    left: 1.45rem;
+    right: 1.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    z-index: 3002;
+    pointer-events: none;
+  }
+  .lb-topbar > * {
+    pointer-events: auto;
+  }
+  .lb-counter {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #f8f5ee;
+    background: rgba(21, 20, 18, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.38rem 0.65rem;
+  }
+  .lb-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .lb-nav-btn {
+    min-height: 42px;
+    padding: 0 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(21, 20, 18, 0.85);
+    color: #f8f5ee;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+  .lb-close {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(21, 20, 18, 0.85);
+    color: #f8f5ee;
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+  .lb-figure {
+    position: relative;
+    z-index: 3001;
+    max-width: min(1080px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .lb-figure img {
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--bg-surface);
+  }
+  .lb-figure figcaption {
+    color: #f2efe9;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-align: center;
+    max-width: 70ch;
+  }
+  @media (max-width: 640px) {
+    .zoom-btn {
+      height: 220px;
+    }
+  }
+</style>

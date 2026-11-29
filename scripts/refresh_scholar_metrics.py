@@ -30,8 +30,8 @@ def load_existing() -> dict:
         "orcid": "0000-0002-7969-437X",
         "openalexId": DEFAULT_OPENALEX_AUTHOR_ID,
         "updatedAt": eat_today,
-        "citations": 1273,
-        "citationsSince2021": 1206,
+        "citations": 1281,
+        "citationsSince2021": 1213,
         "citationsSinceYear": 2021,
         "hIndex": 15,
         "i10Index": 17,
@@ -117,7 +117,14 @@ def fetch_from_serpapi(api_key: str, scholar_id: str) -> dict | None:
 
 def fetch_from_scholar_html(scholar_id: str) -> dict | None:
     url = f"https://scholar.google.com/citations?user={scholar_id}&hl=en"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             html = resp.read().decode("utf-8", errors="replace")

@@ -106,6 +106,11 @@ const newsSchema = {
   title="News & Dispatches | Innocent Nyalala · IITM Zanzibar"
   description="Chronological updates on research grants, conference awards, publications, talks, and teaching from Innocent Nyalala at IIT Madras Zanzibar."
   canonical="https://inyalala.github.io/news/"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/news/' },
+    { hreflang: 'sw', href: 'https://inyalala.github.io/sw/news/' },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/news/' }
+  ]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(newsSchema)} />

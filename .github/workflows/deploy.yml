@@ -33,7 +33,7 @@ jobs:
         with:
           fetch-depth: 5
 
-      - name: Guard against unchanged Monday Scholar workflow_run
+      - name: Guard against unchanged Scholar workflow_run
         id: guard
         run: |
           if [ "${{ github.event_name }}" != "workflow_run" ]; then

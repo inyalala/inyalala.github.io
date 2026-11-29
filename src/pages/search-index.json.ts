@@ -46,10 +46,31 @@ export const GET: APIRoute = () => {
     },
     {
       group: 'Pages',
+      title: 'Machapisho na Tasnifu (Kiswahili)',
+      meta: 'Machapisho 41 · Nukuu · Tasnifu',
+      url: '/sw/publications/',
+      keywords: 'kiswahili machapisho publications tasnifu google scholar doi bibtex'
+    },
+    {
+      group: 'Pages',
       title: 'Makala na Miongozo (Kiswahili)',
       meta: 'Insha · Kiunguja · Overleaf · Kampasi ya Bweleo',
       url: '/sw/writing/',
       keywords: 'kiswahili makala miongozo kiunguja overleaf bweleo mwani'
+    },
+    {
+      group: 'Pages',
+      title: 'Habari, Mihadhara na Matukio (Kiswahili)',
+      meta: 'ZRCP · IFAC Agri-Control · Arsya Tech Journal · Tuzo',
+      url: '/sw/news/',
+      keywords: 'kiswahili habari mihadhara zrcp d4t ifac arsya tech journal tuzo'
+    },
+    {
+      group: 'Pages',
+      title: 'Wasifu wa Kitaaluma (Kiswahili)',
+      meta: 'Nyadhifa · Elimu · Bodi za Uhariri',
+      url: '/sw/about/',
+      keywords: 'kiswahili wasifu biography elimu tuzo bodi ya uhariri'
     },
     {
       group: 'Pages',
