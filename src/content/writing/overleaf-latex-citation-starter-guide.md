@@ -50,7 +50,7 @@ Experienced scientific authors rarely write a manuscript straight from the Abstr
 Corrupted citations cost reviewers trust faster than minor typos in prose. Follow three habits across every `.bib` file:
 
 - **Verify DOIs from Primary Records:** Never copy BibTeX blindly from unverified secondary blogs or autocomplete tools that invent volume numbers or swap page ranges. Export `.bib` entries directly from Crossref, ACM Digital Library, IEEE Xplore, Springer, ScienceDirect, or official conference proceedings (`CVPR`, `ICLR`, `PMLR`).
-- **Protect Capitalization with Braces:** BibTeX sentence-cases article titles unless acronyms or proper nouns sit inside braces: write `title={{CropGuardNet}: Lightweight {CNN}-Transformer Networks for {East African} Crops}` rather than losing capitalization on `CNN`, `East African`, or `Swahili`.
+- **Protect Capitalization with Braces:** BibTeX sentence-cases article titles unless acronyms or proper nouns sit inside braces: write `title={{CARA-FM}: Culturally Attuned Foundation Models for {East African} Agriculture}` rather than losing capitalization on `CARA-FM`, `East African`, or `Swahili`.
 - **Use Meaningful Citation Keys:** Naming keys `nyalala2026cloves` or `he2016resnet` makes drafts human-readable inside `\cite{...}` commands and keeps multi-author merges conflict-free. Never leave unused entries sitting uncited inside your submitted `.bib` archive, and check the Overleaf log tab to confirm `0` undefined citations.
 
 ## 4. Tables, Equations & Vector Figures That Pass Review

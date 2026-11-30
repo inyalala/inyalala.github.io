@@ -111,8 +111,10 @@ def check_data_invariants(errors: list[str], ci_mode: bool = False) -> dict:
     cpy = metrics.get("citationsPerYear") or {}
     if not isinstance(cit, int) or cit < 1000:
         errors.append(f"[data] scholar-metrics.json invalid citations={cit}")
-    if not isinstance(tw, int) or tw < 40:
+    if not isinstance(tw, int) or tw < 36:
         errors.append(f"[data] scholar-metrics.json invalid totalWorks={tw}")
+    if (metrics.get("saailUnderReviewCount") or 0) != 0:
+        errors.append(f"[data] scholar-metrics.json saailUnderReviewCount={metrics.get('saailUnderReviewCount')} != 0")
     if metrics.get("citationsPerYearExact") is not True:
         errors.append("[data] scholar-metrics.json citationsPerYearExact is not True")
     if not cpy or sum(cpy.values()) <= 0:
@@ -126,19 +128,35 @@ def check_data_invariants(errors: list[str], ci_mode: bool = False) -> dict:
     if any((it.get("id") or it.get("slug")) == "intelligent-greenhouse-arduino-2016" for it in pub_items if isinstance(it, dict)):
         errors.append("[data] intelligent-greenhouse-arduino-2016 still present in publications.json")
 
+    removed_review_slugs = {
+        "cropguardnet",
+        "capture-session-confounding-cloves",
+        "digital-authoritarianism-east-africa",
+        "digital-ag-platform-failure-east-africa",
+        "institutional-drivers-digital-ag-ssa",
+    }
+    for it in pub_items:
+        if not isinstance(it, dict):
+            continue
+        slug = it.get("slug") or it.get("id") or ""
+        if slug in removed_review_slugs:
+            errors.append(f"[data] Under-review paper slug still present in publications.json: {slug}")
+        if it.get("category") == "preprint" or re.search(r"under\s+(?:peer\s+)?review", f"{it.get('status', '')} {it.get('venue', '')}", re.I):
+            errors.append(f"[data] Under-review publication entry still present: {slug}")
+
     if not ci_mode:
         if cit < 1281:
             errors.append(f"[data] scholar-metrics.json citations={cit} < 1281")
-        if tw != 41:
-            errors.append(f"[data] scholar-metrics.json totalWorks={tw} != 41")
+        if tw != 36:
+            errors.append(f"[data] scholar-metrics.json totalWorks={tw} != 36")
         if ja != 24:
             errors.append(f"[data] scholar-metrics.json journalArticles={ja} != 24")
         if pw != 21:
             errors.append(f"[data] scholar-metrics.json priorWorksCount={pw} != 21")
         if sum(cpy.values()) < 1263:
             errors.append(f"[data] scholar-metrics.json sum(citationsPerYear)={sum(cpy.values())} < 1263")
-        if len(pub_items) != 41:
-            errors.append(f"[data] publications.json count={len(pub_items)} != 41")
+        if len(pub_items) != 36:
+            errors.append(f"[data] publications.json count={len(pub_items)} != 36")
 
     if not (SITE_ROOT / "src" / "data" / "theses.ts").exists():
         errors.append("[data] Missing src/data/theses.ts")
@@ -498,6 +516,14 @@ def audit_dist(ci_mode: bool = False) -> dict:
         # Prohibited literal check (strip script/style slightly to avoid CSS font comments? No, keep strict on HTML)
         for m in PROHIBITED_LITERAL_RE.finditer(raw):
             errors.append(f"[{rel}] Prohibited literal string: {repr(m.group(0))}")
+
+        # Under-review link & slug removal regression check
+        if re.search(
+            r"/papers/(?:cropguardnet|capture-session-confounding-cloves|digital-authoritarianism-east-africa|digital-ag-platform-failure-east-africa|institutional-drivers-digital-ag-ssa)/|Manuscript Under Peer Review|Under Peer Review",
+            raw,
+            re.I,
+        ):
+            errors.append(f"[{rel}] Under-review paper link or notice still present in dist HTML")
 
         # Citation parity check across key pages
         if rel in {"index.html", "about/index.html", "publications/index.html", "media-kit/index.html"}:

@@ -18,11 +18,11 @@ const latestNews = [...newsData.items]
 const activeCourses = COURSES.filter((c) => c.status === 'active');
 
 const selectedSlugs = [
-  'cropguardnet',
   'clove-xai-etri2026',
   'dgs-bench',
   'cloves-4603',
   'cara-fm',
+  'ai-policy-harmonization-tais2026',
   'bafnet-polyp-2025'
 ];
 const selectedPubs = selectedSlugs
@@ -180,7 +180,7 @@ const schemaGraph = {
           <a href="/publications/" class="ledger-cell">
             <span class="ledger-val tabular-nums">{metrics.totalWorks}</span>
             <span class="ledger-name">Cataloged Publications</span>
-            <span class="ledger-meta tabular-nums">{metrics.saailPublishedCount} SAAIL Lab &middot; {metrics.saailUnderReviewCount} in review</span>
+            <span class="ledger-meta tabular-nums">{metrics.saailPublishedCount} SAAIL Lab &middot; {metrics.priorWorksCount} prior (2015&ndash;2024)</span>
           </a>
           <a href="/courses/" class="ledger-cell">
             <span class="ledger-val tabular-nums">{COURSES.length}</span>
@@ -310,7 +310,7 @@ const schemaGraph = {
             <span class="dir-num">01 / Precision Agriculture &amp; Blue Economy</span>
             <h3>Crop Pathology, Cloves, Cashew &amp; Coastal Seaweed</h3>
             <p>
-              Designing compact vision architectures such as CropGuardNet (481.6K parameters, 5.00 ms CPU ONNX), commercial Zanzibar clove datasets and attribution methods (CLOVES-4603 at CVPR 2026 CV4A and clove attribution in ETRI Journal 2026), IC&amp;SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed farms.
+              Designing compact agricultural vision architectures, commercial Zanzibar clove datasets and attribution methods (CLOVES-4603 at CVPR 2026 V4A and clove attribution in ETRI Journal 2026), IC&amp;SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed farms.
             </p>
             <a href="https://saaillab.github.io/projects/cropguard-pathology/" target="_blank" rel="noopener" class="row-ext">SAAIL Project Pages &#8599;</a>
           </article>

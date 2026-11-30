@@ -13,10 +13,10 @@ const pillars = [
     num: 'I · Precision Agriculture & Blue Economy',
     title: 'Agricultural Vision, Commodity Grading & Coastal Seaweed Sensing',
     summary:
-      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans cross-crop pathology (CropGuardNet, 35,420 deduplicated leaf images at 5.00 ms CPU ONNX), commercial Zanzibar clove grading (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), IC&SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed.',
-    image: '/images/research/cropguardnet-architecture.webp',
-    imageAlt: 'CropGuardNet lightweight CNN-Transformer architecture diagram',
-    caption: 'CropGuardNet architecture: 481,574 parameters and 63.8M FLOPs running at 200 FPS on CPU ONNX.',
+      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans commercial Zanzibar clove grading and compositional interpretability (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), smallholder cassava pathology (COMPAG 2025, 2024), IC&SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed.',
+    image: '/images/research/cloves-etri2026-abstract.webp',
+    imageAlt: 'Compositional two-stage clove bud and stem segmentation pipeline achieving 99.45% macro-F1 (ETRI Journal 2026)',
+    caption: 'ETRI Journal 2026 compositional clove XAI pipeline: two-stage segmentation reaches 99.45% macro-F1 and 100% EER across 4,603 ZSTC buds.',
     labHref: 'https://saaillab.github.io/projects/cropguard-pathology/',
     labLabel: 'Crop Pathology & Clove Projects'
   },
@@ -89,15 +89,6 @@ const researchSchema = {
       name: 'CLOVES-4603 Zanzibar Clove Grading Dataset',
       description: 'Lot-aware commercial Zanzibar clove dataset of 4,603 expert-graded images across four ZSTC quality tiers.',
       url: 'https://github.com/saaillab/CLOVES-4603',
-      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
-      creator: { '@id': 'https://inyalala.github.io/#person' }
-    },
-    {
-      '@type': 'Dataset',
-      '@id': 'https://inyalala.github.io/research/#dataset-cropguardnet',
-      name: 'CropGuardNet Deduplicated Multi-Crop Pathology Benchmark',
-      description: 'Perceptually deduplicated 35,420-image benchmark spanning 8 crops and 38 foliar pathology classes.',
-      url: 'https://github.com/saaillab/CropGuardNet',
       license: 'https://creativecommons.org/licenses/by-nc/4.0/',
       creator: { '@id': 'https://inyalala.github.io/#person' }
     },
@@ -217,23 +208,23 @@ const researchSchema = {
 
             <!-- Edges: Pillars -> Systems (including cross-pillar links) -->
             <path d="M 220 62 C 265 62, 265 56, 310 56" class="lin-edge" data-lin="ag cloves" aria-hidden="true" />
-            <path d="M 220 62 C 265 62, 265 110, 310 110" class="lin-edge" data-lin="ag cropguard" aria-hidden="true" />
+            <path d="M 220 62 C 265 62, 265 110, 310 110" class="lin-edge" data-lin="ag carafm" aria-hidden="true" />
             <path d="M 220 124 C 265 124, 265 164, 310 164" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
             <path d="M 220 124 C 275 124, 255 218, 310 218" class="lin-edge lin-edge-cross" data-lin="sw dgs" aria-hidden="true" />
             <path d="M 220 186 C 275 186, 255 56, 310 56" class="lin-edge lin-edge-cross" data-lin="resp cloves" aria-hidden="true" />
-            <path d="M 220 186 C 275 186, 255 110, 310 110" class="lin-edge lin-edge-cross" data-lin="resp cropguard" aria-hidden="true" />
+            <path d="M 220 186 C 275 186, 255 110, 310 110" class="lin-edge lin-edge-cross" data-lin="resp carafm" aria-hidden="true" />
             <path d="M 220 186 C 265 186, 265 218, 310 218" class="lin-edge" data-lin="resp dgs" aria-hidden="true" />
             <path d="M 220 248 C 265 248, 265 270, 310 270" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
 
             <!-- Edges: Systems -> Publications -->
             <path d="M 520 56 C 566 56, 566 56, 612 56" class="lin-edge" data-lin="ag resp cloves" aria-hidden="true" />
-            <path d="M 520 110 C 566 110, 566 110, 612 110" class="lin-edge" data-lin="ag resp cropguard" aria-hidden="true" />
+            <path d="M 520 110 C 566 110, 566 110, 612 110" class="lin-edge" data-lin="ag resp carafm" aria-hidden="true" />
             <path d="M 520 164 C 566 164, 566 164, 612 164" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
             <path d="M 520 218 C 566 218, 566 218, 612 218" class="lin-edge" data-lin="resp sw dgs" aria-hidden="true" />
             <path d="M 520 270 C 566 270, 566 270, 612 270" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
 
             <!-- Column 1: Pillars -->
-            <a href="#agriculture" class="lin-node" data-kind="pillar" data-group="ag" data-systems="cloves cropguard" data-desc="Pillar I: Precision Agriculture & Blue Economy -> CLOVES-4603 & CropGuardNet" aria-label="Pillar 01: Agriculture and Cloves, linked to CLOVES-4603 and CropGuardNet">
+            <a href="#agriculture" class="lin-node" data-kind="pillar" data-group="ag" data-systems="cloves carafm" data-desc="Pillar I: Precision Agriculture & Blue Economy -> CLOVES-4603 & CARA-FM" aria-label="Pillar 01: Agriculture and Cloves, linked to CLOVES-4603 and CARA-FM">
               <rect x="16" y="42" width="204" height="40" rx="2" class="lin-box lin-box-pillar" />
               <text x="28" y="66" class="lin-lbl">01 · Agriculture &amp; Cloves</text>
             </a>
@@ -241,7 +232,7 @@ const researchSchema = {
               <rect x="16" y="104" width="204" height="40" rx="2" class="lin-box lin-box-pillar" />
               <text x="28" y="128" class="lin-lbl">02 · Swahili NLP &amp; Dira</text>
             </a>
-            <a href="#responsible" class="lin-node" data-kind="pillar" data-group="resp" data-systems="dgs cloves cropguard" data-desc="Pillar III: Responsible AI & Policy -> DGS-Bench, CLOVES-4603 & CropGuardNet" aria-label="Pillar 03: Responsible AI and Policy, linked to DGS-Bench, CLOVES-4603, and CropGuardNet">
+            <a href="#responsible" class="lin-node" data-kind="pillar" data-group="resp" data-systems="dgs cloves carafm" data-desc="Pillar III: Responsible AI & Policy -> DGS-Bench, CLOVES-4603 & CARA-FM" aria-label="Pillar 03: Responsible AI and Policy, linked to DGS-Bench, CLOVES-4603, and CARA-FM">
               <rect x="16" y="166" width="204" height="40" rx="2" class="lin-box lin-box-pillar" />
               <text x="28" y="190" class="lin-lbl">03 · Responsible AI &amp; Policy</text>
             </a>
@@ -255,9 +246,9 @@ const researchSchema = {
               <rect x="310" y="38" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="60" class="lin-lbl">CLOVES-4603 (4,603 imgs)</text>
             </a>
-            <a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="cropguard" data-desc="CropGuardNet: 35,420 Deduplicated Leaf Images (5.00 ms ONNX)" aria-label="CropGuardNet GitHub repository, 35,420 deduplicated leaf images">
+            <a href="https://saaillab.github.io/papers/cara-fm/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="carafm" data-desc="CARA-FM: Resource-Aware Agricultural Models (PMLR Vol. 302)" aria-label="CARA-FM framework paper on SAAIL Lab">
               <rect x="310" y="92" width="210" height="36" rx="2" class="lin-box" />
-              <text x="322" y="114" class="lin-lbl">CropGuardNet (481.6K params)</text>
+              <text x="322" y="114" class="lin-lbl">CARA-FM (PMLR Vol. 302)</text>
             </a>
             <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="sw" data-system="dira" data-desc="Dira: Coastal Kiunguja Corpus & Translationese Provenance" aria-label="Dira Swahili Provenance project on SAAIL Lab">
               <rect x="310" y="146" width="210" height="36" rx="2" class="lin-box" />
@@ -277,9 +268,9 @@ const researchSchema = {
               <rect x="612" y="38" width="192" height="36" rx="2" class="lin-box lin-box-out" />
               <text x="624" y="60" class="lin-lbl">Papers: Clove AI &rarr;</text>
             </a>
-            <a href="/publications/?q=cropguardnet" class="lin-node" data-kind="out" data-pillars="ag resp" data-system="cropguard" data-desc="Filter Publications for CropGuardNet & Foliar Pathology" aria-label="Filter publications for CropGuardNet foliar pathology">
+            <a href="/publications/?q=cara-fm" class="lin-node" data-kind="out" data-pillars="ag resp" data-system="carafm" data-desc="Filter Publications for CARA-FM & Agricultural AI" aria-label="Filter publications for CARA-FM agricultural AI">
               <rect x="612" y="92" width="192" height="36" rx="2" class="lin-box lin-box-out" />
-              <text x="624" y="114" class="lin-lbl">Papers: CropGuardNet &rarr;</text>
+              <text x="624" y="114" class="lin-lbl">Papers: CARA-FM &rarr;</text>
             </a>
             <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="out" data-pillars="sw" data-system="dira" data-desc="Open Swahili Dira Corpus & Provenance Portal on SAAIL Lab" aria-label="Open Swahili Dira portal on SAAIL Lab">
               <rect x="612" y="146" width="192" height="36" rx="2" class="lin-box lin-box-out" />
@@ -301,7 +292,7 @@ const researchSchema = {
             <a href="#agriculture" class="lin-mob-p">01 &middot; Agriculture &amp; Cloves</a>
             <span class="lin-mob-links">
               <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener">CLOVES-4603 &#8599;</a> &middot;
-              <a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener">CropGuardNet &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener">ETRI 2026 XAI &#8599;</a> &middot;
               <a href="/publications/?q=clove">Clove Papers &rarr;</a>
             </span>
           </li>
@@ -316,7 +307,7 @@ const researchSchema = {
             <a href="#responsible" class="lin-mob-p">03 &middot; Responsible AI &amp; Policy</a>
             <span class="lin-mob-links">
               <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener">DGS-Bench &#8599;</a> &middot;
-              <a href="/publications/?q=cropguardnet">CropGuardNet Papers &rarr;</a>
+              <a href="/publications/?q=cara-fm">CARA-FM Papers &rarr;</a>
             </span>
           </li>
           <li>
@@ -398,14 +389,14 @@ const researchSchema = {
             </p>
           </article>
           <article class="ds-card">
-            <span class="ds-k">35,420 Leaf Images &middot; 5.00 ms CPU</span>
-            <h3>CropGuardNet Cross-Crop Suite</h3>
+            <span class="ds-k">99.45% Macro-F1 &middot; ETRI Journal 2026</span>
+            <h3>Compositional Clove XAI &amp; EER Audit</h3>
             <p>
-              Perceptually deduplicated 8-crop, 38-class pathology benchmark (80,238 duplicates removed) with quantized CPU ONNX inference and four XAI audits.
+              Two-stage U-Net and ResNet-18 pipeline benchmarked against seven post hoc saliency methods across 4,603 ZSTC clove images (100% Explanation Evidence Ratio).
             </p>
             <p class="ds-links">
-              <a href="https://github.com/saaillab/CropGuardNet" target="_blank" rel="noopener" class="text-action">Code &amp; Splits &#8599;</a>
-              <a href="https://saaillab.github.io/papers/cropguardnet/" target="_blank" rel="noopener" class="text-action">Paper Portal &#8599;</a>
+              <a href="https://doi.org/10.4218/etrij.2026-0225" target="_blank" rel="noopener" class="text-action">ETRI Journal DOI &#8599;</a>
+              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener" class="text-action">Paper Portal &#8599;</a>
             </p>
           </article>
           <article class="ds-card">

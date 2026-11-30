@@ -134,15 +134,8 @@ export const ABCS_ENTRIES: AbcEntry[] = [
     openProblems:
       'Field co-infections where multiple pathogens appear on the same leaf, healthy leaves falsely flagged for severe disease, and scarce annotated cohorts in new districts remain central risks.',
     ourResearch: {
-      lead: 'Spanning cross-crop leaf networks, weakened-signal cassava restoration, and early livestock screening:',
+      lead: 'Spanning weakened-signal cassava restoration and early livestock screening:',
       refs: [
-        {
-          title: 'CropGuardNet: A Unified Lightweight CNN-Transformer Framework with Multi-Scale Attention and Explainable AI',
-          venue: 'SAAIL Lab (Under Review)',
-          year: 2026,
-          note: '481,574 parameters (5.00 ms CPU ONNX) trained on 35,420 UUID- and pHash-deduplicated leaf images across 8 crops and 38 classes (99.17% accuracy).',
-          href: 'https://saaillab.github.io/papers/cropguardnet/'
-        },
         {
           title: 'Rectifying the extremely weakened signals for cassava leaf disease detection',
           venue: 'Computers and Electronics in Agriculture',
@@ -191,13 +184,6 @@ export const ABCS_ENTRIES: AbcEntry[] = [
           year: 2026,
           note: 'Formulates sub-5 MB edge-first architectural constraints alongside solar-aware rural adaptation.',
           href: 'https://saaillab.github.io/papers/cara-fm/'
-        },
-        {
-          title: 'CropGuardNet ONNX CPU Benchmark (1.84 MB, 5.00 ms Latency)',
-          venue: 'SAAIL Lab · GitHub Release',
-          year: 2026,
-          note: 'Demonstrates 200 FPS CPU inference without external cloud dependencies.',
-          href: 'https://saaillab.github.io/papers/cropguardnet/'
         }
       ]
     }
@@ -328,13 +314,6 @@ export const ABCS_ENTRIES: AbcEntry[] = [
           year: 2025,
           note: 'Co-designed grading decision criteria and explainability expectations directly with ZSTC master graders.',
           href: 'https://saaillab.github.io/papers/clove-codesign-africhi2025/'
-        },
-        {
-          title: 'Launched, Celebrated, Forgotten: A Critical Review of Why Digital and AI-Enabled Agriculture Platforms Fail, Stall, or Survive in East Africa',
-          venue: 'SAAIL Lab (Under Review)',
-          year: 2026,
-          note: 'Examines trust breakdown, incentive mismatch, and governance gaps behind post-pilot platform abandonment.',
-          href: 'https://saaillab.github.io/papers/digital-ag-platform-failure-east-africa/'
         }
       ]
     }
@@ -530,13 +509,6 @@ export const ABCS_ENTRIES: AbcEntry[] = [
           href: 'https://saaillab.github.io/papers/zstc-clove-v1/'
         },
         {
-          title: 'Capture-session confounding undermines the measurement validity of deep learning clove grading',
-          venue: 'SAAIL Lab (Under Review)',
-          year: 2026,
-          note: 'Exposed how 16 of 17 neural networks collapse from 99% to 29-47% on unseen acquisition sessions.',
-          href: 'https://saaillab.github.io/papers/capture-session-confounding-cloves/'
-        },
-        {
           title: 'On-line weight estimation of broiler carcass and cuts by a computer vision system',
           venue: 'Poultry Science (Vol. 100)',
           year: 2021,
@@ -692,13 +664,6 @@ export const ABCS_ENTRIES: AbcEntry[] = [
           year: 2026,
           note: 'Achieved 99.45% macro-F1 and 100% Explanation Evidence Ratio (EER) across 4,603 ZSTC clove samples.',
           href: 'https://doi.org/10.4218/etrij.2026-0225'
-        },
-        {
-          title: 'CropGuardNet Four-Family XAI Faithfulness Audit (Deletion & Insertion AUC)',
-          venue: 'SAAIL Lab',
-          year: 2026,
-          note: 'Audits Grad-CAM++, HiResCAM, ScoreCAM, and EigenCAM across 8 crop species.',
-          href: 'https://saaillab.github.io/papers/cropguardnet/'
         }
       ]
     }

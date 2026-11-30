@@ -35,14 +35,14 @@ def load_existing() -> dict:
         "citationsSinceYear": 2021,
         "hIndex": 15,
         "i10Index": 17,
-        "totalWorks": 41,
+        "totalWorks": 36,
         "saailPublishedCount": 15,
-        "saailUnderReviewCount": 5,
+        "saailUnderReviewCount": 0,
         "priorWorksCount": 21,
         "journalArticles": 24,
         "conferencePapers": 12,
         "grantsAwarded": 3,
-        "openAccessCount": 24,
+        "openAccessCount": 23,
         "source": "baseline",
     }
 

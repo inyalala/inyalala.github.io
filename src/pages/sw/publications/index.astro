@@ -10,15 +10,12 @@ import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, 
 const pageUrl = 'https://inyalala.github.io/sw/publications/';
 
 const sortedPubs = [...PUBLICATIONS].sort((a, b) => {
-  if (a.slug === 'cropguardnet') return -1;
-  if (b.slug === 'cropguardnet') return 1;
   if (b.year !== a.year) return b.year - a.year;
   return b.dateISO.localeCompare(a.dateISO);
 });
 
 const saailCount = sortedPubs.filter((p) => p.isSaailLab).length;
 const priorCount = sortedPubs.filter((p) => !p.isSaailLab).length;
-const underReviewCount = sortedPubs.filter((p) => p.category === 'preprint').length;
 const journalCount = sortedPubs.filter((p) => p.category === 'journal').length;
 const confCount = sortedPubs.filter((p) => p.category === 'conference' || p.category === 'workshop').length;
 const openAccessCount = sortedPubs.filter((p) => p.openAccess).length;
@@ -33,8 +30,7 @@ function formatThesisApa(th: (typeof THESES)[number]): string {
   return `Nyalala, I. (${th.year}). ${th.title} [${th.degree}, ${th.institution}]. https://inyalala.github.io/publications/theses/${th.slug}/`;
 }
 
-function statusSw(status: string, cat: string): string {
-  if (cat === 'preprint' || status.toLowerCase().includes('review')) return 'Chini ya Mapitio ya Rika';
+function statusSw(status: string, _cat: string): string {
   if (status.toLowerCase().includes('accepted')) return 'Imekubaliwa';
   return 'Imechapishwa';
 }
@@ -101,7 +97,7 @@ const swPubSchema = {
         <span class="mono-eyebrow">Orodha ya Kitaaluma &middot; 2015 - 2026</span>
         <h1 class="page-title">Machapisho na Tasnifu ({sortedPubs.length})</h1>
         <p class="page-lead">
-          Fahirisi kamili inayojumuisha makala {saailCount} za Maabara ya SAAIL ({metrics.saailPublishedCount} zilizochapishwa au kukubaliwa, {underReviewCount} zilizo chini ya mapitio ya rika) pamoja na tafiti {priorCount} za awali (2015-2024) zinazohifadhiwa hapa.
+          Fahirisi kamili inayojumuisha makala {saailCount} za Maabara ya SAAIL zilizochapishwa au kukubaliwa pamoja na tafiti {priorCount} za awali (2015-2024) zinazohifadhiwa hapa.
         </p>
         <div class="pub-ext-links">
           <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener" class="text-action">Google Scholar &#8599;</a>
@@ -142,7 +138,6 @@ const swPubSchema = {
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="conference">Mikutano ({confCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="saail">SAAIL Lab ({saailCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="oa">Ufikivu Huria ({openAccessCount})</button>
-            <button type="button" class="filter-btn" aria-pressed="false" data-filter="preprint">Chini ya Mapitio ({underReviewCount})</button>
           </div>
           <div class="search-sort">
             <input type="search" id="swPubSearch" class="search-input" placeholder="Tafuta kichwa, mwandishi, jarida, au mada..." aria-label="Tafuta machapisho" />
@@ -160,7 +155,6 @@ const swPubSchema = {
         <ol id="swPubList" class="bib-list">
           {sortedPubs.map((pub) => {
             const bibId = `sw-bib-${pub.slug}`;
-            const isUnderReview = pub.category === 'preprint';
             return (
               <li
                 class="pub-entry"
@@ -170,7 +164,7 @@ const swPubSchema = {
               >
                 <div class="pub-yr-col">
                   <span class="pub-yr tabular-nums">{pub.year}</span>
-                  <span class:list={['pub-short', { 'is-review': isUnderReview }]}>{pub.venueShort}</span>
+                  <span class="pub-short">{pub.venueShort}</span>
                   <span class="pub-lab">{pub.isSaailLab ? 'Maabara ya SAAIL' : 'Utafiti wa Awali'} &middot; {statusSw(pub.status, pub.category)}</span>
                   {pub.award && <span class="pub-award">{pub.award}</span>}
                   {pub.citations > 0 && <span class="pub-cit tabular-nums">Nukuu {pub.citations}</span>}
@@ -307,7 +301,6 @@ const swPubSchema = {
             (activeFilter === 'saail' && saail) ||
             (activeFilter === 'journal' && cat === 'journal') ||
             (activeFilter === 'conference' && (cat === 'conference' || cat === 'workshop')) ||
-            (activeFilter === 'preprint' && cat === 'preprint') ||
             (activeFilter === 'oa' && oa);
           var matchSearch = !q || (card.textContent || '').toLowerCase().indexOf(q) !== -1;
           var show = matchTab && matchSearch;
