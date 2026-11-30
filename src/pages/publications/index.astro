@@ -8,15 +8,12 @@ import metrics from '../../data/scholar-metrics.json';
 import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, websiteEntity } from '../../data/schema';
 
 const sortedPubs = [...PUBLICATIONS].sort((a, b) => {
-  if (a.slug === 'cropguardnet') return -1;
-  if (b.slug === 'cropguardnet') return 1;
   if (b.year !== a.year) return b.year - a.year;
   return b.dateISO.localeCompare(a.dateISO);
 });
 
 const saailCount = sortedPubs.filter((p) => p.isSaailLab).length;
 const priorCount = sortedPubs.filter((p) => !p.isSaailLab).length;
-const underReviewCount = sortedPubs.filter((p) => p.category === 'preprint').length;
 const openAccessCount = sortedPubs.filter((p) => p.openAccess).length;
 const datedCitationSum = Object.values(metrics.citationsPerYear).reduce((a, b) => a + b, 0);
 const undatedCitationDelta = Math.max(0, metrics.citations - datedCitationSum);
@@ -203,7 +200,7 @@ const schemaCollection = {
         <span class="mono-eyebrow">Scholarly Bibliography &middot; 2015 - 2026</span>
         <h1 class="page-title">Publications ({sortedPubs.length})</h1>
         <p class="page-lead">
-          Complete publication index spanning {saailCount} SAAIL Lab works ({metrics.saailPublishedCount} published or accepted, {underReviewCount} under review; project pages on{' '}
+          Complete publication index spanning {saailCount} published or accepted SAAIL Lab works (project pages on{' '}
           <a href="https://saaillab.github.io/publications/" target="_blank" rel="noopener" class="inline-link">SAAIL Lab &#8599;</a>) and {priorCount} prior studies (2015–2024) hosted natively in this personal archive.
         </p>
 
@@ -381,7 +378,6 @@ const schemaCollection = {
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="saail">SAAIL Lab ({saailCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="journal">Journals</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="conference">Conferences &amp; Workshops</button>
-            <button type="button" class="filter-btn" aria-pressed="false" data-filter="preprint">Under Review ({underReviewCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="oa">Open Access ({openAccessCount})</button>
           </div>
 
@@ -449,7 +445,7 @@ const schemaCollection = {
               >
                 <div class="pub-yr-col">
                   <span class="pub-yr tabular-nums">{pub.year}</span>
-                  <span class:list={['pub-short', pub.category === 'preprint' ? 'is-review' : '']}>{pub.venueShort}</span>
+                  <span class="pub-short">{pub.venueShort}</span>
                   {pub.isSaailLab && <span class="pub-lab">SAAIL Lab</span>}
                   {pub.award && <span class="pub-award">{pub.award}</span>}
                   {pub.citations > 0 && (
@@ -572,7 +568,7 @@ const schemaCollection = {
           <h2 class="section-h">Graduate Thesis Monographs ({THESES.length})</h2>
         </div>
         <p class="section-intro">
-          Doctoral and master&rsquo;s engineering degree monographs are indexed separately from the {sortedPubs.length} journal articles, peer-reviewed conference papers, and manuscripts under review above.
+          Doctoral and master&rsquo;s engineering degree monographs are indexed separately from the {sortedPubs.length} peer-reviewed journal articles, conference papers, and workshop publications above.
         </p>
 
         <ol class="bib-list">
@@ -835,7 +831,6 @@ const schemaCollection = {
           (activeFilter === 'saail' && saail) ||
           (activeFilter === 'journal' && cat === 'journal') ||
           (activeFilter === 'conference' && (cat === 'conference' || cat === 'workshop')) ||
-          (activeFilter === 'preprint' && cat === 'preprint') ||
           (activeFilter === 'oa' && oa);
 
         var matchYear = !activeYear || yr === activeYear;

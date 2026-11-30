@@ -14,10 +14,10 @@ const pillarsSw = [
     num: 'I · Kilimo cha Usahihi na Uchumi wa Buluu',
     title: 'Utambuzi wa Magonjwa ya Mazao, Karafuu za ZSTC na Mwani wa Zanzibar',
     summary:
-      'Mazao ya wakulima wadogo na mwani wa pwani yanahitaji modeli nyepesi za kompyuta zinazofanya kazi bila intaneti kwenye simu janja za kawaida. Utafiti unahusisha CropGuardNet (picha 35,420 zilizohakikiwa, kasi ya 5.00 ms CPU ONNX), uwekaji daraja wa karafuu za Zanzibar (CLOVES-4603, ETRI Journal 2026, CVPR 2026 CV4A), mradi wa CashewAI unaofadhiliwa na IC&SR, na ufuatiliaji wa joto la bahari kwa wakulima wa mwani.',
-    image: '/images/research/cropguardnet-architecture.webp',
-    imageAlt: 'Mchoro wa usanifu wa modeli nyepesi ya CropGuardNet CNN-Transformer',
-    caption: 'Usanifu wa CropGuardNet: paramita 481,574 na FLOPs milioni 63.8 katika CPU ONNX.',
+      'Mazao ya wakulima wadogo na mwani wa pwani yanahitaji modeli nyepesi za kompyuta zinazofanya kazi bila intaneti kwenye simu janja za kawaida. Utafiti unahusisha uwekaji daraja wa karafuu za Zanzibar kwa njia ya uwazi (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), utambuzi wa magonjwa ya mihogo (COMPAG 2025, 2024), mradi wa CashewAI unaofadhiliwa na IC&SR, na ufuatiliaji wa joto la bahari kwa wakulima wa mwani.',
+    image: '/images/research/cloves-etri2026-abstract.webp',
+    imageAlt: 'Mfumo wa hatua mbili wa ETRI Journal 2026 wa kutenganisha karafuu kabla ya kuainisha daraja',
+    caption: 'Mfumo wa uwazi wa ETRI Journal 2026: hatua mbili za utenganishaji zinafikia 99.45% macro-F1 na 100% EER kwenye picha 4,603 za karafuu za ZSTC.',
     labHref: 'https://saaillab.github.io/projects/cropguard-pathology/',
     labLabel: 'Miradi ya Mazao na Karafuu (SAAIL Lab)'
   },
@@ -66,9 +66,9 @@ const datasetsSw = [
     href: 'https://github.com/saaillab/CLOVES-4603'
   },
   {
-    code: 'CropGuardNet',
-    scope: 'Picha 35,420 za majani · Mazao 8 · Madaraja 38 ya magonjwa',
-    href: 'https://github.com/saaillab/CropGuardNet'
+    code: 'ETRI 2026 Clove XAI',
+    scope: '99.45% macro-F1 · 100% EER · Mfumo wa hatua mbili wa ZSTC',
+    href: 'https://saaillab.github.io/papers/clove-xai-etri2026/'
   },
   {
     code: 'DGS-Bench',
@@ -107,17 +107,6 @@ const swResearchSchema = {
       description: 'Mkusanyiko wa picha 4,603 za karafuu za biashara za Zanzibar zilizopangwa na wataalamu wa ZSTC katika madaraja manne.',
       url: 'https://github.com/saaillab/CLOVES-4603',
       sameAs: 'https://inyalala.github.io/research/#dataset-cloves-4603',
-      inLanguage: 'sw-TZ',
-      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
-      creator: { '@id': 'https://inyalala.github.io/#person' }
-    },
-    {
-      '@type': 'Dataset',
-      '@id': `${pageUrl}#dataset-cropguardnet`,
-      name: 'CropGuardNet: Kipimo cha Magonjwa ya Majani ya Mazao Mengi',
-      description: 'Mkusanyiko wa picha 35,420 zilizosafishwa zinazoshughulikia mazao 8 na madaraja 38 ya magonjwa ya majani.',
-      url: 'https://github.com/saaillab/CropGuardNet',
-      sameAs: 'https://inyalala.github.io/research/#dataset-cropguardnet',
       inLanguage: 'sw-TZ',
       license: 'https://creativecommons.org/licenses/by-nc/4.0/',
       creator: { '@id': 'https://inyalala.github.io/#person' }

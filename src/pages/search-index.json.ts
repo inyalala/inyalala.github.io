@@ -91,7 +91,7 @@ export const GET: APIRoute = () => {
       title: 'Research Agenda & Grants',
       meta: 'CashewAI · Agriculture · Swahili NLP · Health ML',
       url: '/research/',
-      keywords: 'research pillars grants cashewai cropguardnet cloves zstc placentavision datasets'
+      keywords: 'research pillars grants cashewai cloves zstc placentavision datasets'
     },
     {
       group: 'Pages',
