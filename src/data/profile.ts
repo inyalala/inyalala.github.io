@@ -155,21 +155,21 @@ export const PROFILE = {
   ],
   awardsAndService: [
     {
-      year: '2026 - Present',
+      year: 'Mar 2026 - Present',
       title: 'Emerging Technologies Advisor, Nyota Tech Hub (Zanzibar)',
       detail: 'Serving on the multidisciplinary advisory board of Nyota Tech Hub (operating under ZRCP in Kiembesamaki, Zanzibar), advising local technology startups and training programs across AgriTech, GovTech, and applied AI.',
       url: 'https://nyotahub.co.tz/team/advisory',
       linkLabel: 'Nyota Tech Hub Advisory Board'
     },
     {
-      year: '2026 - Present',
+      year: 'Apr 2026 - Present',
       title: 'Data Science for Agriculture Expert, BeyondData ICT (Mombasa, Kenya)',
       detail: 'Member of the multidisciplinary expert panel at BeyondData ICT in Mombasa, Kenya, contributing agricultural data science and applied AI expertise for East African food systems.',
       url: 'https://beyonddataict.com/team',
       linkLabel: 'BeyondData ICT Expert Panel'
     },
     {
-      year: '2026',
+      year: 'Oct 2026',
       title: 'Keynote Speaker, Datathon Pwani 2026 (Mombasa, Kenya)',
       detail: 'Featured on the keynote speaker lineup for Datathon Pwani 2026 (October 2-3, 2026, Kidis Robotics and Main Conference Hall, Mombasa, Kenya), organized by BeyondData ICT, Young AI Leaders Mombasa Hub, and Alliance4AI.',
       url: 'https://www.datathonpwani.co.ke/speakers',

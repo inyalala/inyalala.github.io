@@ -478,7 +478,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     display: block;
   }
   .article-toc {
-    max-width: 68ch;
+    max-width: 100%;
     border-top: 1px solid var(--rule-strong);
     border-bottom: 1px solid var(--rule);
     padding: 0.75rem 0 0.85rem;
@@ -537,7 +537,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   @media (min-width: 1180px) {
     .essay-body-layout.has-toc {
       display: grid;
-      grid-template-columns: minmax(0, 66ch) minmax(185px, 1fr);
+      grid-template-columns: minmax(0, 1fr) 210px;
       gap: 2rem;
       align-items: start;
     }
@@ -572,7 +572,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
       max-width: 1060px;
     }
     .essay-body-layout.has-toc {
-      grid-template-columns: minmax(0, 68ch) minmax(200px, 1fr);
+      grid-template-columns: minmax(0, 1fr) 225px;
       gap: 2.5rem;
     }
   }
@@ -583,7 +583,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   }
 
   .prose-body {
-    max-width: 68ch;
+    max-width: 100%;
     font-size: 1.07rem;
     line-height: 1.76;
     color: var(--text-primary);
