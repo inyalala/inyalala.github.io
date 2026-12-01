@@ -58,6 +58,16 @@ export function personEntity(lang: 'en' | 'sw' = 'en') {
         '@type': 'ResearchOrganization',
         name: PROFILE.labShort,
         url: PROFILE.labUrl
+      },
+      {
+        '@type': 'Organization',
+        name: 'Nyota Tech Hub (ZRCP, Zanzibar)',
+        url: 'https://nyotahub.co.tz/team/advisory'
+      },
+      {
+        '@type': 'Organization',
+        name: 'BeyondData ICT',
+        url: 'https://beyonddataict.com/team'
       }
     ],
     alumniOf: {
@@ -67,7 +77,8 @@ export function personEntity(lang: 'en' | 'sw' = 'en') {
     award: [
       'Deep Learning Indaba 2026 Best Poster Award (Lagos, Nigeria)',
       'Deep Learning Indaba 2025 Best Poster Award (Kigali, Rwanda)',
-      'IC&SR IIT Madras Exploratory Research Project Grant (ERP 2026-27)'
+      'IC&SR IIT Madras Exploratory Research Project Grant (ERP 2026-27)',
+      'MDPI Animals 2025 Acknowledged Peer Reviewer'
     ],
     workLocation: {
       '@type': 'Place',
@@ -105,7 +116,10 @@ export function personEntity(lang: 'en' | 'sw' = 'en') {
       'https://www.researchgate.net/profile/Innocent-Nyalala',
       'https://loop.frontiersin.org/people/277165/overview',
       'https://sciprofiles.com/profile/1588237',
-      'https://link.springer.com/journal/44163/editorial-board'
+      'https://link.springer.com/journal/44163/editorial-board',
+      'https://nyotahub.co.tz/team/advisory',
+      'https://beyonddataict.com/team',
+      'https://www.datathonpwani.co.ke/speakers'
     ]
   };
 }

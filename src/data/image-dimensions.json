@@ -726,5 +726,29 @@
   "/images/writing/zanzibar-seaweed-coast.webp": {
     "width": 1200,
     "height": 750
+  },
+  "/images/news/nyota-tech-hub-advisory.webp": {
+    "width": 1024,
+    "height": 601
+  },
+  "/images/thumbs/news/nyota-tech-hub-advisory.webp": {
+    "width": 680,
+    "height": 399
+  },
+  "/images/news/beyonddata-ict-expert.webp": {
+    "width": 1024,
+    "height": 673
+  },
+  "/images/thumbs/news/beyonddata-ict-expert.webp": {
+    "width": 680,
+    "height": 447
+  },
+  "/images/news/datathon-pwani-2026-speakers.webp": {
+    "width": 1024,
+    "height": 677
+  },
+  "/images/thumbs/news/datathon-pwani-2026-speakers.webp": {
+    "width": 680,
+    "height": 450
   }
 }

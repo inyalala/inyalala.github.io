@@ -60,7 +60,28 @@ const educationSw = [
   }
 ];
 
-const awardsSw = [
+const awardsSw: Array<{ year: string; title: string; detail: string; url?: string; linkLabel?: string }> = [
+  {
+    year: '2026 - Sasa',
+    title: 'Mshauri wa Teknolojia Changa (Emerging Technologies Advisor), Nyota Tech Hub (Zanzibar)',
+    detail: 'Mjumbe wa bodi ya ushauri ya Nyota Tech Hub (chini ya ZRCP, Kiembesamaki, Zanzibar), akishauri kampuni chipukizi na programu za kidijitali katika AgriTech, GovTech, na AI tumizi.',
+    url: 'https://nyotahub.co.tz/team/advisory',
+    linkLabel: 'Bodi ya Ushauri ya Nyota Tech Hub'
+  },
+  {
+    year: '2026 - Sasa',
+    title: 'Mtaalamu wa Sayansi ya Data katika Kilimo, BeyondData ICT (Mombasa, Kenya)',
+    detail: 'Mwanachama wa jopo la wataalamu la BeyondData ICT mjini Mombasa, Kenya, akichangia utaalamu wa sayansi ya data ya kilimo na AI kwa mifumo ya chakula Afrika Mashariki.',
+    url: 'https://beyonddataict.com/team',
+    linkLabel: 'Jopo la Wataalamu la BeyondData ICT'
+  },
+  {
+    year: '2026',
+    title: 'Mzungumzaji Mkuu (Keynote Speaker), Datathon Pwani 2026 (Mombasa, Kenya)',
+    detail: 'Aliangaziwa kama mzungumzaji mkuu katika Datathon Pwani 2026 (2-3 Oktoba 2026, Kidis Robotics na Ukumbi Mkuu wa Mikutano, Mombasa, Kenya) iliyoandaliwa na BeyondData ICT, Young AI Leaders Mombasa Hub, na Alliance4AI.',
+    url: 'https://www.datathonpwani.co.ke/speakers',
+    linkLabel: 'Wazungumzaji wa Datathon Pwani 2026'
+  },
   {
     year: '2026 - 2027',
     title: 'Mjumbe wa Kamati ya Kimataifa ya Programu, Kongamano la IFAC la Roboti za Kilimo na Uotomatiki (Agri-Control 2027)',
@@ -85,6 +106,13 @@ const awardsSw = [
     year: '2026',
     title: 'Ruzuku ya Safari ya AI4EAC / Kongamano la 4 la EAC STI ($980)',
     detail: 'Ufadhili wa ushindani kuwasilisha utafiti wa ZSTC-Clove-V1 huko Kigali, Rwanda.'
+  },
+  {
+    year: '2025',
+    title: 'Mkaguzi wa Rika Aliyetambuliwa Rasmi, Jarida la Animals (MDPI)',
+    detail: 'Alitambuliwa katika orodha ya mwaka ya MDPI Animals (ISSN 2076-2615) ya Wakaguzi wa Mwaka 2025 (ripoti 19,079 kutoka nchi 113) kwa ukaguzi wa tafiti za mifugo na maono ya kompyuta katika kilimo.',
+    url: 'https://www.mdpi.com/journal/animals',
+    linkLabel: 'Jarida la MDPI Animals'
   },
   {
     year: '2025',
@@ -262,6 +290,13 @@ const swAboutSchema = {
               <div>
                 <strong>{aw.title}</strong>
                 <p>{aw.detail}</p>
+                {aw.url && aw.linkLabel && (
+                  <p style="margin-top: 0.35rem;">
+                    <a href={aw.url} target="_blank" rel="noopener" class="inline-link">
+                      {aw.linkLabel} &#8599;
+                    </a>
+                  </p>
+                )}
               </div>
             </li>
           ))}

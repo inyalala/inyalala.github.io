@@ -166,6 +166,13 @@ const aboutSchema = {
               <div>
                 <strong>{aw.title}</strong>
                 <p>{aw.detail}</p>
+                {aw.url && aw.linkLabel && (
+                  <p style="margin-top: 0.35rem;">
+                    <a href={aw.url} target="_blank" rel="noopener" class="inline-link">
+                      {aw.linkLabel} &#8599;
+                    </a>
+                  </p>
+                )}
               </div>
             </li>
           ))}
