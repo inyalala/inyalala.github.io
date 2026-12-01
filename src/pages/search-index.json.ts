@@ -98,7 +98,7 @@ export const GET: APIRoute = () => {
       title: 'Biography & Academic Career',
       meta: 'Appointments · NAU PhD · Egerton · IITMZ',
       url: '/about/',
-      keywords: 'biography cv education awards nanjing agricultural university egerton'
+      keywords: 'biography cv education awards nanjing agricultural university egerton nyota tech hub beyonddata ict datathon pwani mdpi animals advisor keynote'
     },
     {
       group: 'Pages',

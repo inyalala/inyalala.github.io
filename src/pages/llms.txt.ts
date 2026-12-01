@@ -57,6 +57,7 @@ export const GET: APIRoute = () => {
     ...THESES.map((t) => `- ${t.shortLabel}: https://inyalala.github.io/publications/theses/${t.slug}/`),
     `- Essays, Research Notes, ABCs of AI in Agriculture & Guides (${WRITING_POSTS.length}): https://inyalala.github.io/writing/`,
     '- Chronological News, Conference Talks & Media Archive: https://inyalala.github.io/news/',
+    '- Advisory, Expert Panel & Reviewer Roles: Emerging Technologies Advisor at Nyota Tech Hub (https://nyotahub.co.tz/team/advisory), Data Science for Agriculture Expert at BeyondData ICT (https://beyonddataict.com/team), Keynote Speaker at Datathon Pwani 2026 (https://www.datathonpwani.co.ke/speakers), and 2025 Acknowledged Peer Reviewer for MDPI Animals (https://www.mdpi.com/journal/animals)',
     '- SAAIL Lab Project Websites, Datasets & Team: https://saaillab.github.io/',
     '- Machine-Readable Search Index: https://inyalala.github.io/search-index.json',
     '- RSS Feed: https://inyalala.github.io/feed.xml',

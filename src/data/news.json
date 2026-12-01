@@ -19,6 +19,24 @@
       "sourceUrl": "https://5thconference.zrcp.or.tz/"
     },
     {
+      "id": "2026-11-30-nyota-tech-hub-advisor",
+      "date": "2026-11-30",
+      "dateRange": "2026 - Present",
+      "category": "Appointment",
+      "featured": false,
+      "headline": "Emerging Technologies Advisor on Nyota Tech Hub Advisory Board (Zanzibar)",
+      "summary": "Listed on the multidisciplinary advisory board of Nyota Tech Hub (operating under ZRCP in Kiembesamaki, Zanzibar), advising startups and digital initiatives in AgriTech, GovTech, and applied AI.",
+      "body": "Serving as Emerging Technologies Advisor on the multidisciplinary advisory board of Nyota Tech Hub in Kiembesamaki, Zanzibar (operating under ZRCP, the Zanzibar Research Center for Socio-Economic and Policy Analysis), helping guide local innovation programs in AgriTech, cybersecurity, GovTech, and applied artificial intelligence.",
+      "link": "https://nyotahub.co.tz/team/advisory",
+      "linkLabel": "View Nyota Tech Hub Advisory Board",
+      "image": "/images/news/nyota-tech-hub-advisory.webp",
+      "imageAlt": "Nyota Tech Hub Advisory Board profile listing Innocent Nyalala as Emerging Technologies Advisor in Zanzibar",
+      "focal": "50% 45%",
+      "fit": "contain",
+      "source": "Nyota Tech Hub (ZRCP)",
+      "sourceUrl": "https://nyotahub.co.tz/team/advisory"
+    },
+    {
       "id": "2026-11-26-ifac-agricontrol-2027-ipc",
       "date": "2026-11-26",
       "dateRange": "November 2026",
@@ -72,6 +90,24 @@
       "sourceUrl": "https://inyalala.github.io/iitmz-teaching-site/"
     },
     {
+      "id": "2026-10-15-beyonddata-ict-agri-expert",
+      "date": "2026-10-15",
+      "dateRange": "2026 - Present",
+      "category": "Appointment",
+      "featured": false,
+      "headline": "Featured as Data Science for Agriculture Expert at BeyondData ICT (Kenya)",
+      "summary": "Named to the multidisciplinary expert panel at BeyondData ICT in Mombasa, Kenya, specializing in agricultural data science and resilient East African food systems.",
+      "body": "Included on the multidisciplinary expert panel of BeyondData ICT in Mombasa, Kenya as Data Science for Agriculture Expert, supporting practical agricultural analytics, decision modeling, and capacity-building initiatives across East Africa.",
+      "link": "https://beyonddataict.com/team",
+      "linkLabel": "View BeyondData ICT Expert Panel",
+      "image": "/images/news/beyonddata-ict-expert.webp",
+      "imageAlt": "BeyondData ICT Team Experts directory listing Innocent Nyalala as Data Science for Agriculture Expert",
+      "focal": "50% 40%",
+      "fit": "contain",
+      "source": "BeyondData ICT",
+      "sourceUrl": "https://beyonddataict.com/team"
+    },
+    {
       "id": "2026-10-05-etri-journal-clove-xai",
       "date": "2026-10-05",
       "dateRange": "October 2026",
@@ -95,6 +131,24 @@
       ],
       "source": "SAAIL Lab Paper Page",
       "sourceUrl": "https://saaillab.github.io/papers/clove-xai-etri2026/"
+    },
+    {
+      "id": "2026-10-02-datathon-pwani-2026-keynote",
+      "date": "2026-10-02",
+      "dateRange": "2 - 3 October 2026",
+      "category": "Talk",
+      "featured": false,
+      "headline": "Keynote Speaker Lineup for Datathon Pwani 2026 in Mombasa, Kenya (Oct 2-3, 2026)",
+      "summary": "Featured on the keynote speaker lineup for Datathon Pwani 2026 in Mombasa, Kenya (October 2-3, 2026 at Kidis Robotics and Main Conference Hall), organized by BeyondData ICT and regional partners.",
+      "body": "Featured as a Keynote Speaker on the official speaker lineup for Datathon Pwani 2026 in Mombasa, Kenya (October 2 at Kidis Robotics and October 3 at the Main Conference Hall), a coastal data science and AI innovation forum organized by BeyondData ICT, Young AI Leaders Mombasa Hub, and Alliance4AI.",
+      "link": "https://www.datathonpwani.co.ke/speakers",
+      "linkLabel": "View Datathon Pwani 2026 Speakers",
+      "image": "/images/news/datathon-pwani-2026-speakers.webp",
+      "imageAlt": "Datathon Pwani 2026 official speaker lineup featuring Innocent Nyalala with the Keynote badge",
+      "focal": "50% 40%",
+      "fit": "contain",
+      "source": "Datathon Pwani 2026",
+      "sourceUrl": "https://www.datathonpwani.co.ke/speakers"
     },
     {
       "id": "2026-08-18-icsr-cashew-ai-grant",
