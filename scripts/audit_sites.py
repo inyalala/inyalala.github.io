@@ -366,7 +366,7 @@ def audit_dist(ci_mode: bool = False) -> dict:
     canonicals: dict[str, str] = {}
     teach_checked: set[str] = set()
     teach_verified = 0
-    noindex_pages = {"404.html", "team/index.html"}
+    noindex_pages = {"404.html", "team/index.html", "analytics/index.html"}
 
     if not html_files:
         errors.append("No HTML files found in dist/")

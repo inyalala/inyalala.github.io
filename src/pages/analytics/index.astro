@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MonographRail from '../../components/MonographRail.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { WRITING_POSTS } from '../../data/writing';
+
+const pinnedPageItems = [
+  { key: 'pv-writing-abcs-of-ai-in-agriculture', label: 'The ABCs of AI in Agriculture (Pinned Primer)', path: '/writing/abcs-of-ai-in-agriculture/' },
+  ...WRITING_POSTS.filter((p) => p.slug !== 'abcs-of-ai-in-agriculture').map((p) => ({
+    key: `pv-writing-${p.slug}`,
+    label: p.shortTitle || p.title,
+    path: `/writing/${p.slug}/`
+  })),
+  { key: 'pv-home', label: 'Home Monograph', path: '/' },
+  { key: 'pv-sw', label: 'Kiswahili Home (/sw/)', path: '/sw/' },
+  { key: 'pv-publications', label: 'Publications Catalog', path: '/publications/' },
+  { key: 'pv-research', label: 'Research Agenda', path: '/research/' },
+  { key: 'pv-courses', label: 'Teaching & Courses Hub', path: '/courses/' },
+  { key: 'pv-courses-z5007', label: 'Z5007 Programming & DS', path: '/courses/z5007/' },
+  { key: 'pv-courses-z3003', label: 'Z3003 Data Mining at Scale', path: '/courses/z3003/' },
+  { key: 'pv-writing', label: 'Writing & Guides Index', path: '/writing/' },
+  { key: 'pv-news', label: 'News & Talks Archive', path: '/news/' },
+  { key: 'pv-about', label: 'Biography & Service', path: '/about/' },
+  { key: 'pv-work-with-me', label: 'Collaborate & Supervision', path: '/work-with-me/' },
+  { key: 'pv-contact', label: 'Contact', path: '/contact/' }
+];
+
+const clickItems = [
+  { key: 'clk-abcs-open', label: 'Open ABCs of AI in Agriculture Article', detail: 'Clicks on links pointing to /writing/abcs-of-ai-in-agriculture/' },
+  { key: 'clk-abcs-ref', label: 'ABCs Paper & Dataset Reference Clicks', detail: 'Outbound research links inside the A-Z primer cards' },
+  { key: 'clk-abcs-concept', label: 'ABCs A-Z Tile & Jump-Bar Clicks', detail: 'Topic jump links and thumbnail grid tiles inside the primer' },
+  { key: 'clk-paper-link', label: 'Published Paper Links (DOI / PMLR / OpenReview)', detail: 'Outbound clicks to peer-reviewed full papers' },
+  { key: 'clk-teaching', label: 'Teaching Portal CDN Clicks', detail: 'Links opening iitmz-teaching-site materials' },
+  { key: 'clk-saail', label: 'SAAIL Lab Portal Clicks', detail: 'Links opening saaillab.github.io' },
+  { key: 'clk-scholar', label: 'Google Scholar Profile Clicks', detail: 'Clicks on Google Scholar profile links' },
+  { key: 'clk-cv', label: 'Curriculum Vitae (Google Drive) Clicks', detail: 'Clicks on full CV download links' }
+];
+---
+
+<BaseLayout
+  title="Site Telemetry & Page Views | Innocent Nyalala"
+  description="Read-only live page view and link click telemetry across personal academic monograph routes and The ABCs of AI in Agriculture."
+  canonical="https://inyalala.github.io/analytics/"
+  noindex={true}
+>
+  <MonographRail currentPage="writing" />
+
+  <div class="monograph-canvas">
+    <main id="main-content">
+      <header class="page-masthead">
+        <span class="mono-eyebrow">Unlisted Telemetry &middot; Read-Only Query</span>
+        <h1 class="page-title">Page Views &amp; Link Click Telemetry</h1>
+        <p class="page-lead">
+          Live read-only counts from Abacus counters for site pages and tracked links, including The ABCs of AI in Agriculture. Loading this dashboard never increments any counter.
+        </p>
+        <div class="an-toolbar">
+          <button type="button" id="anRefreshBtn" class="an-btn an-btn-primary">Refresh Counts</button>
+          <button type="button" id="anCsvBtn" class="an-btn">Download CSV</button>
+          <span id="anStatus" class="an-status tabular-nums" aria-live="polite">Loading live counters...</span>
+        </div>
+      </header>
+
+      <section class="rule-section" style="padding-top: 0;">
+        <div class="an-summary-strip">
+          <div class="an-tile">
+            <strong id="anTotalVisitors" class="tabular-nums">--</strong>
+            <span>Total Site Visitors (2000 + live hits)</span>
+          </div>
+          <div class="an-tile">
+            <strong id="anAbcsViews" class="tabular-nums">--</strong>
+            <span>ABCs of AI in Agriculture Page Views</span>
+          </div>
+          <div class="an-tile">
+            <strong id="anTotalClicks" class="tabular-nums">--</strong>
+            <span>Tracked Link Clicks Combined</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">I &middot; Page Views Since Telemetry Activation</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Tracked Pages (ABCs Pinned First)</h2>
+        <div class="an-table-wrap">
+          <table class="an-table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Route</th>
+                <th class="num-col">Views</th>
+              </tr>
+            </thead>
+            <tbody id="anPageRows">
+              {pinnedPageItems.map((item, idx) => (
+                <tr data-pv-key={item.key} data-pinned={idx === 0 ? 'true' : 'false'}>
+                  <td>{item.label}</td>
+                  <td><code>{item.path}</code></td>
+                  <td class="num-col tabular-nums" data-count-cell>...</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">II &middot; Link &amp; Primer Interactions</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Tracked Outbound &amp; ABCs Click Events</h2>
+        <div class="an-table-wrap">
+          <table class="an-table">
+            <thead>
+              <tr>
+                <th>Tracked Link / Event</th>
+                <th>Scope</th>
+                <th class="num-col">Clicks</th>
+              </tr>
+            </thead>
+            <tbody id="anClickRows">
+              {clickItems.map((item) => (
+                <tr data-clk-key={item.key}>
+                  <td>{item.label}</td>
+                  <td>{item.detail}</td>
+                  <td class="num-col tabular-nums" data-count-cell>...</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var base = 'https://abacus.jasoncameron.dev/get/inyalala.github.io/';
+      var statusEl = document.getElementById('anStatus');
+      var totalEl = document.getElementById('anTotalVisitors');
+      var abcsEl = document.getElementById('anAbcsViews');
+      var clicksEl = document.getElementById('anTotalClicks');
+      var pageBody = document.getElementById('anPageRows');
+      var clickBody = document.getElementById('anClickRows');
+      var refreshBtn = document.getElementById('anRefreshBtn');
+      var csvBtn = document.getElementById('anCsvBtn');
+
+      function fetchCounter(key) {
+        return fetch(base + key, { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) return 0;
+            return r.json().then(function (d) {
+              return d && typeof d.value === 'number' ? d.value : 0;
+            });
+          })
+          .catch(function () {
+            return 0;
+          });
+      }
+
+      function loadAll() {
+        if (statusEl) statusEl.textContent = 'Refreshing read-only telemetry...';
+        var pvRows = pageBody ? Array.from(pageBody.querySelectorAll('tr[data-pv-key]')) : [];
+        var clkRows = clickBody ? Array.from(clickBody.querySelectorAll('tr[data-clk-key]')) : [];
+
+        var tasks = [fetchCounter('total-v2')];
+        pvRows.forEach(function (tr) {
+          tasks.push(fetchCounter(tr.getAttribute('data-pv-key') || ''));
+        });
+        clkRows.forEach(function (tr) {
+          tasks.push(fetchCounter(tr.getAttribute('data-clk-key') || ''));
+        });
+
+        Promise.all(tasks).then(function (vals) {
+          var totalHits = vals[0] || 0;
+          if (totalEl) totalEl.textContent = String(2000 + totalHits);
+
+          var offset = 1;
+          var pvRecords = pvRows.map(function (tr, i) {
+            var v = vals[offset + i] || 0;
+            var cell = tr.querySelector('[data-count-cell]');
+            if (cell) cell.textContent = v.toLocaleString('en-US');
+            if (tr.getAttribute('data-pv-key') === 'pv-writing-abcs-of-ai-in-agriculture' && abcsEl) {
+              abcsEl.textContent = v.toLocaleString('en-US');
+            }
+            return { tr: tr, v: v, pinned: tr.getAttribute('data-pinned') === 'true' };
+          });
+
+          pvRecords
+            .sort(function (a, b) {
+              if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+              return b.v - a.v;
+            })
+            .forEach(function (rec) {
+              if (pageBody) pageBody.appendChild(rec.tr);
+            });
+
+          offset += pvRows.length;
+          var clickSum = 0;
+          var clkRecords = clkRows.map(function (tr, i) {
+            var v = vals[offset + i] || 0;
+            clickSum += v;
+            var cell = tr.querySelector('[data-count-cell]');
+            if (cell) cell.textContent = v.toLocaleString('en-US');
+            return { tr: tr, v: v };
+          });
+
+          clkRecords
+            .sort(function (a, b) {
+              return b.v - a.v;
+            })
+            .forEach(function (rec) {
+              if (clickBody) clickBody.appendChild(rec.tr);
+            });
+
+          if (clicksEl) clicksEl.textContent = clickSum.toLocaleString('en-US');
+          if (statusEl) {
+            var stamp = new Date().toLocaleTimeString();
+            statusEl.textContent = 'Updated at ' + stamp + ' (read-only)';
+          }
+        });
+      }
+
+      function exportCsv() {
+        var lines = ['section,label,target_or_scope,count'];
+        if (totalEl) lines.push('"summary","Total Site Visitors","total-v2",' + (totalEl.textContent || '0'));
+        document.querySelectorAll('#anPageRows tr').forEach(function (tr) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length < 3) return;
+          lines.push(
+            '"page_view","' +
+              (tds[0].textContent || '').replace(/"/g, '""') +
+              '","' +
+              (tds[1].textContent || '').replace(/"/g, '""') +
+              '",' +
+              (tds[2].textContent || '0').replace(/,/g, '')
+          );
+        });
+        document.querySelectorAll('#anClickRows tr').forEach(function (tr) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length < 3) return;
+          lines.push(
+            '"link_click","' +
+              (tds[0].textContent || '').replace(/"/g, '""') +
+              '","' +
+              (tds[1].textContent || '').replace(/"/g, '""') +
+              '",' +
+              (tds[2].textContent || '0').replace(/,/g, '')
+          );
+        });
+        var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'inyalala-telemetry-' + new Date().toISOString().slice(0, 10) + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      if (refreshBtn) refreshBtn.addEventListener('click', loadAll);
+      if (csvBtn) csvBtn.addEventListener('click', exportCsv);
+      loadAll();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .an-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
+  }
+  .an-btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.48rem 0.9rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .an-btn-primary {
+    background: var(--accent-forest);
+    border-color: var(--accent-forest);
+    color: #fff;
+  }
+  .an-status {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .an-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .an-tile {
+    border: 1px solid var(--rule);
+    background: var(--bg-surface);
+    padding: 1rem 1.15rem;
+  }
+  .an-tile strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+    color: var(--accent-forest);
+    line-height: 1.1;
+  }
+  .an-tile span {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .an-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--bg-surface);
+  }
+  .an-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .an-table th,
+  .an-table td {
+    text-align: left;
+    padding: 0.72rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .an-table th {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .an-table tr[data-pinned='true'] td:first-child {
+    font-weight: 600;
+    color: var(--accent-forest);
+  }
+  .num-col {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+  @media (max-width: 780px) {
+    .an-summary-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

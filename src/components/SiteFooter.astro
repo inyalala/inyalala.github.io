@@ -192,9 +192,12 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
       );
     });
 
+    var isAnalytics = window.location.pathname.indexOf('/analytics') === 0;
+    var abacusBase = 'https://abacus.jasoncameron.dev';
     var totalNodes = document.querySelectorAll('[data-total-visitors]');
     if (totalNodes.length && typeof fetch === 'function') {
-      fetch('https://abacus.jasoncameron.dev/hit/inyalala.github.io/total-v2', { cache: 'no-store' })
+      var totalEndpoint = abacusBase + (isAnalytics ? '/get' : '/hit') + '/inyalala.github.io/total-v2';
+      fetch(totalEndpoint, { cache: 'no-store' })
         .then(function (res) {
           return res.ok ? res.json() : null;
         })
@@ -208,6 +211,53 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
           });
         })
         .catch(function () {});
+    }
+
+    if (!isAnalytics && typeof fetch === 'function') {
+      var rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+      var pathKey = '';
+      if (rawPath === '/') pathKey = 'pv-home';
+      else if (rawPath === '/sw') pathKey = 'pv-sw';
+      else if (rawPath === '/writing/abcs-of-ai-in-agriculture') pathKey = 'pv-writing-abcs-of-ai-in-agriculture';
+      else if (rawPath.indexOf('/writing/') === 0) pathKey = 'pv-' + rawPath.slice(1).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+      else {
+        var norm = rawPath.slice(1).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+        var allowed = {
+          writing: 1,
+          publications: 1,
+          research: 1,
+          courses: 1,
+          'courses-z5007': 1,
+          'courses-z3003': 1,
+          news: 1,
+          about: 1,
+          'work-with-me': 1,
+          contact: 1
+        };
+        if (allowed[norm]) pathKey = 'pv-' + norm;
+      }
+      if (pathKey) {
+        fetch(abacusBase + '/hit/inyalala.github.io/' + pathKey, { cache: 'no-store', keepalive: true }).catch(function () {});
+      }
+
+      document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        var a = t && t.closest ? t.closest('a') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        var clkKey = '';
+        if (href.indexOf('/writing/abcs-of-ai-in-agriculture') !== -1) clkKey = 'clk-abcs-open';
+        else if (a.closest && a.closest('.abc-research-list')) clkKey = 'clk-abcs-ref';
+        else if (a.closest && (a.closest('.abc-jump-bar') || a.closest('.abcs-poster-grid'))) clkKey = 'clk-abcs-concept';
+        else if (href.indexOf('scholar.google.com') !== -1) clkKey = 'clk-scholar';
+        else if (href.indexOf('iitmz-teaching-site') !== -1) clkKey = 'clk-teaching';
+        else if (href.indexOf('saaillab.github.io') !== -1) clkKey = 'clk-saail';
+        else if (href.indexOf('doi.org') !== -1 || href.indexOf('proceedings.mlr.press') !== -1 || href.indexOf('openreview.net') !== -1) clkKey = 'clk-paper-link';
+        else if (href.indexOf('drive.google.com') !== -1) clkKey = 'clk-cv';
+        if (clkKey) {
+          fetch(abacusBase + '/hit/inyalala.github.io/' + clkKey, { cache: 'no-store', keepalive: true }).catch(function () {});
+        }
+      });
     }
   })();
 </script>
