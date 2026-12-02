@@ -115,17 +115,9 @@
     "width": 1200,
     "height": 800
   },
-  "/images/news/dsa-day-3-58.webp": {
-    "width": 1280,
-    "height": 853
-  },
   "/images/news/dsa-day-4-61.webp": {
     "width": 1200,
     "height": 800
-  },
-  "/images/news/dsa2026-dcgan-poster.webp": {
-    "width": 1400,
-    "height": 1979
   },
   "/images/news/eac-sti-2026-clove-grading.webp": {
     "width": 1080,
@@ -139,17 +131,9 @@
     "width": 1200,
     "height": 582
   },
-  "/images/news/etri-cloves-editorial.webp": {
-    "width": 1200,
-    "height": 750
-  },
   "/images/news/fumba-times-mosquito-hunt.webp": {
     "width": 832,
     "height": 1200
-  },
-  "/images/news/graduation.webp": {
-    "width": 1080,
-    "height": 720
   },
   "/images/news/iclr-2026-trustworthy-ai.webp": {
     "width": 1080,
@@ -170,10 +154,6 @@
   "/images/news/tais2026-oxford-framework.webp": {
     "width": 1200,
     "height": 538
-  },
-  "/images/news/tais2026-oxford-poster.webp": {
-    "width": 1400,
-    "height": 990
   },
   "/images/news/teaching-odd-2026.webp": {
     "width": 1200,
@@ -291,10 +271,6 @@
     "width": 1400,
     "height": 1127
   },
-  "/images/research/cropguardnet-architecture.webp": {
-    "width": 1400,
-    "height": 1095
-  },
   "/images/research/dgs-bench-gap.png": {
     "width": 2971,
     "height": 852
@@ -379,17 +355,9 @@
     "width": 640,
     "height": 426
   },
-  "/images/thumbs/news/dsa-day-3-58.webp": {
-    "width": 640,
-    "height": 426
-  },
   "/images/thumbs/news/dsa-day-4-61.webp": {
     "width": 640,
     "height": 426
-  },
-  "/images/thumbs/news/dsa2026-dcgan-poster.webp": {
-    "width": 640,
-    "height": 905
   },
   "/images/thumbs/news/eac-sti-2026-clove-grading.webp": {
     "width": 640,
@@ -403,17 +371,9 @@
     "width": 640,
     "height": 311
   },
-  "/images/thumbs/news/etri-cloves-editorial.webp": {
-    "width": 640,
-    "height": 400
-  },
   "/images/thumbs/news/fumba-times-mosquito-hunt.webp": {
     "width": 500,
     "height": 721
-  },
-  "/images/thumbs/news/graduation.webp": {
-    "width": 640,
-    "height": 427
   },
   "/images/thumbs/news/iclr-2026-trustworthy-ai.webp": {
     "width": 640,
@@ -431,10 +391,6 @@
     "width": 640,
     "height": 287
   },
-  "/images/thumbs/news/tais2026-oxford-poster.webp": {
-    "width": 640,
-    "height": 453
-  },
   "/images/thumbs/news/teaching-odd-2026.webp": {
     "width": 640,
     "height": 400
@@ -450,10 +406,6 @@
   "/images/thumbs/research/cashew-ai-samples.webp": {
     "width": 680,
     "height": 547
-  },
-  "/images/thumbs/research/cropguardnet-architecture.webp": {
-    "width": 680,
-    "height": 532
   },
   "/images/thumbs/research/dgs-bench-gap.webp": {
     "width": 760,

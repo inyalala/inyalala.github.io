@@ -34,6 +34,11 @@ const collabSchema = {
   title="Collaborate & Work With Me | Innocent Nyalala · IITMZ"
   description="Inquiries for academic grants, industry partnerships, and MTech, PhD, or postdoc supervision with Innocent Nyalala at IIT Madras Zanzibar."
   canonical="https://inyalala.github.io/work-with-me/"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/work-with-me/' },
+    { hreflang: 'sw', href: 'https://inyalala.github.io/sw/work-with-me/' },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/work-with-me/' }
+  ]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(collabSchema)} />
@@ -156,7 +161,7 @@ const collabSchema = {
     color: var(--text-secondary);
     line-height: 1.66;
     margin-bottom: 0.65rem;
-    max-width: 64ch;
+    max-width: 100%;
   }
 
   .checklist-grid {

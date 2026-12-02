@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MonographRail from '../../../components/MonographRail.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { PROFILE } from '../../../data/profile';
+import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+
+const pageUrl = 'https://inyalala.github.io/sw/work-with-me/';
+
+const swCollabSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personEntity('sw'),
+    {
+      ...websiteEntity(),
+      inLanguage: ['en-US', 'sw-TZ']
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Ushirikiano na Usimamizi | Dkt. Innocent Nyalala · IITMZ',
+      inLanguage: 'sw-TZ',
+      isPartOf: { '@id': 'https://inyalala.github.io/#website' },
+      about: { '@id': 'https://inyalala.github.io/#person' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` }
+    },
+    breadcrumbList(
+      [
+        { name: 'Nyumbani (Kiswahili)', url: 'https://inyalala.github.io/sw/' },
+        { name: 'Ushirikiano na Usimamizi', url: pageUrl }
+      ],
+      `${pageUrl}#breadcrumb`
+    )
+  ]
+};
+---
+
+<BaseLayout
+  title="Ushirikiano na Usimamizi | Dkt. Innocent Nyalala · IITMZ"
+  description="Maombi ya ruzuku za pamoja, ushirikiano wa viwanda na kilimo, pamoja na usimamizi wa utafiti wa MTech, PhD na Postdoc katika IIT Madras Zanzibar."
+  canonical={pageUrl}
+  lang="sw"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/work-with-me/' },
+    { hreflang: 'sw', href: pageUrl },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/work-with-me/' }
+  ]}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(swCollabSchema)} />
+  </Fragment>
+
+  <MonographRail currentPage="collaborate" lang="sw" />
+
+  <div class="monograph-canvas">
+    <main id="main-content">
+      <header class="page-masthead">
+        <span class="mono-eyebrow">Ushirikiano wa Kitaaluma, Usimamizi na Viwanda</span>
+        <h1 class="page-title">Ushirikiano na Usimamizi wa Utafiti</h1>
+        <p class="page-lead">
+          Ninakaribisha mawasiliano kutoka kwa watafiti wa vyuo vikuu, washirika wa kilimo na afya, na waombaji wa MTech, PhD, na Postdoc wanaopenda kujenga mifumo ya Akili Mnemba inayotumika halisi Tanzania, Kenya, Afrika Mashariki, na duniani kote.
+        </p>
+      </header>
+
+      <section class="rule-section" style="padding-top: 0;">
+        <div class="tracks-ledger">
+          <article class="track-row">
+            <span class="mono-eyebrow">01 · Vyuo Vikuu na Ruzuku</span>
+            <div>
+              <h2>Ushirikiano wa Utafiti</h2>
+              <p>
+                Kuandika tafiti za ulinganisho wa mifumo, mapendekezo ya ruzuku za kimataifa, na majaribio ya pamoja katika maono ya kompyuta kwa kilimo, teknolojia ya lugha ya Kiswahili, uhakiki wa pengo la matumizi halisi, na ujifunzaji mashine kwa kliniki.
+              </p>
+              <a href="/sw/research/" class="text-action">Tazama Ajenda ya Utafiti &rarr;</a>
+            </div>
+          </article>
+
+          <article class="track-row">
+            <span class="mono-eyebrow">02 · Viwanda, Taasisi na Mashirika</span>
+            <div>
+              <h2>Ushirikiano wa Sekta na Mashambani</h2>
+              <p>
+                Miradi ya utafiti tumizi, mifumo ya kuainisha ubora wa mazao (kama karafuu za ZSTC), zana za Android na ONNX zinazofanya kazi bila intaneti, na majaribio na vyama vya ushirika au hospitali.
+              </p>
+              <a href="/sw/contact/" class="text-action">Jadili Ushirikiano &rarr;</a>
+            </div>
+          </article>
+
+          <article class="track-row">
+            <span class="mono-eyebrow">03 · Shahada ya Uzamili na Uzamivu</span>
+            <div>
+              <h2>Usimamizi wa MTech, PhD na Postdoc</h2>
+              <p>
+                Usimamizi wa utafiti katika maono ya kompyuta, tathmini ya haki katika mashine, usindikaji wa lugha ya Kiswahili, na afya. Maelezo ya nafasi za kujiunga na timu yanapatikana kwenye{' '}
+                <a href="https://saaillab.github.io/hiring/" target="_blank" rel="noopener" class="inline-link">
+                  ukurasa wa nafasi za Maabara ya SAAIL (EN) &#8599;
+                </a>
+                .
+              </p>
+              <a href={`mailto:${PROFILE.email}?subject=Ombi%20la%20Usimamizi%20wa%20Utafiti`} class="text-action">
+                Tuma Barua Pepe ya Usimamizi &#8599;
+              </a>
+            </div>
+          </article>
+
+          <article class="track-row">
+            <span class="mono-eyebrow">04 · Mihadhara na Mikutano</span>
+            <div>
+              <h2>Mialiko ya Kuzungumza na Semina</h2>
+              <p>
+                Semina na mihadhara ya mwaliko kuhusu Akili Mnemba endelevu katika Kusini mwa Dunia, maono ya kompyuta katika kilimo, uchambuzi wa makosa ya data, na usanifu wa mitaala ya vyuo vikuu.
+              </p>
+              <a href="/sw/media-kit/" class="text-action">Vifaa vya Habari na Wasifu &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">Kabla ya Kuandika</span>
+        <div class="checklist-grid">
+          <div>
+            <h2 class="section-h" style="margin-bottom: 0.75rem;">Mambo ya Kujumuisha Kwenye Ujumbe Wako</h2>
+            <p class="section-intro">
+              Kuandika moja kwa moja kwenda <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a> kwa kichwa mahususi cha habari hurahisisha kupanga mazungumzo katika saa za Afrika Mashariki (EAT, UTC+3).
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center;">
+              <a href={`mailto:${PROFILE.email}?subject=Ushirikiano%20au%20Usimamizi%20wa%20Utafiti`} class="btn-mono">
+                Tuma Barua Pepe: {PROFILE.email}
+              </a>
+              <a href="/sw/contact/" class="text-action">Mawasiliano na Ramani ya Kampasi &rarr;</a>
+            </div>
+          </div>
+
+          <ul class="check-list">
+            <li>Waombaji wa MTech au PhD: ambatanisha wasifu (CV), muhtasari wa alama za masomo, viungo vya GitHub au Google Scholar, na aya fupi inayotaja machapisho mawili ya Maabara ya SAAIL yanayohusiana na malengo yako.</li>
+            <li>Washirika wa utafiti: taja tarehe ya mwisho ya maombi, mfadhili wa ruzuku (mfano IC&amp;SR, NRF, Horizon), upatikanaji wa data, na matokeo tarajiwa.</li>
+            <li>Timu za viwanda au mashirika: eleza vifaa vinavyotumika shambani au kliniki, aina ya zao au huduma, na muda unaokusudiwa.</li>
+            <li>Waandaaji wa makongamano: shiriki tarehe, muundo (ana kwa ana Zanzibar/kikanda au mtandaoni), na walengwa wa mkutano.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang="sw" />
+  </div>
+</BaseLayout>
+
+<style>
+  .tracks-ledger {
+    border-top: 1px solid var(--rule);
+  }
+  .track-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .track-row h2 {
+    font-size: 1.42rem;
+    margin-bottom: 0.45rem;
+  }
+  .track-row p {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.66;
+    margin-bottom: 0.65rem;
+    max-width: 100%;
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .check-list {
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  @media (max-width: 780px) {
+    .track-row,
+    .checklist-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>

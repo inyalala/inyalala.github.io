@@ -75,7 +75,6 @@ export function personEntity(lang: 'en' | 'sw' = 'en') {
       name: 'Nanjing Agricultural University'
     },
     award: [
-      'WSAI IIT Madras Exploratory Research Proposal Funding Award 2026: FedSeaweed (Rs. 15 Lakhs)',
       'Deep Learning Indaba 2026 Best Poster Award (Lagos, Nigeria)',
       'Deep Learning Indaba 2025 Best Poster Award (Kigali, Rwanda)',
       'IC&SR IIT Madras Exploratory Research Project Grant (ERP 2026-27)',

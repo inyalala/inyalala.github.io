@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MonographRail from '../../../components/MonographRail.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { PROFILE } from '../../../data/profile';
+import { PUBLICATIONS } from '../../../data/publications';
+import metrics from '../../../data/scholar-metrics.json';
+import { getImageDim } from '../../../data/media';
+import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+
+const pageUrl = 'https://inyalala.github.io/sw/media-kit/';
+const iitmzDim = getImageDim('/images/brand/iitmz-logo.webp', 857, 291);
+const saailLogoDim = getImageDim('/images/brand/saail-lab-logo.png', 500, 500);
+const saailCrestDim = getImageDim('/images/brand/saail-crest.png', 332, 332);
+
+const swBios = {
+  oneLine:
+    'Dkt. Innocent Nyalala ni Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar, na Mkuu wa Utafiti (PI) wa Maabara ya SAAIL.',
+  short:
+    'Dkt. Innocent Nyalala ni Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar, na Mtafiti Shirikishi katika Kituo cha Wadhwani cha Sayansi ya Data na Akili Mnemba (WSAI), IIT Madras. Alianzisha na kuongoza Maabara ya SAAIL huko Zanzibar, Tanzania, akibuni mifumo nyepesi ya maono ya kompyuta kwa kilimo na uchumi wa buluu Afrika Mashariki, vipimo asilia vya lugha ya Kiswahili, ukaguzi wa pengo la matumizi halisi, na modeli za kliniki za afya. Tafiti zake zimechapishwa katika ETRI Journal, Computers and Electronics in Agriculture, Expert Systems with Applications, PMLR, na warsha za CVPR, ICLR, AAAI, Oxford TAIS, pamoja na Deep Learning Indaba ambako alishinda Tuzo ya Bango Bora mwaka 2025 na 2026.',
+  long: `Dkt. Innocent Nyalala anahudumu kama Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika Kitivo cha Uhandisi na Sayansi katika Chuo Kikuu cha IIT Madras Zanzibar, Tanzania, na Mtafiti Shirikishi katika Kituo cha Wadhwani cha Sayansi ya Data na Akili Mnemba (WSAI), IIT Madras, Chennai. Kabla ya kujiunga na IIT Madras Zanzibar Oktoba 2024, alifundisha katika Idara ya Sayansi ya Kompyuta katika Chuo Kikuu cha Egerton nchini Kenya, baada ya kuhitimu Shahada ya Uzamili (2016) na Uzamivu (2023) katika Chuo Kikuu cha Kilimo cha Nanjing nchini China. Katika IIT Madras Zanzibar alianzisha Maabara ya SAAIL, akisimamia watafiti wa PhD, MTech, na shahada ya kwanza katika maeneo manne: maono ya kompyuta kwa mazao na mwani wa pwani Afrika Mashariki, lugha ya Kiswahili asilia na ukaguzi wa tafsiri ya mashine, uwajibikaji wa AI na sera za kikanda, na ujifunzaji mashine kwa afya ya mama na mtoto. Rekodi yake inajumuisha machapisho ${PUBLICATIONS.length} yaliyopitiwa na rika pamoja na tasnifu zote mbili za uzamili na uzamivu, manukuu ${metrics.citations.toLocaleString('en-US')} kwenye Google Scholar, h-index ${metrics.hIndex}, Tuzo mbili mfululizo za Bango Bora katika Deep Learning Indaba (Kigali 2025 na Lagos 2026), ujumbe wa bodi za uhariri za Discover Artificial Intelligence (Springer Nature) na Arsya Tech Journal (ATT), Kamati ya Programu ya IFAC Agri-Control 2027, ushauri katika Nyota Tech Hub (Zanzibar) na BeyondData ICT (Mombasa), na mhadhara mkuu katika Datathon Pwani 2026.`
+};
+
+const swMediaSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personEntity('sw'),
+    {
+      ...websiteEntity(),
+      inLanguage: ['en-US', 'sw-TZ']
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Vifaa vya Habari na Wasifu Rasmi | Dkt. Innocent Nyalala · IITMZ',
+      inLanguage: 'sw-TZ',
+      isPartOf: { '@id': 'https://inyalala.github.io/#website' },
+      about: { '@id': 'https://inyalala.github.io/#person' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: 'https://inyalala.github.io/images/innocent-nyalala-zanzibar.jpg',
+        width: 640,
+        height: 640
+      }
+    },
+    breadcrumbList(
+      [
+        { name: 'Nyumbani (Kiswahili)', url: 'https://inyalala.github.io/sw/' },
+        { name: 'Vifaa vya Habari', url: pageUrl }
+      ],
+      `${pageUrl}#breadcrumb`
+    )
+  ]
+};
+---
+
+<BaseLayout
+  title="Vifaa vya Habari na Wasifu Rasmi | Dkt. Innocent Nyalala · IITMZ"
+  description="Picha rasmi, nembo za taasisi, takwimu zilizothibitishwa za manukuu, na wasifu wa Kiswahili kwa waandaaji wa makongamano na vyombo vya habari."
+  canonical={pageUrl}
+  lang="sw"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/media-kit/' },
+    { hreflang: 'sw', href: pageUrl },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/media-kit/' }
+  ]}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(swMediaSchema)} />
+  </Fragment>
+
+  <MonographRail currentPage="media-kit" lang="sw" />
+
+  <div class="monograph-canvas">
+    <main id="main-content">
+      <header class="page-masthead">
+        <span class="mono-eyebrow">Vyombo vya Habari na Waandaaji wa Makongamano</span>
+        <h1 class="page-title">Vifaa vya Habari na Wasifu</h1>
+        <p class="page-lead">
+          Picha rasmi zilizoidhinishwa, wasifu mfupi na mrefu tayari kwa kunakiliwa kwa Kiswahili, takwimu za machapisho, na nembo za IIT Madras Zanzibar na Maabara ya SAAIL.
+        </p>
+      </header>
+
+      <p id="copyStatusSw" class="sr-only" aria-live="polite"></p>
+
+      <section class="rule-section" style="padding-top: 0;">
+        <div class="media-split">
+          <div class="portrait-col">
+            <div class="portrait-box">
+              <picture>
+                <source srcset="/images/innocent-nyalala-zanzibar.webp" type="image/webp" />
+                <img
+                  src={PROFILE.portrait}
+                  alt="Dkt. Innocent Nyalala, Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika IIT Madras Zanzibar"
+                  width="640"
+                  height="640"
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <p style="margin-top: 0.75rem;">
+              <a href={PROFILE.portrait} download="innocent-nyalala-zanzibar.jpg" class="btn-mono">
+                Pakua Picha (JPG) &#8595;
+              </a>
+            </p>
+            <p class="cap-note">Chanzo: IIT Madras Zanzibar / Maabara ya SAAIL.</p>
+          </div>
+
+          <div class="bios-col">
+            <article class="bio-item">
+              <div class="bio-head">
+                <h2>Utambulisho wa Mstari Mmoja</h2>
+                <button type="button" class="copy-btn" data-copy={swBios.oneLine}>Nakili Maandishi</button>
+              </div>
+              <p>{swBios.oneLine}</p>
+            </article>
+
+            <article class="bio-item">
+              <div class="bio-head">
+                <h2>Wasifu Mfupi (Kwa Mijadala na Ratiba)</h2>
+                <button type="button" class="copy-btn" data-copy={swBios.short}>Nakili Maandishi</button>
+              </div>
+              <p>{swBios.short}</p>
+            </article>
+
+            <article class="bio-item">
+              <div class="bio-head">
+                <h2>Wasifu Kamili</h2>
+                <button type="button" class="copy-btn" data-copy={swBios.long}>Nakili Maandishi</button>
+              </div>
+              <p>{swBios.long}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">Taarifa Rasmi na Takwimu</span>
+        <div class="facts-logos">
+          <div>
+            <h2 class="section-h" style="margin-bottom: 1rem;">Maelezo ya Haraka</h2>
+            <dl class="fact-dl">
+              <div><dt>Jina na Cheo</dt><dd>Innocent Nyalala, PhD &middot; Profesa Msaidizi wa Sayansi ya Data na AI</dd></div>
+              <div><dt>Kitivo Kikuu</dt><dd>Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar</dd></div>
+              <div><dt>Nafasi Shirikishi</dt><dd>Mtafiti Shirikishi, Kituo cha Wadhwani cha Sayansi ya Data na AI (WSAI), IIT Madras</dd></div>
+              <div><dt>Kikundi cha Utafiti</dt><dd>Mkuu wa Utafiti (PI), Maabara ya SAAIL</dd></div>
+              <div><dt>Viashiria vya Kazi</dt><dd class="tabular-nums">Machapisho {PUBLICATIONS.length} ({metrics.journalArticles} majarida, {metrics.conferencePapers} mikutano, {metrics.openAccessCount} Open Access) &middot; Manukuu {metrics.citations.toLocaleString('en-US')} &middot; h-index {metrics.hIndex} (ilisasishwa {metrics.updatedAt})</dd></div>
+              <div><dt>Barua Pepe ya Habari</dt><dd><a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a></dd></div>
+            </dl>
+          </div>
+
+          <div>
+            <h2 class="section-h" style="margin-bottom: 1rem;">Nembo za Taasisi</h2>
+            <div class="logo-list">
+              <a href="/images/brand/iitmz-logo.webp" download="iitmz-logo.webp" class="logo-row">
+                <img src="/images/brand/iitmz-logo.webp" alt="Nembo ya IIT Madras Zanzibar" width={iitmzDim.width} height={iitmzDim.height} loading="lazy" />
+                <span>IIT Madras Zanzibar (WebP)</span>
+              </a>
+              <a href="/images/brand/saail-lab-logo.png" download="saail-lab-logo.png" class="logo-row">
+                <img src="/images/brand/saail-lab-logo.png" alt="Nembo ya Maabara ya SAAIL" width={saailLogoDim.width} height={saailLogoDim.height} loading="lazy" />
+                <span>Nembo ya Maabara ya SAAIL (PNG)</span>
+              </a>
+              <a href="/images/brand/saail-crest.png" download="saail-crest.png" class="logo-row">
+                <img src="/images/brand/saail-crest.png" alt="Ngao ya Maabara ya SAAIL" width={saailCrestDim.width} height={saailCrestDim.height} loading="lazy" />
+                <span>Ngao ya SAAIL (PNG)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang="sw" />
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var statusEl = document.getElementById('copyStatusSw');
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy') || '';
+          var onCopied = function () {
+            btn.textContent = 'Imenakiliwa!';
+            if (statusEl) statusEl.textContent = 'Wasifu umenakiliwa.';
+            if (window.__showMonoToast) window.__showMonoToast('Wasifu umenakiliwa');
+            setTimeout(function () {
+              btn.textContent = 'Nakili Maandishi';
+            }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onCopied).catch(function () {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { if (document.execCommand('copy')) onCopied(); } catch (e) {}
+              document.body.removeChild(ta);
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { if (document.execCommand('copy')) onCopied(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .media-split {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .portrait-box {
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-surface);
+    padding: 0.55rem;
+  }
+  .portrait-box img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .cap-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 0.45rem;
+  }
+
+  .bios-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .bio-item {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .bio-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.55rem;
+  }
+  .bio-head h2 {
+    font-size: 1.32rem;
+  }
+  .copy-btn {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    background: transparent;
+    color: var(--accent-forest);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .bio-item p {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.66;
+  }
+
+  .facts-logos {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .fact-dl {
+    border-top: 1px solid var(--rule);
+  }
+  .fact-dl > div {
+    padding: 0.68rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .fact-dl dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--accent-clove);
+  }
+  .fact-dl dd {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+  }
+
+  .logo-list {
+    border-top: 1px solid var(--rule);
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .logo-row:hover span {
+    color: var(--accent-forest);
+    text-decoration: underline;
+  }
+  .logo-row img {
+    height: 44px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    background: var(--bg-surface);
+    border: 1px solid var(--rule);
+    padding: 4px 8px;
+  }
+  .logo-row span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 820px) {
+    .media-split,
+    .facts-logos,
+    .fact-dl > div {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .portrait-col {
+      max-width: 280px;
+    }
+  }
+</style>
