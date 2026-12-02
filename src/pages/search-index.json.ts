@@ -89,9 +89,9 @@ export const GET: APIRoute = () => {
     {
       group: 'Pages',
       title: 'Research Agenda & Grants',
-      meta: 'CultureSEEDS · FedSeaweed · CashewAI · Cloves',
+      meta: 'FedSeaweed · CashewAI · Cloves · Swahili NLP',
       url: '/research/',
-      keywords: 'research pillars grants cultureseeds fedseaweed google.org wsai cashewai cloves zstc placentavision datasets'
+      keywords: 'research pillars grants fedseaweed wsai cashewai cloves zstc placentavision datasets'
     },
     {
       group: 'Pages',

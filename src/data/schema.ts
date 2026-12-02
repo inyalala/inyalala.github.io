@@ -76,8 +76,6 @@ export function personEntity(lang: 'en' | 'sw' = 'en') {
     },
     award: [
       'WSAI IIT Madras Exploratory Research Proposal Funding Award 2026: FedSeaweed (Rs. 15 Lakhs)',
-      'Google.org GCP Research Computing Credits Award 2026 ($15,000)',
-      'Google.org Unrestricted Research Gift 2026: African NLP and CultureSEEDS ($100,000)',
       'Deep Learning Indaba 2026 Best Poster Award (Lagos, Nigeria)',
       'Deep Learning Indaba 2025 Best Poster Award (Kigali, Rwanda)',
       'IC&SR IIT Madras Exploratory Research Project Grant (ERP 2026-27)',

@@ -97,7 +97,7 @@ CAUSAL_CONCESSIVE_RE = re.compile(
 PROHIBITED_LITERAL_RE = re.compile(
     r"egerton\.ac\.ke|School of Science and Engineering|\u2014|&mdash;|&#8212;|&#x2014;|"
     r"Maseno University|Zetech University|The East African University|Kabarak University|\[object Object\]|"
-    r"cloves-etri2026-abstract",
+    r"cloves-etri2026-abstract|CultureSEEDS|Google\.org|\bunrestricted\b",
     re.IGNORECASE,
 )
 
