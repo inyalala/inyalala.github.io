@@ -160,16 +160,6 @@ export const PROFILE = {
       detail: 'Principal Investigator (with Co-Investigator Prof. Nirav Bhatt) on a 1-year Wadhwani School of Data Science and AI (IIT Madras) award (INR 15,00,000) developing privacy-preserving federated few-shot learning for early-stage ice-ice disease detection across distributed Zanzibar seaweed farms.'
     },
     {
-      year: 'Nov 2026',
-      title: 'Google.org GCP Research Computing Credits Award ($15,000)',
-      detail: 'Awarded up to USD 15,000 in Google Cloud Platform computing credits to IIT Madras Zanzibar supporting model training and evaluation in the multi-institution CultureSEEDS research consortium alongside CeRAI, IIT Madras.'
-    },
-    {
-      year: 'Oct 2026',
-      title: 'Google.org Unrestricted Research Gift: African NLP & CultureSEEDS ($100,000)',
-      detail: 'Awarded USD 100,000 in unrestricted research funding to IIT Madras Zanzibar supporting Innocent Nyalala’s African NLP program and cross-cultural evaluation research under CultureSEEDS.'
-    },
-    {
       year: 'Mar 2026 - Present',
       title: 'Emerging Technologies Advisor, Nyota Tech Hub (Zanzibar)',
       detail: 'Serving on the multidisciplinary advisory board of Nyota Tech Hub (operating under ZRCP in Kiembesamaki, Zanzibar), advising local technology startups and training programs across AgriTech, GovTech, and applied AI.',
