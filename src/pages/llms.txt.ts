@@ -52,7 +52,7 @@ export const GET: APIRoute = () => {
     '- Kiswahili Research Agenda: https://inyalala.github.io/sw/research/',
     '- Kiswahili Writing Digest: https://inyalala.github.io/sw/writing/',
     '- Kiswahili FAQ & Contact: https://inyalala.github.io/sw/faq/ and https://inyalala.github.io/sw/contact/',
-    '- Research Agenda & IC&SR CashewAI Grant: https://inyalala.github.io/research/',
+    '- Research Agenda & Active Grants (Google.org CultureSEEDS, WSAI FedSeaweed, IC&SR CashewAI): https://inyalala.github.io/research/',
     `- Complete ${pCount}-Paper Publications Catalog, BibTeX & Thesis Monographs: https://inyalala.github.io/publications/`,
     ...THESES.map((t) => `- ${t.shortLabel}: https://inyalala.github.io/publications/theses/${t.slug}/`),
     `- Essays, Research Notes, ABCs of AI in Agriculture & Guides (${WRITING_POSTS.length}): https://inyalala.github.io/writing/`,

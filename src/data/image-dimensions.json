@@ -291,10 +291,6 @@
     "width": 1400,
     "height": 1127
   },
-  "/images/research/cloves-etri2026-abstract.webp": {
-    "width": 1600,
-    "height": 689
-  },
   "/images/research/cropguardnet-architecture.webp": {
     "width": 1400,
     "height": 1095
@@ -302,6 +298,10 @@
   "/images/research/dgs-bench-gap.png": {
     "width": 2971,
     "height": 852
+  },
+  "/images/research/etri-2026-xai-comparison.webp": {
+    "width": 1200,
+    "height": 1130
   },
   "/images/research/placentavision-pipeline.webp": {
     "width": 1400,
@@ -451,10 +451,6 @@
     "width": 680,
     "height": 547
   },
-  "/images/thumbs/research/cloves-etri2026-abstract.webp": {
-    "width": 760,
-    "height": 327
-  },
   "/images/thumbs/research/cropguardnet-architecture.webp": {
     "width": 680,
     "height": 532
@@ -462,6 +458,10 @@
   "/images/thumbs/research/dgs-bench-gap.webp": {
     "width": 760,
     "height": 218
+  },
+  "/images/thumbs/research/etri-2026-xai-comparison.webp": {
+    "width": 760,
+    "height": 716
   },
   "/images/thumbs/research/placentavision-pipeline.webp": {
     "width": 680,
@@ -750,5 +750,13 @@
   "/images/thumbs/news/datathon-pwani-2026-speakers.webp": {
     "width": 680,
     "height": 453
+  },
+  "/images/news/zrcp-dpi-executive-workshop-2026.webp": {
+    "width": 1080,
+    "height": 809
+  },
+  "/images/thumbs/news/zrcp-dpi-executive-workshop-2026.webp": {
+    "width": 640,
+    "height": 479
   }
 }

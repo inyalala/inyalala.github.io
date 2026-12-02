@@ -14,10 +14,10 @@ const pillarsSw = [
     num: 'I · Kilimo cha Usahihi na Uchumi wa Buluu',
     title: 'Utambuzi wa Magonjwa ya Mazao, Karafuu za ZSTC na Mwani wa Zanzibar',
     summary:
-      'Mazao ya wakulima wadogo na mwani wa pwani yanahitaji modeli nyepesi za kompyuta zinazofanya kazi bila intaneti kwenye simu janja za kawaida. Utafiti unahusisha uwekaji daraja wa karafuu za Zanzibar kwa njia ya uwazi (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), utambuzi wa magonjwa ya mihogo (COMPAG 2025, 2024), mradi wa CashewAI unaofadhiliwa na IC&SR, na ufuatiliaji wa joto la bahari kwa wakulima wa mwani.',
-    image: '/images/research/cloves-etri2026-abstract.webp',
-    imageAlt: 'Mfumo wa hatua mbili wa ETRI Journal 2026 wa kutenganisha karafuu kabla ya kuainisha daraja',
-    caption: 'Mfumo wa uwazi wa ETRI Journal 2026: hatua mbili za utenganishaji zinafikia 99.45% macro-F1 na 100% EER kwenye picha 4,603 za karafuu za ZSTC.',
+      'Mazao ya wakulima wadogo na mwani wa pwani yanahitaji modeli nyepesi za kompyuta zinazofanya kazi bila intaneti kwenye simu janja za kawaida. Utafiti unahusisha uwekaji daraja wa karafuu za Zanzibar kwa njia ya uwazi (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), utambuzi wa magonjwa ya mihogo (COMPAG 2025, 2024), mradi wa CashewAI unaofadhiliwa na IC&SR, na mradi wa FedSeaweed unaofadhiliwa na WSAI IIT Madras kutambua mapema ugonjwa wa ice-ice kwenye mwani wa Zanzibar.',
+    image: '/images/research/etri-2026-xai-comparison.webp',
+    imageAlt: 'Ulinganisho uliochapishwa katika ETRI Journal 2026 kati ya Grad-CAM, LIME, GradientSHAP, na barakoa za utenganishaji kwenye daraja I hadi IV za karafuu za Zanzibar',
+    caption: 'Ulinganisho wa uwazi wa ETRI Journal 2026: barakoa za utenganishaji zinalenga sehemu halisi za karafuu katika madaraja I hadi IV ya ZSTC (99.45% macro-F1, 100% EER).',
     labHref: 'https://saaillab.github.io/projects/cropguard-pathology/',
     labLabel: 'Miradi ya Mazao na Karafuu (SAAIL Lab)'
   },
@@ -26,7 +26,7 @@ const pillarsSw = [
     num: 'II · Usanifu wa Lugha ya Kiswahili na Asili ya Matini',
     title: 'Korpasi ya Kiswahili cha Zanzibar na Kigunduzi cha Dira',
     summary:
-      'Mkusanyiko mwingi wa data za Kiswahili mtandaoni hutegemea matini yaliyotafsiriwa kutoka lugha ya Kiingereza kwa programu za kompyuta na kupoteza lahaja halisi ya Kiunguja. Tunakusanya matini asilia ya magazeti, kilimo na mazungumzo ya Zanzibar pamoja na mfumo wa Dira wa kukagua asili ya matini dhidi ya tafsiri ya mashine, na mfumo wa CARA-FM (PMLR Vol. 302).',
+      'Mkusanyiko mwingi wa data za Kiswahili mtandaoni hutegemea matini yaliyotafsiriwa kutoka lugha ya Kiingereza kwa programu za kompyuta na kupoteza lahaja halisi ya Kiunguja. Kwa ufadhili wa Google.org Research Gift na ushirika wa CultureSEEDS, tunakusanya matini asilia ya magazeti, kilimo na mazungumzo ya Zanzibar pamoja na mfumo wa Dira na CARA-FM (PMLR Vol. 302).',
     image: '/images/research/swahili-corpus.png',
     imageAlt: 'Chati ya usambazaji wa vyanzo katika Korpasi ya Kiswahili cha Zanzibar',
     caption: 'Usambazaji wa vyanzo halisi vya Kiunguja na Kipemba ndani ya Korpasi ya Kiswahili cha Zanzibar.',
@@ -179,6 +179,55 @@ const swResearchSchema = {
       </header>
 
       <section class="rule-section" style="padding-top: 0;">
+        <span class="mono-eyebrow">Miradi Iliyofadhiliwa na Tuzo za Hivi Karibuni</span>
+        <h2 class="section-h" style="margin-bottom: 1.15rem;">Ruzuku Hai za Utafiti na Tuzo</h2>
+        <div class="grants-ledger">
+          <article class="grant-row">
+            <span class="grant-k">Google.org &middot; Ruzuku ya Utafiti 2026</span>
+            <h3>CultureSEEDS na African NLP ($100,000)</h3>
+            <p>
+              Ruzuku huru ya utafiti ya Dola za Marekani 100,000 iliyotolewa kwa IIT Madras Zanzibar (Oktoba 2026) kusaidia utafiti wa lugha za Kiafrika na ushirika wa kimataifa wa CultureSEEDS.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">Google.org GCP Program &middot; 2026</span>
+            <h3>Salio la Kompyuta la CultureSEEDS ($15,000)</h3>
+            <p>
+              Salio la Google Cloud Platform lenye thamani ya hadi Dola 15,000 lililotolewa kwa IIT Madras Zanzibar (Novemba 2026) kwa ajili ya mafunzo na tathmini za modeli za CultureSEEDS pamoja na CeRAI, IIT Madras.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">WSAI IIT Madras &middot; ERP 2026-27</span>
+            <h3>FedSeaweed: AI ya Mwani (Rupia Laki 15)</h3>
+            <p>
+              Mkuu wa Utafiti (pamoja na Prof. Nirav Bhatt) katika ruzuku ya mwaka mmoja ya WSAI (Desemba 2026, INR 15,00,000) ya kutambua mapema ugonjwa wa ice-ice kwenye mashamba ya mwani ya Zanzibar kwa ujifunzaji shirikishi.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">IC&amp;SR IIT Madras &middot; ERP 2026-27</span>
+            <h3>CashewAI: Ufuatiliaji wa Mikorosho (Rupia Laki 9.35)</h3>
+            <p>
+              Mkuu wa Utafiti katika ruzuku ya IC&amp;SR (Agosti 2026 hadi Julai 2027) ya kujenga mifumo ya maono ya kompyuta kwa magonjwa, wadudu, na utabiri wa mavuno ya korosho nchini Tanzania.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">EAC STI Conference &middot; 2026</span>
+            <h3>Ruzuku ya AI4EAC kwa ZSTC-Clove-V1 ($980)</h3>
+            <p>
+              Ruzuku ya ushindani kuwasilisha modeli za uwekaji daraja wa karafuu za ZSTC zilizojengwa kwa picha 5,298 jijini Kigali, Rwanda.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">Deep Learning Indaba &middot; 2025 &amp; 2026</span>
+            <h3>Tuzo Mfululizo za Bango Bora (Kigali na Lagos)</h3>
+            <p>
+              Tuzo ya Bango Bora katika DLI 2026 Lagos kwa DGS-Bench kufuatia Tuzo ya Bango Bora ya DLI 2025 Kigali kwa mfumo wa CARA-FM (PMLR Vol. 302).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="rule-section">
         <div class="sw-pillars">
           {pillarsSw.map((p) => {
             const dim = getImageDim(p.image);
@@ -355,6 +404,29 @@ const swResearchSchema = {
 </BaseLayout>
 
 <style>
+  .grants-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+  }
+  .grant-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-clove);
+    margin-bottom: 0.3rem;
+  }
+  .grant-row h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.45rem;
+  }
+  .grant-row p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
   .sw-pillars {
     border-top: 1px solid var(--rule);
   }
@@ -520,6 +592,7 @@ const swResearchSchema = {
     line-height: 1.5;
   }
   @media (max-width: 820px) {
+    .grants-ledger,
     .sw-pillar-row,
     .ds-grid {
       grid-template-columns: 1fr;
