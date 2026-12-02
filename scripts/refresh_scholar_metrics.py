@@ -41,7 +41,7 @@ def load_existing() -> dict:
         "priorWorksCount": 21,
         "journalArticles": 24,
         "conferencePapers": 12,
-        "grantsAwarded": 3,
+        "grantsAwarded": 5,
         "openAccessCount": 23,
         "source": "baseline",
     }

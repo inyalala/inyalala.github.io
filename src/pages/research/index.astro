@@ -13,10 +13,10 @@ const pillars = [
     num: 'I · Precision Agriculture & Blue Economy',
     title: 'Agricultural Vision, Commodity Grading & Coastal Seaweed Sensing',
     summary:
-      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans commercial Zanzibar clove grading and compositional interpretability (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), smallholder cassava pathology (COMPAG 2025, 2024), IC&SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed.',
-    image: '/images/research/cloves-etri2026-abstract.webp',
-    imageAlt: 'Compositional two-stage clove bud and stem segmentation pipeline achieving 99.45% macro-F1 (ETRI Journal 2026)',
-    caption: 'ETRI Journal 2026 compositional clove XAI pipeline: two-stage segmentation reaches 99.45% macro-F1 and 100% EER across 4,603 ZSTC buds.',
+      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans commercial Zanzibar clove grading and compositional interpretability (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), smallholder cassava pathology (COMPAG 2025, 2024), IC&SR-funded CashewAI orchard scouting, and WSAI-funded FedSeaweed federated ice-ice disease detection and marine heatwave modeling for Zanzibar seaweed.',
+    image: '/images/research/etri-2026-xai-comparison.webp',
+    imageAlt: 'Published ETRI Journal 2026 comparison of Grad-CAM, LIME, GradientSHAP, and compositional masks across Zanzibar clove Grades I to IV',
+    caption: 'ETRI Journal 2026 clove XAI comparison: compositional segmentation isolates bud anatomy across ZSTC Grades I to IV (99.45% macro-F1, 100% EER).',
     labHref: 'https://saaillab.github.io/projects/cropguard-pathology/',
     labLabel: 'Crop Pathology & Clove Projects'
   },
@@ -25,7 +25,7 @@ const pillars = [
     num: 'II · Swahili NLP & Provenance',
     title: 'Zanzibar Swahili Corpus & Dira Translationese Detection',
     summary:
-      'Public African NLP datasets often rely on machine-translated English text that drops coastal Kiunguja phrasing and agricultural domain context. We curate authentic written and spoken Swahili alongside the Dira provenance detector and CARA-FM edge foundation model framework (PMLR Vol. 302).',
+      'Public African NLP datasets often rely on machine-translated English text that drops coastal Kiunguja phrasing and agricultural domain context. Supported by a Google.org Research Gift for African NLP and the CultureSEEDS consortium, we curate authentic written and spoken Swahili alongside the Dira provenance detector and CARA-FM edge foundation model framework (PMLR Vol. 302).',
     image: '/images/research/swahili-corpus.png',
     imageAlt: 'Zanzibar Swahili Corpus source distribution chart',
     caption: 'Zanzibar Swahili Corpus distribution across regional news, civic, and agricultural Kiunguja sources.',
@@ -160,6 +160,27 @@ const researchSchema = {
         <h2 class="section-h" style="margin-bottom: 1.15rem;">Active Grants &amp; Selected Honors</h2>
         <div class="grants-ledger">
           <article class="grant-row">
+            <span class="grant-k">Google.org &middot; Research Gift 2026</span>
+            <h3>CultureSEEDS &amp; African NLP ($100,000)</h3>
+            <p>
+              Unrestricted USD 100,000 research gift awarded to IIT Madras Zanzibar (effective October 2026) supporting Innocent Nyalala's African NLP research and the CultureSEEDS cross-cultural benchmark consortium.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">Google.org GCP Program &middot; 2026</span>
+            <h3>CultureSEEDS Cloud Computing Credits ($15,000)</h3>
+            <p>
+              Up to USD 15,000 in Google Cloud Platform research computing credits awarded to IIT Madras Zanzibar (November 2026) for model training and evaluation within the multi-institution CultureSEEDS consortium alongside CeRAI, IIT Madras.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">WSAI IIT Madras &middot; ERP 2026-27</span>
+            <h3>FedSeaweed: Federated Seaweed Disease AI (Rs. 15 Lakhs)</h3>
+            <p>
+              Principal Investigator (with Co-Investigator Prof. Nirav Bhatt) on a 1-year WSAI Exploratory Research Proposal award (December 2026, INR 15,00,000) building privacy-preserving federated few-shot learning for early-stage ice-ice disease detection in Zanzibar seaweed farms.
+            </p>
+          </article>
+          <article class="grant-row">
             <span class="grant-k">IC&amp;SR IIT Madras &middot; ERP 2026-27</span>
             <h3>CashewAI: Smallholder Cashew Scouting (Rs. 9.35 Lakhs)</h3>
             <p>
@@ -167,17 +188,17 @@ const researchSchema = {
             </p>
           </article>
           <article class="grant-row">
-            <span class="grant-k">Deep Learning Indaba &middot; 2025 &amp; 2026</span>
-            <h3>Consecutive Best Poster Awards (Kigali &amp; Lagos)</h3>
-            <p>
-              Awarded Best Poster at DLI 2026 in Lagos for DGS-Bench (deployment-gap evaluation across Africa) following the DLI 2025 Best Poster Award in Kigali for CARA-FM (PMLR Vol. 302).
-            </p>
-          </article>
-          <article class="grant-row">
             <span class="grant-k">EAC STI Conference &middot; 2026</span>
             <h3>AI4EAC Competitive Grant for ZSTC-Clove-V1 ($980)</h3>
             <p>
               Selected to present industrial clove-grading feasibility models developed with the Zanzibar State Trading Corporation across 5,298 expert-labeled warehouse photographs in Kigali.
+            </p>
+          </article>
+          <article class="grant-row">
+            <span class="grant-k">Deep Learning Indaba &middot; 2025 &amp; 2026</span>
+            <h3>Consecutive Best Poster Awards (Kigali &amp; Lagos)</h3>
+            <p>
+              Awarded Best Poster at DLI 2026 in Lagos for DGS-Bench (deployment-gap evaluation across Africa) following the DLI 2025 Best Poster Award in Kigali for CARA-FM (PMLR Vol. 302).
             </p>
           </article>
         </div>
