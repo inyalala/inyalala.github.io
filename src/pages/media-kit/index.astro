@@ -46,6 +46,11 @@ const mediaSchema = {
   title="Media Kit & Press Bio | Innocent Nyalala · IITMZ"
   description="Approved portrait, institutional logos, verified citation statistics, and press biographies for Innocent Nyalala at IIT Madras Zanzibar."
   canonical="https://inyalala.github.io/media-kit/"
+  alternates={[
+    { hreflang: 'en', href: 'https://inyalala.github.io/media-kit/' },
+    { hreflang: 'sw', href: 'https://inyalala.github.io/sw/media-kit/' },
+    { hreflang: 'x-default', href: 'https://inyalala.github.io/media-kit/' }
+  ]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(mediaSchema)} />

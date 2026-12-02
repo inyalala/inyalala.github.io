@@ -13,7 +13,7 @@ const pillars = [
     num: 'I · Precision Agriculture & Blue Economy',
     title: 'Agricultural Vision, Commodity Grading & Coastal Seaweed Sensing',
     summary:
-      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans commercial Zanzibar clove grading and compositional interpretability (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), smallholder cassava pathology (COMPAG 2025, 2024), IC&SR-funded CashewAI orchard scouting, and WSAI-funded FedSeaweed federated ice-ice disease detection and marine heatwave modeling for Zanzibar seaweed.',
+      'Smallholder crops and coastal livelihoods require lightweight neural models that resist background shortcuts and run offline on modest mobile phones. Work spans commercial Zanzibar clove grading and compositional interpretability (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), smallholder cassava pathology (COMPAG 2025, 2024), IC&SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed.',
     image: '/images/research/etri-2026-xai-comparison.webp',
     imageAlt: 'Published ETRI Journal 2026 comparison of Grad-CAM, LIME, GradientSHAP, and compositional masks across Zanzibar clove Grades I to IV',
     caption: 'ETRI Journal 2026 clove XAI comparison: compositional segmentation isolates bud anatomy across ZSTC Grades I to IV (99.45% macro-F1, 100% EER).',
@@ -160,13 +160,6 @@ const researchSchema = {
         <h2 class="section-h" style="margin-bottom: 1.15rem;">Active Grants &amp; Selected Honors</h2>
         <div class="grants-ledger">
           <article class="grant-row">
-            <span class="grant-k">WSAI IIT Madras &middot; ERP 2026-27</span>
-            <h3>FedSeaweed: Federated Seaweed Disease AI (Rs. 15 Lakhs)</h3>
-            <p>
-              Principal Investigator (with Co-Investigator Prof. Nirav Bhatt) on a 1-year WSAI Exploratory Research Proposal award (December 2026, INR 15,00,000) building privacy-preserving federated few-shot learning for early-stage ice-ice disease detection in Zanzibar seaweed farms.
-            </p>
-          </article>
-          <article class="grant-row">
             <span class="grant-k">IC&amp;SR IIT Madras &middot; ERP 2026-27</span>
             <h3>CashewAI: Smallholder Cashew Scouting (Rs. 9.35 Lakhs)</h3>
             <p>
@@ -205,9 +198,9 @@ const researchSchema = {
         <div class="lineage-wrap" role="region" aria-labelledby="lineageTitle">
           <svg
             id="lineageSvg"
-            viewBox="0 0 820 292"
+            viewBox="0 0 820 344"
             width="820"
-            height="292"
+            height="344"
           >
             <text x="16" y="20" class="lin-col-hd" aria-hidden="true">I · PILLARS</text>
             <text x="310" y="20" class="lin-col-hd" aria-hidden="true">II · DATASETS &amp; SYSTEMS</text>
@@ -215,23 +208,25 @@ const researchSchema = {
 
             <!-- Edges: Pillars -> Systems (including cross-pillar links) -->
             <path d="M 220 62 C 265 62, 265 56, 310 56" class="lin-edge" data-lin="ag cloves" aria-hidden="true" />
-            <path d="M 220 62 C 265 62, 265 110, 310 110" class="lin-edge" data-lin="ag carafm" aria-hidden="true" />
-            <path d="M 220 124 C 265 124, 265 164, 310 164" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
-            <path d="M 220 124 C 275 124, 255 218, 310 218" class="lin-edge lin-edge-cross" data-lin="sw dgs" aria-hidden="true" />
+            <path d="M 220 62 C 265 62, 265 110, 310 110" class="lin-edge" data-lin="ag cashew" aria-hidden="true" />
+            <path d="M 220 62 C 265 62, 265 164, 310 164" class="lin-edge" data-lin="ag carafm" aria-hidden="true" />
+            <path d="M 220 124 C 265 124, 265 218, 310 218" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
+            <path d="M 220 124 C 275 124, 255 272, 310 272" class="lin-edge lin-edge-cross" data-lin="sw dgs" aria-hidden="true" />
             <path d="M 220 186 C 275 186, 255 56, 310 56" class="lin-edge lin-edge-cross" data-lin="resp cloves" aria-hidden="true" />
-            <path d="M 220 186 C 275 186, 255 110, 310 110" class="lin-edge lin-edge-cross" data-lin="resp carafm" aria-hidden="true" />
-            <path d="M 220 186 C 265 186, 265 218, 310 218" class="lin-edge" data-lin="resp dgs" aria-hidden="true" />
-            <path d="M 220 248 C 265 248, 265 270, 310 270" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
+            <path d="M 220 186 C 275 186, 255 164, 310 164" class="lin-edge lin-edge-cross" data-lin="resp carafm" aria-hidden="true" />
+            <path d="M 220 186 C 265 186, 265 272, 310 272" class="lin-edge" data-lin="resp dgs" aria-hidden="true" />
+            <path d="M 220 248 C 265 248, 265 324, 310 324" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
 
             <!-- Edges: Systems -> Publications -->
             <path d="M 520 56 C 566 56, 566 56, 612 56" class="lin-edge" data-lin="ag resp cloves" aria-hidden="true" />
-            <path d="M 520 110 C 566 110, 566 110, 612 110" class="lin-edge" data-lin="ag resp carafm" aria-hidden="true" />
-            <path d="M 520 164 C 566 164, 566 164, 612 164" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
-            <path d="M 520 218 C 566 218, 566 218, 612 218" class="lin-edge" data-lin="resp sw dgs" aria-hidden="true" />
-            <path d="M 520 270 C 566 270, 566 270, 612 270" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
+            <path d="M 520 110 C 566 110, 566 110, 612 110" class="lin-edge" data-lin="ag cashew" aria-hidden="true" />
+            <path d="M 520 164 C 566 164, 566 164, 612 164" class="lin-edge" data-lin="ag resp carafm" aria-hidden="true" />
+            <path d="M 520 218 C 566 218, 566 218, 612 218" class="lin-edge" data-lin="sw dira" aria-hidden="true" />
+            <path d="M 520 272 C 566 272, 566 272, 612 272" class="lin-edge" data-lin="resp sw dgs" aria-hidden="true" />
+            <path d="M 520 324 C 566 324, 566 324, 612 324" class="lin-edge" data-lin="health placenta" aria-hidden="true" />
 
             <!-- Column 1: Pillars -->
-            <a href="#agriculture" class="lin-node" data-kind="pillar" data-group="ag" data-systems="cloves carafm" data-desc="Pillar I: Precision Agriculture & Blue Economy -> CLOVES-4603 & CARA-FM" aria-label="Pillar 01: Agriculture and Cloves, linked to CLOVES-4603 and CARA-FM">
+            <a href="#agriculture" class="lin-node" data-kind="pillar" data-group="ag" data-systems="cloves cashew carafm" data-desc="Pillar I: Precision Agriculture & Blue Economy -> CLOVES-4603, CashewAI & CARA-FM" aria-label="Pillar 01: Agriculture and Cloves, linked to CLOVES-4603, CashewAI, and CARA-FM">
               <rect x="16" y="42" width="204" height="40" rx="2" class="lin-box lin-box-pillar" />
               <text x="28" y="66" class="lin-lbl">01 · Agriculture &amp; Cloves</text>
             </a>
@@ -253,21 +248,25 @@ const researchSchema = {
               <rect x="310" y="38" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="60" class="lin-lbl">CLOVES-4603 (4,603 imgs)</text>
             </a>
-            <a href="https://saaillab.github.io/papers/cara-fm/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="carafm" data-desc="CARA-FM: Resource-Aware Agricultural Models (PMLR Vol. 302)" aria-label="CARA-FM framework paper on SAAIL Lab">
+            <a href="https://saaillab.github.io/projects/cashewai/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag" data-system="cashew" data-desc="CashewAI: IC&SR ERP 2026-27 Smallholder Cashew Scouting" aria-label="CashewAI project portal on SAAIL Lab">
               <rect x="310" y="92" width="210" height="36" rx="2" class="lin-box" />
-              <text x="322" y="114" class="lin-lbl">CARA-FM (PMLR Vol. 302)</text>
+              <text x="322" y="114" class="lin-lbl">CashewAI (IC&amp;SR ERP)</text>
+            </a>
+            <a href="https://saaillab.github.io/papers/cara-fm/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="carafm" data-desc="CARA-FM: Resource-Aware Agricultural Models (PMLR Vol. 302)" aria-label="CARA-FM framework paper on SAAIL Lab">
+              <rect x="310" y="146" width="210" height="36" rx="2" class="lin-box" />
+              <text x="322" y="168" class="lin-lbl">CARA-FM (PMLR Vol. 302)</text>
             </a>
             <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="sw" data-system="dira" data-desc="Dira: Coastal Kiunguja Corpus & Translationese Provenance" aria-label="Dira Swahili Provenance project on SAAIL Lab">
-              <rect x="310" y="146" width="210" height="36" rx="2" class="lin-box" />
-              <text x="322" y="168" class="lin-lbl">Dira Swahili Provenance</text>
+              <rect x="310" y="200" width="210" height="36" rx="2" class="lin-box" />
+              <text x="322" y="222" class="lin-lbl">Dira Swahili Provenance</text>
             </a>
             <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="resp sw" data-system="dgs" data-desc="DGS-Bench: 40-Run Deployment-Gap Suite (DLI 2026 Best Poster)" aria-label="DGS-Bench project page on SAAIL Lab">
-              <rect x="310" y="200" width="210" height="36" rx="2" class="lin-box" />
-              <text x="322" y="222" class="lin-lbl">DGS-Bench (DLI Best Poster)</text>
+              <rect x="310" y="254" width="210" height="36" rx="2" class="lin-box" />
+              <text x="322" y="276" class="lin-lbl">DGS-Bench (DLI Best Poster)</text>
             </a>
             <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="health" data-system="placenta" data-desc="PlacentaVision: 9,883 Bedside Images with CPHK Pemba & Penn State" aria-label="PlacentaVision clinical consortium project on SAAIL Lab">
-              <rect x="310" y="252" width="210" height="36" rx="2" class="lin-box" />
-              <text x="322" y="274" class="lin-lbl">PlacentaVision (9,883 imgs)</text>
+              <rect x="310" y="306" width="210" height="36" rx="2" class="lin-box" />
+              <text x="322" y="328" class="lin-lbl">PlacentaVision (9,883 imgs)</text>
             </a>
 
             <!-- Column 3: Filtered Publications & Project Portals -->
@@ -275,21 +274,25 @@ const researchSchema = {
               <rect x="612" y="38" width="192" height="36" rx="2" class="lin-box lin-box-out" />
               <text x="624" y="60" class="lin-lbl">Papers: Clove AI &rarr;</text>
             </a>
-            <a href="/publications/?q=cara-fm" class="lin-node" data-kind="out" data-pillars="ag resp" data-system="carafm" data-desc="Filter Publications for CARA-FM & Agricultural AI" aria-label="Filter publications for CARA-FM agricultural AI">
+            <a href="/news/#2026-08-18-icsr-cashew-ai-grant" class="lin-node" data-kind="out" data-pillars="ag" data-system="cashew" data-desc="IC&SR Exploratory Grant Dispatch for CashewAI" aria-label="Read IC&SR CashewAI grant announcement in News">
               <rect x="612" y="92" width="192" height="36" rx="2" class="lin-box lin-box-out" />
-              <text x="624" y="114" class="lin-lbl">Papers: CARA-FM &rarr;</text>
+              <text x="624" y="114" class="lin-lbl">Grant: CashewAI &rarr;</text>
+            </a>
+            <a href="/publications/?q=cara-fm" class="lin-node" data-kind="out" data-pillars="ag resp" data-system="carafm" data-desc="Filter Publications for CARA-FM & Agricultural AI" aria-label="Filter publications for CARA-FM agricultural AI">
+              <rect x="612" y="146" width="192" height="36" rx="2" class="lin-box lin-box-out" />
+              <text x="624" y="168" class="lin-lbl">Papers: CARA-FM &rarr;</text>
             </a>
             <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="out" data-pillars="sw" data-system="dira" data-desc="Open Swahili Dira Corpus & Provenance Portal on SAAIL Lab" aria-label="Open Swahili Dira portal on SAAIL Lab">
-              <rect x="612" y="146" width="192" height="36" rx="2" class="lin-box lin-box-out" />
-              <text x="624" y="168" class="lin-lbl">Portal: Swahili Dira &#8599;</text>
+              <rect x="612" y="200" width="192" height="36" rx="2" class="lin-box lin-box-out" />
+              <text x="624" y="222" class="lin-lbl">Portal: Swahili Dira &#8599;</text>
             </a>
             <a href="/publications/?q=dgs-bench" class="lin-node" data-kind="out" data-pillars="resp sw" data-system="dgs" data-desc="Filter Publications for DGS-Bench & Auditing" aria-label="Filter publications for DGS-Bench evaluation studies">
-              <rect x="612" y="200" width="192" height="36" rx="2" class="lin-box lin-box-out" />
-              <text x="624" y="222" class="lin-lbl">Papers: DGS-Bench &rarr;</text>
+              <rect x="612" y="254" width="192" height="36" rx="2" class="lin-box lin-box-out" />
+              <text x="624" y="276" class="lin-lbl">Papers: DGS-Bench &rarr;</text>
             </a>
             <a href="/publications/?topic=Healthcare" class="lin-node" data-kind="out" data-pillars="health" data-system="placenta" data-desc="Filter Publications by Healthcare Topic" aria-label="Filter publications by Healthcare topic">
-              <rect x="612" y="252" width="192" height="36" rx="2" class="lin-box lin-box-out" />
-              <text x="624" y="274" class="lin-lbl">Papers: Healthcare &rarr;</text>
+              <rect x="612" y="306" width="192" height="36" rx="2" class="lin-box lin-box-out" />
+              <text x="624" y="328" class="lin-lbl">Papers: Healthcare &rarr;</text>
             </a>
           </svg>
         </div>
@@ -299,6 +302,7 @@ const researchSchema = {
             <a href="#agriculture" class="lin-mob-p">01 &middot; Agriculture &amp; Cloves</a>
             <span class="lin-mob-links">
               <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener">CLOVES-4603 &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/projects/cashewai/" target="_blank" rel="noopener">CashewAI &#8599;</a> &middot;
               <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener">ETRI 2026 XAI &#8599;</a> &middot;
               <a href="/publications/?q=clove">Clove Papers &rarr;</a>
             </span>
@@ -686,7 +690,7 @@ const researchSchema = {
 
   .grants-ledger {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
     border-top: 1px solid var(--rule);
     padding-top: 1.25rem;

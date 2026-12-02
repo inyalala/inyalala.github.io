@@ -47,7 +47,7 @@ export const GET: APIRoute = () => {
     {
       group: 'Pages',
       title: 'Machapisho na Tasnifu (Kiswahili)',
-      meta: 'Machapisho 41 · Nukuu · Tasnifu',
+      meta: `Machapisho ${PUBLICATIONS.length} · Nukuu · Tasnifu`,
       url: '/sw/publications/',
       keywords: 'kiswahili machapisho publications tasnifu google scholar doi bibtex'
     },
@@ -67,10 +67,24 @@ export const GET: APIRoute = () => {
     },
     {
       group: 'Pages',
+      title: 'Ushirikiano na Usimamizi (Kiswahili)',
+      meta: 'Ruzuku · MTech · PhD · Viwanda',
+      url: '/sw/work-with-me/',
+      keywords: 'kiswahili ushirikiano usimamizi mtech phd postdoc ruzuku viwanda'
+    },
+    {
+      group: 'Pages',
       title: 'Wasifu wa Kitaaluma (Kiswahili)',
       meta: 'Nyadhifa · Elimu · Bodi za Uhariri',
       url: '/sw/about/',
       keywords: 'kiswahili wasifu biography elimu tuzo bodi ya uhariri'
+    },
+    {
+      group: 'Pages',
+      title: 'Vifaa vya Habari na Wasifu (Kiswahili)',
+      meta: 'Picha Rasmi · Nembo · Wasifu wa Habari',
+      url: '/sw/media-kit/',
+      keywords: 'kiswahili vifaa vya habari media kit picha nembo wasifu'
     },
     {
       group: 'Pages',
@@ -89,9 +103,9 @@ export const GET: APIRoute = () => {
     {
       group: 'Pages',
       title: 'Research Agenda & Grants',
-      meta: 'FedSeaweed · CashewAI · Cloves · Swahili NLP',
+      meta: 'CashewAI · Agriculture · Swahili NLP · Health ML',
       url: '/research/',
-      keywords: 'research pillars grants fedseaweed wsai cashewai cloves zstc placentavision datasets'
+      keywords: 'research pillars grants cashewai cloves zstc placentavision datasets'
     },
     {
       group: 'Pages',

@@ -992,11 +992,11 @@
         "I. Torotwa",
         "E. Mwangi"
       ],
-      "venue": "International Agricultural Engineering Journal, ISSN 0858-2114",
+      "venue": "International Agricultural Engineering Journal, Vol. 29, No. 4, pp. 233-244, ISSN 0858-2114",
       "venueShort": "Int. Agric. Eng. J. · 2020",
       "year": 2020,
-      "month": "Jan",
-      "dateISO": "2020-01-15",
+      "month": "Nov",
+      "dateISO": "2020-11-15",
       "category": "journal",
       "status": "Published · Journal Article",
       "award": "",
@@ -1014,7 +1014,7 @@
         "Agriculture",
         "Computer Vision"
       ],
-      "bibtex": "@article{korohou2020ricekernels,\n  title={Separation of partially occluded rice kernels and variety classification based on computer vision},\n  author={Korohou, Tchalla and Okinda, Cedric and Nyalala, Innocent and Torotwa, I. and Mwangi, E.},\n  journal={International Agricultural Engineering Journal},\n  year={2020}\n}"
+      "bibtex": "@article{korohou2020ricekernels,\n  title={Separation of partially occluded rice kernels and variety classification based on computer vision},\n  author={Korohou, Tchalla and Okinda, Cedric and Nyalala, Innocent and Torotwa, I. and Mwangi, E.},\n  journal={International Agricultural Engineering Journal},\n  volume={29},\n  number={4},\n  pages={233--244},\n  year={2020}\n}"
     },
     {
       "slug": "sick-birds-broiler-2019",
@@ -1283,11 +1283,11 @@
         "Z. Chi",
         "Mingxia Shen"
       ],
-      "venue": "International Journal of Emerging Technology and Advanced Engineering (IJETAE), Vol. 5, Issue 5, 2015",
+      "venue": "International Journal of Emerging Technology and Advanced Engineering (IJETAE), Vol. 5, Issue 12, pp. 173-179, 2015",
       "venueShort": "IJETAE · 2015",
       "year": 2015,
-      "month": "May",
-      "dateISO": "2015-05-01",
+      "month": "Dec",
+      "dateISO": "2015-12-01",
       "category": "journal",
       "status": "Published · 4+ Citations",
       "award": "",
@@ -1304,7 +1304,7 @@
       "topics": [
         "IoT"
       ],
-      "bibtex": "@article{okinda2015energy,\n  title={Intelligent energy saving system},\n  author={Okinda, C. S. and Nyalala, Innocent and Chi, Z. and Mingxia, S.},\n  journal={International Journal of Emerging Technology and Advanced Engineering},\n  year={2015}\n}"
+      "bibtex": "@article{okinda2015energy,\n  title={Intelligent energy saving system},\n  author={Okinda, C. S. and Nyalala, Innocent and Chi, Z. and Mingxia, S.},\n  journal={International Journal of Emerging Technology and Advanced Engineering},\n  volume={5},\n  number={12},\n  pages={173--179},\n  year={2015}\n}"
     }
   ]
 }

@@ -24,9 +24,11 @@ export const GET: APIRoute = () => {
     { path: '/sw/publications/', priority: '0.85', changefreq: 'weekly', lastmod: siteUpdated },
     { path: '/sw/writing/', priority: '0.85', changefreq: 'weekly', lastmod: clampDate(WRITING_POSTS[0]?.date || siteUpdated) },
     { path: '/sw/news/', priority: '0.85', changefreq: 'weekly', lastmod: latestNewsDate },
+    { path: '/sw/work-with-me/', priority: '0.8', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/sw/about/', priority: '0.8', changefreq: 'monthly', lastmod: siteUpdated },
-    { path: '/sw/contact/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
+    { path: '/sw/media-kit/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/sw/faq/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
+    { path: '/sw/contact/', priority: '0.75', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/courses/', priority: '0.95', changefreq: 'weekly', lastmod: latestNewsDate },
     { path: '/research/', priority: '0.9', changefreq: 'monthly', lastmod: siteUpdated },
     { path: '/publications/', priority: '0.95', changefreq: 'weekly', lastmod: siteUpdated },
@@ -114,6 +116,16 @@ export const GET: APIRoute = () => {
       { hreflang: 'en', href: 'https://inyalala.github.io/contact/' },
       { hreflang: 'sw', href: 'https://inyalala.github.io/sw/contact/' },
       { hreflang: 'x-default', href: 'https://inyalala.github.io/contact/' }
+    ],
+    '/work-with-me/': [
+      { hreflang: 'en', href: 'https://inyalala.github.io/work-with-me/' },
+      { hreflang: 'sw', href: 'https://inyalala.github.io/sw/work-with-me/' },
+      { hreflang: 'x-default', href: 'https://inyalala.github.io/work-with-me/' }
+    ],
+    '/media-kit/': [
+      { hreflang: 'en', href: 'https://inyalala.github.io/media-kit/' },
+      { hreflang: 'sw', href: 'https://inyalala.github.io/sw/media-kit/' },
+      { hreflang: 'x-default', href: 'https://inyalala.github.io/media-kit/' }
     ]
   };
   pairedClusters['/sw/'] = pairedClusters['/'];
@@ -122,7 +134,9 @@ export const GET: APIRoute = () => {
   pairedClusters['/sw/publications/'] = pairedClusters['/publications/'];
   pairedClusters['/sw/writing/'] = pairedClusters['/writing/'];
   pairedClusters['/sw/news/'] = pairedClusters['/news/'];
+  pairedClusters['/sw/work-with-me/'] = pairedClusters['/work-with-me/'];
   pairedClusters['/sw/about/'] = pairedClusters['/about/'];
+  pairedClusters['/sw/media-kit/'] = pairedClusters['/media-kit/'];
   pairedClusters['/sw/faq/'] = pairedClusters['/faq/'];
   pairedClusters['/sw/contact/'] = pairedClusters['/contact/'];
 

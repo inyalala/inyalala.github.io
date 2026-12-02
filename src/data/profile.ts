@@ -155,11 +155,6 @@ export const PROFILE = {
   ],
   awardsAndService: [
     {
-      year: 'Dec 2026',
-      title: 'WSAI Exploratory Research Proposal Funding Award: FedSeaweed (Rs. 15 Lakhs)',
-      detail: 'Principal Investigator (with Co-Investigator Prof. Nirav Bhatt) on a 1-year Wadhwani School of Data Science and AI (IIT Madras) award (INR 15,00,000) developing privacy-preserving federated few-shot learning for early-stage ice-ice disease detection across distributed Zanzibar seaweed farms.'
-    },
-    {
       year: 'Mar 2026 - Present',
       title: 'Emerging Technologies Advisor, Nyota Tech Hub (Zanzibar)',
       detail: 'Serving on the multidisciplinary advisory board of Nyota Tech Hub (operating under ZRCP in Kiembesamaki, Zanzibar), advising local technology startups and training programs across AgriTech, GovTech, and applied AI.',
