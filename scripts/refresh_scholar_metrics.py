@@ -30,8 +30,8 @@ def load_existing() -> dict:
         "orcid": "0000-0002-7969-437X",
         "openalexId": DEFAULT_OPENALEX_AUTHOR_ID,
         "updatedAt": eat_today,
-        "citations": 1281,
-        "citationsSince2021": 1213,
+        "citations": 1292,
+        "citationsSince2021": 1224,
         "citationsSinceYear": 2021,
         "hIndex": 15,
         "i10Index": 17,
@@ -165,6 +165,23 @@ def fetch_from_scholar_html(scholar_id: str) -> dict | None:
     return res
 
 
+def fetch_saail_peer_fallback() -> dict | None:
+    url = "https://raw.githubusercontent.com/saaillab/saaillab.github.io/main/src/data/scholar-metrics.json"
+    data = fetch_json(url)
+    if not data or not isinstance(data.get("citations"), int):
+        return None
+    res: dict = {
+        "citations": int(data["citations"]),
+        "hIndex": int(data.get("hIndex", 0)),
+        "i10Index": int(data.get("i10Index", 0)),
+        "source": "SAAIL Lab Peer Sync",
+    }
+    if isinstance(data.get("citationsSince2021"), int):
+        res["citationsSinceYear"] = 2021
+        res["citationsSince2021"] = int(data["citationsSince2021"])
+    return res
+
+
 def fetch_openalex_fallback(openalex_id: str) -> dict | None:
     data = fetch_json(f"https://api.openalex.org/authors/{openalex_id}")
     if not data:
@@ -199,6 +216,8 @@ def main() -> int:
         fetched = fetch_from_serpapi(api_key, scholar_id)
     if not fetched:
         fetched = fetch_from_scholar_html(scholar_id)
+    if not fetched:
+        fetched = fetch_saail_peer_fallback()
     if not fetched:
         fetched = fetch_openalex_fallback(openalex_id)
 
