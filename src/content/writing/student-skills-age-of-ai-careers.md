@@ -38,7 +38,7 @@ Fluent AI-generated code and text routinely hide subtle bugs, fabricated referen
 
 Frameworks rotate every semester; linear algebra, probability, optimization, data structures, databases, networking, and computer architecture endure across decades. When latency spikes in production or gradient training becomes unstable, fundamentals tell you where to look:
 
-- Asymptotic complexity and memory layout explain why an $O(N^2)$ Python loop or repeated full-graph copy bottlenecks a mobile device or batch job (topics practiced weekly in [Z5007 Programming & Data Structures](/courses/z5007/)).
+- Asymptotic complexity and memory layout explain why an <code>O(N<sup>2</sup>)</code> Python loop or repeated full-graph copy bottlenecks a mobile device or batch job (topics practiced weekly in [Z5007 Programming & Data Structures](/courses/z5007/)).
 - Relational indexing, ACID invariants, and distributed partitioning govern whether analytics pipelines hold up at scale ([Z2004](/courses/z2004/) and [Z3003](/courses/z3003/)).
 - Probability calibration, hypothesis testing, and class-balance mathematics stop you from mistaking lucky random splits for genuine predictive gain.
 

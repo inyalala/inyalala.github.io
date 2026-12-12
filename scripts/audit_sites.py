@@ -590,6 +590,12 @@ def audit_dist(ci_mode: bool = False) -> dict:
             if len(abc_imgs) != 26:
                 errors.append(f"[abcs] Expected 26 distinct A-Z plate images, found {len(abc_imgs)}")
 
+        if rel.startswith("writing/") and rel != "writing/index.html":
+            no_code = re.sub(r"<pre\b[^>]*>.*?</pre>", " ", raw, flags=re.I | re.S)
+            no_code = re.sub(r"<code\b[^>]*>.*?</code>", " ", no_code, flags=re.I | re.S)
+            for m_latex in re.finditer(r"\$\$[^<]{2,80}\$\$|\\frac\{|\\mathbb\{|\\text\{|\$O\([^)]+\)\$", no_code):
+                errors.append(f"[{rel}] Unrendered raw LaTeX found: {m_latex.group(0)[:40]}")
+
         if rel == "writing/index.html" or rel.startswith("writing/"):
             if "/images/news/" in raw:
                 errors.append(f"[{rel}] Reused /images/news/ image inside /writing/")

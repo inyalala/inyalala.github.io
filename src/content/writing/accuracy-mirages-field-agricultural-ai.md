@@ -24,11 +24,16 @@ Routine agricultural scouting rarely yields balanced class counts. In a multi-vi
 
 Consider a 5-class diagnostic set of `1,000` test photographs where Class `A` holds `760` healthy images and Classes `B`, `C`, `D`, and `E` hold `60` disease images each. A degenerate classifier that achieves `99%` recall on Class `A` and `0%` recall on two of the four rare diseases still reports a misleadingly high top-1 accuracy:
 
-$$\text{Overall Accuracy} = \frac{\sum_{c=1}^{K} TP_c}{\sum_{c=1}^{K} N_c}$$
+<div class="math-eq" role="math" aria-label="Overall Accuracy equals sum over c equals 1 to K of TP_c divided by sum of N_c">
+  <span class="eq-lhs">Overall Accuracy</span> = (<span class="eq-op">&Sigma;</span><sub>c=1..K</sub> TP<sub>c</sub>) / (<span class="eq-op">&Sigma;</span><sub>c=1..K</sub> N<sub>c</sub>)
+</div>
 
-Under skew, $\text{Overall Accuracy}$ weights each class by sample count $N_c$, letting healthy background frames bury silent collapse on early-stage infection. By contrast, **Macro-F1** and **Balanced Accuracy** weight every class equally ($1/K$):
+Under skew, overall accuracy weights each class by sample count <code>N<sub>c</sub></code>, letting healthy background frames bury silent collapse on early-stage infection. By contrast, **Macro-F1** and **Balanced Accuracy** weight every class equally (<code>1/K</code>):
 
-$$\text{Macro-F1} = \frac{1}{K}\sum_{c=1}^{K} \frac{2 \, P_c R_c}{P_c + R_c}, \qquad \text{Balanced Accuracy} = \frac{1}{K}\sum_{c=1}^{K} R_c$$
+<div class="math-eq" role="math" aria-label="Macro-F1 equals 1 over K sum of 2 P_c R_c over (P_c plus R_c); Balanced Accuracy equals 1 over K sum of R_c">
+  <div><span class="eq-lhs">Macro-F1</span> = (1 / K) <span class="eq-op">&Sigma;</span><sub>c=1..K</sub> [ 2 &middot; P<sub>c</sub> &middot; R<sub>c</sub> / (P<sub>c</sub> + R<sub>c</sub>) ]</div>
+  <div><span class="eq-lhs">Balanced Accuracy</span> = (1 / K) <span class="eq-op">&Sigma;</span><sub>c=1..K</sub> R<sub>c</sub></div>
+</div>
 
 In **DGS-Bench** (Best Poster Award at Deep Learning Indaba 2026 in Lagos; [publication summary](https://saaillab.github.io/papers/dgs-bench/)), we audited `40` controlled experimental runs across smallholder cassava disease protocols comparing random laboratory partitions against field-balanced splits. Headline overall accuracy consistently masked double-digit sensitivity drops on minority symptomatic stages whenever imbalanced test sets dominated the aggregate average.
 

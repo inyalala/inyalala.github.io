@@ -11,6 +11,8 @@ BASE = f"https://abacus.jasoncameron.dev/get/{NAMESPACE}"
 
 PAGE_KEYS = [
     ("pv-writing-abcs-of-ai-in-agriculture", "ABCs of AI in Agriculture", "/writing/abcs-of-ai-in-agriculture/"),
+    ("pv-writing-adapting-ai-resource-constrained-africa", "Adapting AI for Resource Constraints", "/writing/adapting-ai-resource-constrained-africa/"),
+    ("pv-writing-student-skills-age-of-ai-careers", "Student Skills in the Age of AI", "/writing/student-skills-age-of-ai-careers/"),
     ("pv-writing-accuracy-mirages-field-agricultural-ai", "Accuracy Mirages in Field Ag AI", "/writing/accuracy-mirages-field-agricultural-ai/"),
     ("pv-writing-kiunguja-swahili-coastal-dialect-nlp", "Kiunguja Swahili Dialect NLP", "/writing/kiunguja-swahili-coastal-dialect-nlp/"),
     ("pv-writing-overleaf-latex-citation-starter-guide", "Overleaf & BibTeX Starter Guide", "/writing/overleaf-latex-citation-starter-guide/"),
@@ -26,7 +28,11 @@ PAGE_KEYS = [
     ("pv-writing", "Writing & Guides Index", "/writing/"),
     ("pv-news", "News & Talks Archive", "/news/"),
     ("pv-about", "Biography & Service", "/about/"),
+    ("pv-media-kit", "Press & Media Kit", "/media-kit/"),
+    ("pv-faq", "Frequently Asked Questions", "/faq/"),
     ("pv-work-with-me", "Collaborate & Supervision", "/work-with-me/"),
+    ("pv-sw-work-with-me", "Swahili Collaborate", "/sw/work-with-me/"),
+    ("pv-sw-media-kit", "Swahili Media Kit", "/sw/media-kit/"),
     ("pv-contact", "Contact", "/contact/"),
 ]
 

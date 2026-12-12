@@ -21,6 +21,7 @@ interface Props {
 const { post } = Astro.props;
 const Content = post.Content;
 const isAbcsPrimer = post.slug === 'abcs-of-ai-in-agriculture';
+const isEdgeAiGuide = post.slug === 'adapting-ai-resource-constrained-africa';
 const mappedAbcsCount = ABCS_ENTRIES.filter((item) => Boolean(item.ourResearch)).length;
 
 function fitTitleAtWord(text: string, maxLen = 48): string {
@@ -326,6 +327,79 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
           </section>
         )}
 
+        {isEdgeAiGuide && (
+          <section class="edge-calc" id="edge-ai-calculator" aria-label="Interactive Edge AI Memory and Adaptation Estimator">
+            <div class="edge-calc-head">
+              <span class="mono-eyebrow">Interactive Engineering Tool</span>
+              <h2>Edge AI Memory, Quantization &amp; LoRA Estimator</h2>
+              <p class="edge-calc-intro">
+                Select a backbone scale, numerical precision, adaptation regime, and hardware RAM budget to estimate weight storage, peak runtime or training memory, and field fit.
+              </p>
+            </div>
+
+            <div class="edge-calc-grid">
+              <label class="edge-field">
+                <span>Model Scale</span>
+                <select id="edgeModelScale">
+                  <option value="0.0025">MobileNetV3-Small (2.5M params)</option>
+                  <option value="0.021">TinyViT / U-Net (21M params)</option>
+                  <option value="1.5" selected>Compact SLM (1.5B params)</option>
+                  <option value="3.0">Edge SLM (3.0B params)</option>
+                  <option value="7.0">Mid-Scale LLM (7.0B params)</option>
+                </select>
+              </label>
+
+              <label class="edge-field">
+                <span>Weight Precision</span>
+                <select id="edgePrecision">
+                  <option value="4">FP32 (4.0 bytes/param)</option>
+                  <option value="2">FP16 / BF16 (2.0 bytes/param)</option>
+                  <option value="1" selected>INT8 Quantized (1.0 byte/param)</option>
+                  <option value="0.55">INT4 AWQ / NF4 (0.55 bytes/param)</option>
+                </select>
+              </label>
+
+              <label class="edge-field">
+                <span>Run / Adaptation Mode</span>
+                <select id="edgeMode">
+                  <option value="infer" selected>On-Device Inference (Batch 1)</option>
+                  <option value="qlora">QLoRA Training (r=16, 4-bit base)</option>
+                  <option value="lora">LoRA Training (r=16, FP16 base)</option>
+                  <option value="full">Full Fine-Tuning (AdamW + grads)</option>
+                </select>
+              </label>
+
+              <label class="edge-field">
+                <span>Target Hardware RAM / VRAM</span>
+                <select id="edgeHardware">
+                  <option value="2.0">Budget Android Phone (2 GB RAM)</option>
+                  <option value="4.0" selected>Midrange Android Phone (4 GB RAM)</option>
+                  <option value="8.0">Edge SBC / Student Laptop (8 GB RAM)</option>
+                  <option value="16.0">Single Research GPU (16 GB VRAM)</option>
+                  <option value="24.0">Workstation GPU (24 GB VRAM)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="edge-calc-results" aria-live="polite">
+              <div class="edge-kpi">
+                <span class="edge-kpi-lbl">Model Weight Size</span>
+                <strong id="edgeOutWeights" class="tabular-nums">--</strong>
+              </div>
+              <div class="edge-kpi">
+                <span class="edge-kpi-lbl">Estimated Peak Memory</span>
+                <strong id="edgeOutPeak" class="tabular-nums">--</strong>
+              </div>
+              <div class="edge-kpi">
+                <span class="edge-kpi-lbl">Target Hardware Fit</span>
+                <strong id="edgeOutVerdict" class="edge-verdict">--</strong>
+              </div>
+            </div>
+
+            <p id="edgeOutRecipe" class="edge-calc-recipe"></p>
+          </section>
+        )}
+
         {relatedPosts.length > 0 && (
           <section class="related-writing" aria-label="Related writing and guides">
             <span class="mono-eyebrow">Continue Reading</span>
@@ -438,6 +512,88 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
         });
       });
     });
+  </script>
+)}
+
+{isEdgeAiGuide && (
+  <script is:inline>
+    (function () {
+      var scaleEl = document.getElementById('edgeModelScale');
+      var precEl = document.getElementById('edgePrecision');
+      var modeEl = document.getElementById('edgeMode');
+      var hwEl = document.getElementById('edgeHardware');
+      var outWeights = document.getElementById('edgeOutWeights');
+      var outPeak = document.getElementById('edgeOutPeak');
+      var outVerdict = document.getElementById('edgeOutVerdict');
+      var outRecipe = document.getElementById('edgeOutRecipe');
+      if (!scaleEl || !precEl || !modeEl || !hwEl) return;
+
+      function fmtMem(gb) {
+        if (gb < 1) return (gb * 1024).toFixed(1) + ' MB';
+        return gb.toFixed(2) + ' GB';
+      }
+
+      function computeEdge() {
+        var paramsB = parseFloat(scaleEl.value);
+        var bytesPerParam = parseFloat(precEl.value);
+        var mode = modeEl.value;
+        var budgetGb = parseFloat(hwEl.value);
+
+        // 1B params * 1 byte ~ 0.931 GiB (base weight bytes)
+        var baseGb = paramsB * bytesPerParam * 0.931;
+        var peakGb = baseGb;
+        var recipe = '';
+
+        if (mode === 'infer') {
+          var runtimeOverhead = paramsB < 0.1 ? Math.max(0.18, baseGb * 1.45) : baseGb * 0.35 + 0.35;
+          peakGb = baseGb + runtimeOverhead;
+          if (paramsB < 0.1) {
+            recipe = 'Recommended export: ONNX Runtime or TFLite (' + (bytesPerParam <= 1 ? 'INT8/INT4 quantized' : 'FP16/FP32') + ') with on-device pre-filtering and no cellular dependency.';
+          } else if (bytesPerParam > 1) {
+            recipe = 'Tip: Quantize to INT8 or 4-bit AWQ before exporting to llama.cpp / ONNX Runtime to cut bandwidth and memory footprint.';
+          } else {
+            recipe = 'Pair this compressed SLM with a compact local SQLite + BM25 index rather than memorizing regional crop rules in model weights.';
+          }
+        } else if (mode === 'qlora') {
+          baseGb = paramsB * 0.55 * 0.931;
+          var adapterGb = Math.max(0.25, paramsB * 0.28 + 0.45);
+          peakGb = baseGb + adapterGb;
+          recipe = 'QLoRA freezes 4-bit NF4 base weights and trains rank-16 bfloat16 adapters, saving 60% to 80% VRAM for regional Swahili or crop adaptation.';
+        } else if (mode === 'lora') {
+          baseGb = paramsB * 2.0 * 0.931;
+          var loraOver = Math.max(0.35, paramsB * 0.42 + 0.65);
+          peakGb = baseGb + loraOver;
+          recipe = 'LoRA (r=16) over frozen FP16 weights keeps optimizer states lightweight; switch to QLoRA if peak memory sits close to your GPU ceiling.';
+        } else {
+          baseGb = paramsB * 2.0 * 0.931;
+          // AdamW mixed-precision full fine-tuning (~16 bytes per parameter across weights, grads, fp32 master + optimizer moments)
+          peakGb = paramsB * 15.0 * 0.931 + 1.0;
+          recipe = 'Full AdamW fine-tuning requires ~16 bytes per parameter plus activations; prefer QLoRA for local datasets or distill into a 1B to 3B student.';
+        }
+
+        outWeights.textContent = fmtMem(baseGb);
+        outPeak.textContent = fmtMem(peakGb);
+
+        var ratio = peakGb / budgetGb;
+        outVerdict.classList.remove('fit-ok', 'fit-tight', 'fit-over');
+        if (ratio <= 0.72) {
+          outVerdict.textContent = 'Fits comfortably (' + Math.round(ratio * 100) + '% of budget)';
+          outVerdict.classList.add('fit-ok');
+        } else if (ratio <= 0.98) {
+          outVerdict.textContent = 'Tight fit (' + Math.round(ratio * 100) + '% of budget)';
+          outVerdict.classList.add('fit-tight');
+        } else {
+          outVerdict.textContent = 'Exceeds target RAM by ' + fmtMem(peakGb - budgetGb);
+          outVerdict.classList.add('fit-over');
+        }
+        outRecipe.textContent = recipe;
+      }
+
+      [scaleEl, precEl, modeEl, hwEl].forEach(function (el) {
+        el.addEventListener('change', computeEdge);
+      });
+      computeEdge();
+    })();
   </script>
 )}
 </BaseLayout>
@@ -1010,6 +1166,114 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     color: var(--text-muted);
     line-height: 1.45;
   }
+  .prose-body :global(.math-eq) {
+    margin: 1.15rem 0;
+    padding: 0.95rem 1.2rem;
+    border-left: 3px solid var(--accent-forest);
+    background: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text-primary);
+    overflow-x: auto;
+  }
+  .prose-body :global(.math-eq .eq-lhs) {
+    font-weight: 600;
+    color: var(--accent-forest);
+  }
+  .prose-body :global(.math-eq .eq-op) {
+    font-size: 1.08rem;
+  }
+
+  .edge-calc {
+    margin: 2.25rem 0 1.25rem;
+    padding: 1.45rem 1.5rem;
+    border: 1px solid var(--rule-strong);
+    border-top: 3px solid var(--accent-forest);
+    background: var(--bg-surface);
+  }
+  .edge-calc-head h2 {
+    font-size: 1.38rem;
+    margin-bottom: 0.45rem;
+  }
+  .edge-calc-intro {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.15rem;
+  }
+  .edge-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.15rem;
+    margin-bottom: 1.2rem;
+  }
+  .edge-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .edge-field span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .edge-field select {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  .edge-calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.9rem;
+  }
+  .edge-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .edge-kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .edge-kpi strong {
+    font-size: 1.14rem;
+    color: var(--text-primary);
+  }
+  .edge-verdict.fit-ok {
+    color: var(--accent-forest);
+  }
+  .edge-verdict.fit-tight {
+    color: var(--accent-clove);
+  }
+  .edge-verdict.fit-over {
+    color: #9e2a2b;
+  }
+  .edge-calc-recipe {
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+    line-height: 1.58;
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .edge-calc-grid,
+    .edge-calc-results {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 1020px) {
     .prose-body :global(h2),
     .prose-body :global(h3),

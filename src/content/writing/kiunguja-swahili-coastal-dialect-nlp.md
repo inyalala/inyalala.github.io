@@ -50,7 +50,9 @@ Unlike isolating English text, Swahili packs subject prefixes, tense-aspect mark
 
 When global models rely on English-heavy byte-pair vocabularies, common Swahili verbs shatter into `5` to `8` fragmented subword tokens (`wa`, `##ta`, `##ka`, `##o`, `##tu`, `##sai`, `##dia`). We quantify that waste via **tokenizer fertility**:
 
-$$\text{Fertility} = \frac{\text{Total Subword Tokens}}{\text{Total Whitespace Words}}$$
+<div class="math-eq" role="math" aria-label="Fertility equals Total Subword Tokens divided by Total Whitespace Words">
+  <span class="eq-lhs">Tokenizer Fertility</span> = (Total Subword Tokens) / (Total Whitespace Words)
+</div>
 
 High fertility inflicts three concrete penalties under constrained hardware:
 
