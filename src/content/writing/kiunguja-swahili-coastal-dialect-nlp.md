@@ -3,8 +3,8 @@ title: "Kiunguja, Kipemba, Mainland & Kenyan Swahili: Why Dialect Diversity Matt
 shortTitle: "Swahili Dialects & Provenance in NLP"
 date: "2026-11-14"
 category: "Research Note"
-readingTime: "6 min read"
-summary: "Reflections from Zanzibar on coastal Kiunguja and Kipemba varieties versus mainland Tanzanian and Kenyan Swahili, and why provenance auditing beats English-translated datasets."
+readingTime: "10 min read"
+summary: "Field notes and engineering guidelines from Zanzibar on regional Swahili variation (Kiunguja, Kipemba, mainland Tanzania, coastal and urban Kenya), translationese detection in Dira, agglutinative tokenizer fertility, and lightweight adaptation."
 tags:
   - Swahili NLP
   - Kiunguja
@@ -14,35 +14,59 @@ image: "/images/writing/kiunguja-swahili-zanzibar.webp"
 imageAlt: "Morning daylight on a carved Zanzibar teak doorway and weathered coral-rag wall beside a bound field journal"
 ---
 
-Living and working on Unguja Island makes something obvious within weeks that standardized textbooks rarely show: **Swahili (`Kiswahili`) is not a single uniform register across East Africa**. Standard textbook grammar (*Kiswahili sanifu*) traces historic roots to coastal **Kiunguja** (the variety of Unguja Island, Zanzibar), yet everyday spoken and agricultural vocabulary shifts distinctly across **Unguja**, neighboring **Pemba (`Kipemba`)**, mainland **Tanzania**, and **Kenya** (including coastal **Kimvita** in Mombasa and inland urban or rural varieties). Treating every Swahili NLP task as one flat label space misses real speakers and degrades agricultural, health, and civic language tools in practical field variation.
+Working at IIT Madras Zanzibar makes an engineering gap visible within weeks that standard NLP papers overlook: **Kiswahili is a geographically rich family of varieties across more than a hundred million speakers, never a single flat textbook corpus**. Although Standard Swahili (*Kiswahili sanifu*) emerged historically from coastal **Kiunguja** (the variety spoken across Unguja Island, Zanzibar), everyday spoken idioms, morphological contractions, loanwords, and specialized agricultural and maritime lexicons shift distinctly across **Unguja**, **Pemba (`Kipemba`)**, mainland **Tanzania**, and **Kenya** (from coastal **Kimvita** and **Kiamu** to Nairobi and upcountry speech).
 
-## 1. Four Everyday Swahili Spheres Across the Region
+Treating every Swahili string as interchangeable degrades farmers' crop advisories, maternal health QA systems, and governance audits across real communities. Fixing those failures starts with understanding dialect structure, diagnosing **translationese** inside public benchmarks, and measuring tokenizer efficiency directly.
 
-When SAAIL Lab researchers record farmer interviews, seaweed cooperative notes, and market dialogues across Unguja and Pemba, distinct lexical, phonological, and pragmatic contours surface immediately:
+## 1. Four Everyday Swahili Spheres Across East Africa
 
-- **Kiunguja (Unguja, Zanzibar):** Coastal register marked by rich Arabic loan heritage alongside specialized maritime, clove (`karafuu`), seaweed cultivation (`mwani`), monsoon (`kusi` and `kaskazi`), and bazaar terminology woven naturally into daily conversation.
-- **Kipemba (Pemba Island):** Separated from Unguja by the Pemba Channel, Kipemba carries distinct vowel preferences, possessive shortenings, intonation patterns, and agricultural or fishing terms tied closely to Pemba's terraced hills, rainfed clove estates, and coastal reefs.
-- **Mainland Tanzanian Swahili:** Shaped by national education, broadcasting from Dar es Salaam and Dodoma, civic administration, and diverse mainland crop belts (cashew along Mtwara and Lindi, cassava and coffee across Kagera and Mbeya), introducing distinct administrative idioms and loanwords.
-- **Kenyan Swahili Varieties:** Spanning coastal varieties such as **Kimvita** (Mombasa) and **Kiamu** (Lamu) alongside Nairobi and upcountry Swahili that blends English technical stems and Sheng-influenced youth phrasing (`code-switching` in livestock, mobile money, and agritech chats).
+When SAAIL Lab researchers transcribe interviews with Zanzibar clove graders, seaweed farmers, mainland cashew growers, and Kenyan market merchants, four distinct linguistic patterns emerge:
 
-A Swahili agricultural assistant trained purely on news wires or urban chat logs frequently stumbles when an inspector in Pemba describes bud drying moisture or when a farmer in central Kenya mixes county-level agrovet product names into Kiswahili sentences.
+- **Kiunguja (Unguja, Zanzibar):** Coastal standard and colloquial prose grounded in deep maritime and spice commerce (`karafuu` clove grades such as `mpeta`, `kikonyo`, and `makonyo`), seaweed farming (`mwani`, seasonal monsoons `kusi` and `kaskazi`), respectful elder address (*heshima*), and classical Arabic loan structures integrated organically into Bantu verb morphology.
+- **Kipemba (Pemba Island):** Separated from Unguja by the Pemba Channel, Kipemba displays distinct vowel assimilation, shortened possessive constructions, characteristic intonation, and rainfed hillside agriculture and reef-fishery vocabulary rarely captured in urban mainland corpora.
+- **Mainland Tanzanian Swahili:** Shaped by nationwide KiSwahili-medium primary schooling, Dodoma and Dar es Salaam administrative institutions, and vast regional cash-crop belts (cashew growers across Mtwara and Lindi using terms for leaf scorch and canopy thinning; coffee, banana, and cassava belts across Kagera, Arusha, and Mbeya).
+- **Kenyan Swahili Varieties:** Anchored historically along the coast in **Kimvita** (Mombasa) and **Kiamu** (Lamu), paired inland with pervasive **English-Swahili code-switching** and urban **Sheng** syntax around mobile banking, input dealers (`agrovet`), county administration, and smallholder markets.
+
+An advisory system trained purely on translated formal manuals routinely misinterprets a Pemba grower describing bud drying moisture or an inspector in Mombasa alternating effortlessly between Swahili verbs and English product weights.
 
 ## 2. The Translationese Trap in Public African NLP Benchmarks
 
-Much of the text powering public multilingual AI evaluations did not originate with East African writers at all. Instead, large English corpora get routed through automated translation engines and packaged as "Swahili training data." That shortcut introduces systematic failure modes that we measure in our **Dira** provenance research:
+Inspecting popular open-access multilingual benchmarks reveals an uncomfortable shortcut: a large share of labeled "Swahili" evaluation items were never authored in Swahili by East African writers. Instead, English evaluation sets were run through machine translation APIs and released as African benchmarks.
 
-- **Syntactic Calquing:** Sentences retain stiff English passive chains, dummy subjects, and literal clause ordering that native Swahili speakers rarely produce.
-- **Domain & Cultural Erasure:** Specific coastal crops, monsoon planting cues, and community cooperative practices collapse into generic Western agricultural phrasing, or get dropped altogether when an automatic translator finds no one-to-one gloss.
-- **Lexical Flattening:** Subtle distinctions among `Kiunguja`, `Kipemba`, mainland, and Kenyan agricultural terms disappear behind a narrow, repetitive statistical vocabulary.
+In our **Dira** stylometric provenance research ([Swahili Dira project portal](https://saaillab.github.io/projects/swahili-dira/)), we document three structural artifacts that distinguish translated English (**translationese**) from authentic coastal and regional Swahili prose:
 
-When models learn mostly from translated text, automated perplexity and benchmark accuracy rise on back-translated test splits even as human comprehension in the field drops.
+| Diagnostic Dimension | Authentic Coastal / Regional Swahili (`Zanzibar Swahili Corpus`) | Machine-Translated English (`Translationese`) | Operational Consequence |
+| :--- | :--- | :--- | :--- |
+| **Opening Syntax** | Opens directly with active finite verbs and commodity nouns (`hutenganisha makonyo mapema`) | Heavy nominalized English gerund calques (`kufanya tathmini ya ubora kwa haraka`) | Sounds stilted to farmers; drops spoken comprehension |
+| **Voice & Agents** | Active agentive phrasing matching field roles | Overuse of literal passive agentive clauses (`unaendeshwa na mfumo huu`) | Masks accountability and obscures step instructions |
+| **Terminology** | Domain-accurate terms (`karafuu mpeta`, `ugonjwa wa baridi kwenye mwani`, `kusi`) | Generic hypernyms or literal glosses translated back word-for-word | Loses actionable agronomic and clinical precision |
+| **Pragmatics & Register** | Appropriate social honorifics and direct imperative clarity | Flat textbook declarative uniformity | Fails respectful clinical and elder-advisory norms |
 
-## 3. Native Curation, Provenance Auditing & Lightweight Adaptation
+When neural models are trained and graded primarily on back-translated English splits, automated metrics reward **translationese alignment** whereas real comprehension by field workers drops.
 
-Our **Zanzibar Swahili Corpus** and **Dira** stylometric provenance benchmark ([Swahili Dira project portal](https://saaillab.github.io/projects/swahili-dira/)) address these gaps from first principles:
+## 3. Tokenizer Fertility: Why Agglutinative Bantu Morphology Costs Latency
 
-1. **Document Dialect & Geography Explicitly:** Tag texts and spoken interviews with source island, region, domain (`maritime`, `cloves`, `cassava`, `maternal health`, `civic prose`), and native authorship metadata rather than flattening every file into untagged `sw`.
-2. **Audit Provenance Before Training:** Use stylometric cues and corpus audits to separate human coastal Swahili prose from machine-translated text before mixing corpora.
-3. **Follow Resource-Aware Foundations (`CARA-FM`):** As formulated in our [*PMLR Vol. 302* paper](https://saaillab.github.io/papers/cara-fm/) with Prof. Nirav Bhatt, domain-grounded regional corpora paired with community evaluation metrics outperform naive billion-parameter English scaling on real agricultural comprehension.
+Unlike isolating English text, Swahili packs subject prefixes, tense-aspect markers, relative infixes, object markers, verb roots, and derivational suffixes into single orthographic words (for example, *watakaotusaidia*: `wa-` class 2 plural + `-taka-` relative future + `-o-` reference + `-tu-` object "us" + `-saidia` "help").
 
-Swahili connects over a hundred million speakers across coastal islands, savannah highways, farms, and universities. Preserving **Kiunguja**, **Kipemba**, mainland Tanzania, and Kenyan regional variation is not peripheral folklore: it is basic engineering fidelity for any East African AI system built to serve real communities. For broader agricultural context, see the [Kiswahili faculty overview](/sw/) and the [Research Agenda](/research/).
+When global models rely on English-heavy byte-pair vocabularies, common Swahili verbs shatter into `5` to `8` fragmented subword tokens (`wa`, `##ta`, `##ka`, `##o`, `##tu`, `##sai`, `##dia`). We quantify that waste via **tokenizer fertility**:
+
+$$\text{Fertility} = \frac{\text{Total Subword Tokens}}{\text{Total Whitespace Words}}$$
+
+High fertility inflicts three concrete penalties under constrained hardware:
+
+1. **Context Window Exhaustion:** A prompt that fits inside `512` English tokens balloons beyond `1,100+` tokens in fragmented Swahili, evicting retrieved instructions or examples.
+2. **Quadratic Attention & KV-Cache Bloat:** Every `2x` inflation in token count multiplies KV-cache memory on `2 to 4 GB` phones and slows autoregressive decoding proportionally.
+3. **Morphological Erasure:** Splitting `wa-` or `-tu-` arbitrarily across broken ASCII fragments prevents attention heads from learning clean agreement rules.
+
+Before fine-tuning any open model (`AfroXLMR`, `Aya`, `Gemma`, `Qwen`) on regional corpora, audit tokenizer fertility across both standard and dialect samples. When fertility exceeds `2.2 to 2.5` tokens per word, extending embeddings or selecting an African-aware backbone reduces sequence cost before gradient training starts.
+
+## 4. Practical Protocol: Curate, Audit Provenance, Then Adapt
+
+Across **Dira**, the **Zanzibar Swahili Corpus**, and **CARA-FM** ([PMLR Vol. 302](https://saaillab.github.io/papers/cara-fm/)), four engineering practices keep Swahili NLP grounded:
+
+1. **Tag Geography, Register, and Provenance Explicitly:** Never store `Kiswahili` as an undifferentiated `sw` blob. Record island/region (`Unguja`, `Pemba`, `Mtwara`, `Mombasa`), domain (`cloves`, `seaweed`, `maternal health`), modality (`written`, `transcribed speech`), and authorship provenance (`human native` vs. `translated`).
+2. **Run Automated Provenance Auditing Before Mixing Data:** Screen incoming web or translated splits using stylometric classifiers (`Dira`) so synthetic translationese never overwhelms scarce human coastal prose.
+3. **Adapt Efficiently with `LoRA` and Grounded Retrieval (`RAG`):** Rather than retraining full multi-billion-parameter weights on a few thousand local documents, keep frozen pretrained backbones, apply rank-`16` `LoRA` / `QLoRA` adapters on native human corpora, and pair outputs with a verified local crop or health knowledge index.
+4. **Evaluate With Native Speakers Beyond Automatic Overlap:** BLEU and automated GPT-judges miss coastal idioms, subtle negation mistakes, and cultural tone violations. Always include regional speaker spot-checks alongside stratified accuracy.
+
+Readers interested in adaptation mechanics on modest compute can read [Adapting AI Models for Resource-Constrained African Environments](/writing/adapting-ai-resource-constrained-africa/) or explore our bilingual [Kiswahili portal](/sw/).

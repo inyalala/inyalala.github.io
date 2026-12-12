@@ -3,8 +3,8 @@ title: "Why High Validation Accuracy Fails on Smallholder Farms"
 shortTitle: "Why Validation Accuracy Fails in Field AI"
 date: "2026-11-18"
 category: "Research Note"
-readingTime: "4 min read"
-summary: "Lessons from DGS-Bench, CLOVES-4603, and ETRI Journal 2026 on evaluation mirages, acquisition-session confounding, and segmentation-first agricultural models."
+readingTime: "10 min read"
+summary: "A technical evaluation guide drawing on DGS-Bench, CLOVES-4603, ZSTC-Clove-V1, and ETRI Journal 2026 to diagnose class-skew mirages, acquisition-session confounding, post hoc saliency failures, and mobile calibration traps."
 tags:
   - Agricultural AI
   - Responsible AI
@@ -14,26 +14,73 @@ image: "/images/writing/smallholder-field-vision.webp"
 imageAlt: "Early-morning field documentary photograph of cassava leaves over terracotta soil beside a wooden field clipboard and matte black smartphone"
 ---
 
-Deep learning classifiers routinely exceed 98% top-1 accuracy on held-out test splits yet fail during the first afternoon on an East African farm or warehouse floor. Across several studies with collaborators in Zanzibar, Tanzania, and Chennai, three recurring mechanisms explain why headline accuracy misleads agricultural practitioners.
+Deep learning classifiers routinely exceed `98%` top-1 validation accuracy on benchmark crop datasets yet fail during their first afternoon on a Tanzanian cassava plot or inside a Zanzibar clove warehouse. Over several years of field audits across Tanzania, Uganda, Kenya, and Chennai, I have found that deployment collapse almost never stems from insufficient neural network depth. Instead, models fail because evaluation pipelines reward statistical shortcuts built into naive train-test splits.
+
+Three failure mechanisms appear repeatedly across East African agricultural vision projects: **majority-class accuracy inflation**, **acquisition-session confounding**, and **unfaithful post hoc saliency explanations**. Addressing each requires changes to dataset splitting, evaluation arithmetic, and network composition before training begins.
 
 ## 1. Accuracy Hides Minority-Class Collapse
 
-Real crop scouting rarely presents balanced classes. A field survey often contains abundant healthy leaves and a thin tail of early bacterial or viral infections. Under severe class skew, overall accuracy rewards predicting the majority class, whereas balanced per-class sensitivity collapses.
+Routine agricultural scouting rarely yields balanced class counts. In a multi-village cassava survey, healthy foliage or dominant endemic disease stages may represent `65%` to `75%` of collected frames, leaving early bacterial blight or emerging fungal spots below `5%`.
 
-In **DGS-Bench** (Best Poster Award at Deep Learning Indaba 2026 in Lagos; [publication summary](https://saaillab.github.io/papers/dgs-bench/)), we compared 40 controlled experimental runs on smallholder cassava disease splits. Standard top-1 accuracy overstated practical readiness on rare symptoms by double-digit margins once macro-F1 and per-class recall were inspected. Reporting macro-F1, balanced accuracy, and explicit minority-class sensitivity is a minimum scientific baseline before any field release.
+Consider a 5-class diagnostic set of `1,000` test photographs where Class `A` holds `760` healthy images and Classes `B`, `C`, `D`, and `E` hold `60` disease images each. A degenerate classifier that achieves `99%` recall on Class `A` and `0%` recall on two of the four rare diseases still reports a misleadingly high top-1 accuracy:
+
+$$\text{Overall Accuracy} = \frac{\sum_{c=1}^{K} TP_c}{\sum_{c=1}^{K} N_c}$$
+
+Under skew, $\text{Overall Accuracy}$ weights each class by sample count $N_c$, letting healthy background frames bury silent collapse on early-stage infection. By contrast, **Macro-F1** and **Balanced Accuracy** weight every class equally ($1/K$):
+
+$$\text{Macro-F1} = \frac{1}{K}\sum_{c=1}^{K} \frac{2 \, P_c R_c}{P_c + R_c}, \qquad \text{Balanced Accuracy} = \frac{1}{K}\sum_{c=1}^{K} R_c$$
+
+In **DGS-Bench** (Best Poster Award at Deep Learning Indaba 2026 in Lagos; [publication summary](https://saaillab.github.io/papers/dgs-bench/)), we audited `40` controlled experimental runs across smallholder cassava disease protocols comparing random laboratory partitions against field-balanced splits. Headline overall accuracy consistently masked double-digit sensitivity drops on minority symptomatic stages whenever imbalanced test sets dominated the aggregate average.
+
+| Metric | Weighting Scheme | Effect on Rare Disease Class (`4%` of frames) | Field Suitability |
+| :--- | :--- | :--- | :--- |
+| Top-1 Accuracy | Proportional to sample count | Minority collapse (`< 25%` recall) changes score by `< 3 pp` | Unsafe alone; hides field failures |
+| Weighted F1 | Proportional to support | Dominated by frequent classes | Misleading for early outbreak scouting |
+| **Macro-F1** | Equal (`1/K`) per disease class | Immediately collapses if any single class fails | Mandatory primary comparison metric |
+| **Balanced Accuracy / Worst-Class Recall** | Equal mean + minimum floor | Exposes single-class blindness directly | Mandatory clinical and agronomic gate |
 
 ## 2. Acquisition-Session Confounding Corrupts Supervised Vision
 
-In plantation imaging, images of different grades or symptoms are often photographed on separate mornings, tables, or lighting regimes. Without session-disjoint test splits, neural networks cheat on background illumination, table texture, and edge compression artifacts rather than the plant tissue itself.
+Most public crop disease datasets were photographed under opportunistic schedules: Class 1 photographed on a sunny Tuesday morning on one metal table, Class 2 collected three days later inside a shaded shed or held over dark soil. High-capacity convolutional backbones and Vision Transformers quickly discover that sensor noise, wood grain, white balance, JPEG quantization tables, and ambient illumination correlate with class labels at lower entropy than fine leaf lesions.
 
-When testing 17 architectures on Zanzibar clove grading, in-session accuracy exceeded 98% across 16 models yet fell to 29% to 47% on unseen acquisition days. Worse still, masking the cloves completely from the test photos left some models confident on empty tray pixels alone. Evaluating on strictly disjoint collection sessions or independent geographic sites prevents accidental shortcut learning from entering production tools.
+When our group evaluated **17 vision architectures** on commercial clove grading (`ZSTC-Clove-V1` across `5,298` warehouse photographs in Zanzibar), standard random stratified splits produced validation accuracy above `98%` across `16` of the `17` models. When we re-split the exact same photographs strictly by **disjoint acquisition days and spice lots**, performance collapsed to **`29%` to `47%`**.
+
+We verified the shortcut directly using a **black-out counterfactual probe**: masking every clove pixel to neutral black and feeding only the tray background into the trained classifiers still triggered confident grade predictions far above random chance. Random train-test splitting does not measure agricultural generalization; it leaks photographer schedule and camera placement across training and evaluation folds.
+
+### How to Prevent Session Leakage in Code
+
+Every field dataset manifest must track `lot_id`, `session_date`, `camera_id`, `device_model`, and `location_id`. Splits must partition along grouped identifiers rather than row indices:
+
+```python
+from sklearn.model_selection import StratifiedGroupKFold
+
+# Split strictly by collection day / warehouse lot, never individual frames
+sgkf = StratifiedGroupKFold(n_splits=5)
+for fold, (train_idx, val_idx) in enumerate(sgkf.split(images, labels, groups=lot_dates)):
+    assert set(lot_dates[train_idx]).isdisjoint(set(lot_dates[val_idx]))
+```
 
 ## 3. Segmentation First Beats Post Hoc Saliency
 
-Post hoc heatmaps such as Grad-CAM or LIME frequently soothe model developers without proving anatomical faithfulness. In our *ETRI Journal* 2026 evaluation across 4,603 ZSTC commercial clove samples and 7 post hoc explanation techniques, attribution overlap fell short by wide margins whenever acquisition shift occurred.
+Teams often try to validate shortcut freedom after training by generating **post hoc** visual heatmaps such as Grad-CAM, Grad-CAM++, Score-CAM, or LIME overlays and visually inspecting three cherry-picked examples. Visual plausibility on a handful of frames proves little under domain shift.
 
-Replacing black box classification plus post hoc saliency with a **compositional two-stage pipeline** (segmenting buds, stems, and extraneous matter before classifying; see [CLOVES-4603 and ETRI details](https://saaillab.github.io/papers/clove-xai-etri2026/)) achieved **99.45% macro-F1** and **100% Explanation Evidence Ratio**. Enforcing spatial grounding inside the architecture makes every prediction auditable by human commodity inspectors in plain physical terms.
+In our *ETRI Journal* 2026 investigation across `4,603` commercial samples (`CLOVES-4603` at ZSTC Saateni) and `7` post hoc explanation methods ([ETRI 2026 paper portal](https://saaillab.github.io/papers/clove-xai-etri2026/)), we measured quantitative attribution alignment using the **Explanation Evidence Ratio (EER)**: the fraction of attribution energy falling inside verified foreground anatomy (bud calyx, crown, stem, extraneous hulls) rather than empty table pixels. Across end-to-end classifiers, EER routinely drifted onto tray borders and highlights whenever warehouse lighting changed.
 
-## Implications for Field Tools in East Africa
+Replacing a single **black box** image classifier with a **two-stage compositional architecture** resolves the shortcut structurally:
 
-In projects such as **DGS-Bench**, **CLOVES-4603**, and **CashewAI** (funded by IC&SR IIT Madras; outlined in the [Research Agenda](/research/)), reliability begins before training starts: strict perceptual deduplication, acquisition-day splits, balanced metrics, and structural interpretability designed to run offline on ordinary Android hardware. Readers exploring reproducible citations for similar experiments can consult the [Overleaf and BibTeX starter guide](/writing/overleaf-latex-citation-starter-guide/) or browse the full [Publications ledger](/publications/).
+1. **Stage 1: Foreground Instance Segmentation.** A lightweight **U-Net** predicts clean spatial masks isolating whole buds, broken buds, stems, and extraneous hulls, suppressing arbitrary tray textures, shadows, and hand regions to zero before any downstream classification logit is computed.
+2. **Stage 2: Masked Grade Classification & Rule Verification.** A compact **ResNet-18** / **MobileNetV3** branch classifies strictly within masked tissue regions, pairing learned appearance with explicit physical morphology (crown retention, stem ratio).
+
+Across `4,603` ZSTC buds evaluated under lot-aware splits, this compositional design achieved **`99.45%` macro-F1** and **`100%` Explanation Evidence Ratio** and packages cleanly into an offline quantized **Android / Flutter** tool (**Ubora-AI**).
+
+## 4. Field Pre-Submission Audit Checklist
+
+Before publishing an agricultural vision benchmark or handing an offline **TFLite / ONNX** bundle to cooperatives or extension officers (including work under IC&SR **CashewAI**), enforce every check below:
+
+1. **Perceptual Deduplication (`pHash` / Embedding Cosine):** Remove burst shots and near-duplicate crops before any split so identical leaves never sit on both sides of `train` and `test`.
+2. **Group-Disjoint Splitting:** Partition strictly by field plot, farmer household, acquisition day, or spice warehouse lot (`StratifiedGroupKFold`).
+3. **Balanced Metrics Everywhere:** Report macro-F1, balanced accuracy, per-class recall with `95%` bootstrap confidence intervals, and worst-class error rates alongside any top-1 number.
+4. **Empty-Background & Mask Probes:** Measure confidence when foreground crop pixels are masked out; any accuracy noticeably above chance proves background confounding.
+5. **On-Device Lighting & Calibration Stress Tests:** Evaluate `INT8`-quantized runtimes across harsh midday glare, deep canopy shadow, and low-light storage sheds on target `2 to 4 GB RAM` phones.
+
+For readers deploying compact edge vision models under tight memory and battery budgets, see [Adapting AI Models for Resource-Constrained African Environments](/writing/adapting-ai-resource-constrained-africa/). Complete scripts and benchmark protocols are indexed across the [Research Agenda](/research/) and [Publications catalog](/publications/).

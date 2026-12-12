@@ -499,6 +499,9 @@ export const COURSES: CourseData[] = [
         readings: 'Canning, Broder & Lafore Ch. 8, 10, 11, 13; CLRS Ch. 11, 13',
         slides: [
           { label: 'Mon: AVL Trees (PDF)', href: `${TEACH_BASE}/z5007/week-08/slides/W08_Mon_Nov23_AVL_Trees.pdf`, kind: 'pdf' },
+          { label: 'Wed: Red-Black Trees (PDF)', href: `${TEACH_BASE}/z5007/week-08/slides/W08_Wed_Nov25_Red_Black_Trees.pdf`, kind: 'pdf' },
+          { label: 'Thu: Heaps & Priority Queues (PDF)', href: `${TEACH_BASE}/z5007/week-08/slides/W08_Thu_Nov26_Heaps_Priority_Queues.pdf`, kind: 'pdf' },
+          { label: 'Fri: Hash Tables (PDF)', href: `${TEACH_BASE}/z5007/week-08/slides/W08_Fri_Nov27_Hash_Tables.pdf`, kind: 'pdf' },
           { label: 'Mon: AVL LaTeX Notes & Worksheet (PDF)', href: `${TEACH_BASE}/z5007/week-08/notes/W08_Mon_Nov23_AVL_Trees_Notes.pdf`, kind: 'pdf' },
           { label: 'Summary Notes: AVL, Heaps & Hashing (PDF)', href: `${TEACH_BASE}/z5007/week-08/notes/W08_Trees_AVL_Heaps_Hash_Tables_Summary.pdf`, kind: 'pdf' },
           { label: 'Python Reference Code (.py)', href: `${TEACH_BASE}/z5007/week-08/code/w08_heaps_hash_tables.py`, kind: 'lab' }
@@ -511,10 +514,11 @@ export const COURSES: CourseData[] = [
         weeks: '9',
         portalAnchor: '#week-09',
         title: 'Graph Representations, BFS, DFS & Topological Sort',
-        summary: 'Adjacency lists vs. matrices, breadth-first levels, depth-first discovery/finish timestamps, cycle detection, and Kahn topological ordering (Nov 30-Dec 4).',
+        summary: 'Adjacency lists vs. matrices, breadth-first levels, depth-first discovery/finish timestamps, cycle detection, and Weeks 7-8 revision (Nov 30-Dec 4).',
         readings: 'Canning, Broder & Lafore Ch. 14; CLRS Ch. 20',
         assignment: 'ICA 3 (Thu Dec 3)',
         slides: [
+          { label: 'Thu: Lab Revision Weeks 7-8 (PDF)', href: `${TEACH_BASE}/z5007/week-09/slides/W09_Thu_Dec03_Lab_Revision_Weeks7_8.pdf`, kind: 'pdf' },
           { label: 'Summary Notes (PDF)', href: `${TEACH_BASE}/z5007/week-09/notes/W09_Graph_Traversals_Summary.pdf`, kind: 'pdf' },
           { label: 'Python Reference Code (.py)', href: `${TEACH_BASE}/z5007/week-09/code/w09_graphs_traversals_topo.py`, kind: 'lab' }
         ],
@@ -525,10 +529,13 @@ export const COURSES: CourseData[] = [
         code: 'W10',
         weeks: '10',
         portalAnchor: '#week-10',
-        title: 'Shortest Paths: Dijkstra & Bellman-Ford',
-        summary: 'Edge relaxation invariants, priority-queue Dijkstra, negative-weight Bellman-Ford, negative-cycle checks, and DAG shortest paths (Dec 7-11).',
-        readings: 'Canning, Broder & Lafore Ch. 14-15; CLRS Ch. 22',
+        title: 'Graph Basics, BFS, DFS & Shortest Paths',
+        summary: 'Step-by-step graph representations, breadth-first search (BFS), depth-first search (DFS), edge relaxation invariants, and shortest paths (Dec 7-11).',
+        readings: 'Canning, Broder & Lafore Ch. 14-15; CLRS Ch. 20, 22',
         slides: [
+          { label: 'Mon: Graph Basics Step-by-Step (PDF)', href: `${TEACH_BASE}/z5007/week-10/slides/W10_Mon_Dec07_Graph_Basics_Step_by_Step.pdf`, kind: 'pdf' },
+          { label: 'Thu: Breadth-First Search (PDF)', href: `${TEACH_BASE}/z5007/week-10/slides/W10_Thu_Dec10_Breadth_First_Search.pdf`, kind: 'pdf' },
+          { label: 'Fri: Depth-First Search (PDF)', href: `${TEACH_BASE}/z5007/week-10/slides/W10_Fri_Dec11_Depth_First_Search.pdf`, kind: 'pdf' },
           { label: 'Summary Notes (PDF)', href: `${TEACH_BASE}/z5007/week-10/notes/W10_Shortest_Paths_Summary.pdf`, kind: 'pdf' },
           { label: 'Python Reference Code (.py)', href: `${TEACH_BASE}/z5007/week-10/code/w10_shortest_paths.py`, kind: 'lab' }
         ],

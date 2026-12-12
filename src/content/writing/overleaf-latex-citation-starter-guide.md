@@ -3,8 +3,8 @@ title: "Getting Started with Overleaf, LaTeX, and Clean BibTeX Citations"
 shortTitle: "Overleaf, LaTeX & Clean Citations Guide"
 date: "2026-11-22"
 category: "Scholar Guide"
-readingTime: "7 min read"
-summary: "A practical starter workflow for undergraduate capstone students, MTech scholars, and doctoral researchers preparing reproducible academic manuscripts in Overleaf."
+readingTime: "11 min read"
+summary: "A complete thesis and Q1 manuscript starter manual covering modular Overleaf folder architecture, evidence-first section drafting, verified DOI BibTeX templates, booktabs tables, vector graphics, and zero-defect pre-submission audits."
 tags:
   - Overleaf
   - LaTeX
@@ -14,54 +14,88 @@ image: "/images/writing/overleaf-latex-guide.webp"
 imageAlt: "Scholar walnut study desk with open technical book, brass fountain pen, laptop split editor, and ceramic mug of spiced tea"
 ---
 
-Switching from word processors to **Overleaf** and **LaTeX** removes layout formatting anxiety during the final week before a journal, thesis, or conference deadline. When equations, tables, figure numbering, and citations update automatically from structured source files, writers can spend their energy on scientific clarity, statistical rigor, and visual evidence rather than repairing broken margins.
+Moving from fragile word-processor documents to **Overleaf** and **LaTeX** eliminates last-minute formatting chaos before conference, journal, and thesis deadlines. When cross-references, mathematical equations, table numbering, and bibliography entries synchronize automatically from structured plain-text source, authors can concentrate on statistical validity, crisp figures, and clear scientific argument.
 
-## 1. Organize Your Overleaf Project Before Writing
+Yet first-time M.Tech, PhD, and undergraduate capstone writers still lose hours to avoidable Overleaf errors: unwieldy single-file drafts, broken relative image paths, unverified `.bib` keys with corrupted capitalization, vertical grid lines inside tables, and blurry screenshots pasted into vector PDFs. This manual lays out the exact workflow used across SAAIL Lab submissions.
 
-Creating ten sections inside one 2,000-line `main.tex` file slows compilation and invites accidental deletions among co-authors. Start every project with a predictable tree:
+## 1. Set Up a Modular Overleaf Directory Tree First
+
+Putting `3,000` lines into one monolithic `main.tex` slows preview compiles and causes merge conflicts when multiple co-authors edit simultaneously. Organize every manuscript or thesis from Day 1 with a clean, portable directory hierarchy:
 
 ```text
-project-root/
-  main.tex            # Preamble, metadata, \input{...} order, \bibliography
-  references.bib      # Single canonical BibTeX file
+manuscript-root/
+  main.tex                # Document class, packages, metadata, \input{} sequence
+  references.bib          # Single verified BibTeX database
   sections/
     01_introduction.tex
-    02_methods.tex
-    03_results.tex
-    04_discussion.tex
-  figures/            # Vector PDF figures (diagrams, charts) & cropped PNG/JPG plates
-  tables/             # Separate large booktabs tables when helpful
+    02_related_work.tex
+    03_methods.tex
+    04_results.tex
+    05_discussion.tex
+    06_conclusion.tex
+  figures/                # Vector PDFs (Matplotlib/TikZ) and cropped 300+ DPI photos
+  tables/                 # Separate large booktabs tables when helpful
 ```
 
-In `main.tex`, prefer `\input{sections/02_methods}` over `\include{...}` inside articles so page breaks never get forced abruptly between short sections. Store `\graphicspath{{figures/}}` once in the preamble so every figure call remains short and portable if the project later moves out of Overleaf onto a local workstation.
+Inside `main.tex`, configure graphics lookup once and stitch sections cleanly with `\input{...}` (never `\include{...}` inside journal articles, because `\include` inserts forced page breaks):
 
-## 2. Write Methods and Figure Outlines First
+```latex
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\graphicspath{{figures/}}
 
-Experienced scientific authors rarely write a manuscript straight from the Abstract to the Conclusion. Follow the experimental evidence sequence:
+% Inside document body:
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+```
 
-1. **Outline with Figures First:** Decide which three to six charts or architecture schematics carry the main claims of your study before writing paragraphs.
-2. **Methods Immediately:** Record dataset splits, deduplication criteria, exact software versions, random seeds, loss equations, and hardware specs right after running baselines, before details fade.
-3. **Results Next:** Describe quantitative patterns, error bars, and statistical tests tied directly to `Fig.` and `Table` labels without reading every cell aloud.
-4. **Discussion & Conclusion:** Explain physical or algorithmic mechanisms, contrast with prior literature, and explicitly state failure bounds and limitations.
-5. **Introduction, Abstract & Title Last:** Frame the exact research gap that your finished tables and figures resolve.
+## 2. Draft Sections in Evidence Order (Never Abstract-to-Conclusion)
 
-## 3. Keep BibTeX Clean and Verified
+Staring at an empty `01_introduction.tex` blocks progress. Experienced researchers write in the reverse of reading order so claims always match verified measurements:
 
-Corrupted citations cost reviewers trust faster than minor typos in prose. Follow three habits across every `.bib` file:
+1. **Outlines & Visual Backbone First:** Sketch the exact four to six tables and charts your paper needs before writing prose sentences.
+2. **Methods Immediately:** Record data provenance, deduplication thresholds, group-disjoint splits (`train/val/test`), preprocessing steps, parameter counts, optimizers, random seeds, software versions, and GPU/CPU hardware specs while experiments are still fresh.
+3. **Results Next:** Report exact quantities, dispersion (`mean +- SD`, `95% CI`), and test statistics sequentially tied to `Table~\ref{...}` and `Fig.~\ref{...}` without mechanically reading every table row aloud.
+4. **Discussion & Conclusion:** Explain *why* mechanisms behaved as measured, contrast directly with prior studies, state concrete scope limitations and mitigations, and summarize actionable engineering or scientific conclusions without copying sentences from Results.
+5. **Introduction, Abstract & Title Last:** Frame the research gap tightly around what the data proved. Ensure the Abstract contains zero citations, zero table/figure numbers, and zero undefined acronyms.
 
-- **Verify DOIs from Primary Records:** Never copy BibTeX blindly from unverified secondary blogs or autocomplete tools that invent volume numbers or swap page ranges. Export `.bib` entries directly from Crossref, ACM Digital Library, IEEE Xplore, Springer, ScienceDirect, or official conference proceedings (`CVPR`, `ICLR`, `PMLR`).
-- **Protect Capitalization with Braces:** BibTeX sentence-cases article titles unless acronyms or proper nouns sit inside braces: write `title={{CARA-FM}: Culturally Attuned Foundation Models for {East African} Agriculture}` rather than losing capitalization on `CARA-FM`, `East African`, or `Swahili`.
-- **Use Meaningful Citation Keys:** Naming keys `nyalala2026cloves` or `he2016resnet` makes drafts human-readable inside `\cite{...}` commands and keeps multi-author merges conflict-free. Never leave unused entries sitting uncited inside your submitted `.bib` archive, and check the Overleaf log tab to confirm `0` undefined citations.
+## 3. Enforce Strict BibTeX & Citation Hygiene
 
-## 4. Tables, Equations & Vector Figures That Pass Review
+Nothing triggers reviewer skepticism faster than malformed author names, missing conference locations, swapped DOIs, or uncited entries leftover from a copied template. Follow four non-negotiable `.bib` habits:
 
-Peer reviewers zoom in closely on plots and tables. Four small formatting habits improve visual quality immediately:
+- **Export Directly From Primary Registries:** Pull `.bib` records exclusively from **Crossref**, **IEEE Xplore**, **ScienceDirect**, **ACM Digital Library**, **Springer**, or official proceedings (**CVPR**, **ICLR**, **PMLR**). Never trust hand-typed web snippets or LLM-guessed pages and DOIs without checking the live landing page.
+- **Protect Capitalization With Braces:** BibTeX automatically lowercases non-initial letters inside `title`. Wrap proper nouns, regional names, datasets, and model acronyms in curly braces:
 
-- **Use `booktabs`, Never Vertical Lines:** Pair `\toprule`, `\midrule`, and `\bottomrule` with clean right-aligned numeric columns (`S` column or monospace spacing) and mark only the top column value per metric in bold.
-- **Keep Captions Crisp:** State *what* the table or figure measures in one to two clear sentences; explain datasets, splits, and seeds in surrounding prose or concise table footnotes (`\dagger`).
-- **Export Charts as Vector PDFs:** Save Matplotlib charts, plots, and flow schematics with `savefig("fig1.pdf", bbox_inches="tight")` rather than blurry 72-dpi PNG screenshots so typography scales razor-sharp at any magnification.
-- **Follow Consistent Cross-References:** Always tie labels (`\label{fig:pipeline}`, `\label{tab:metrics}`, `\label{eq:loss}`) together with non-breaking tildes (`Fig.~\ref{fig:pipeline}`, `Table~\ref{tab:metrics}`, `Eq.~(\ref{eq:loss})`), spelling out `Figure~\ref{...}` at the start of sentences.
+```bibtex
+@article{nyalala2026compositional,
+  author  = {Nyalala, Innocent and Ndowo, Patrick Vincent and Bhatt, Nirav},
+  title   = {Segmentation-First Compositional Explainable {AI} Eliminates Acquisition Shortcuts in Commercial {Zanzibar} Clove Grading},
+  journal = {{ETRI} Journal},
+  year    = {2026},
+  doi     = {10.4218/etrij.2026-0225}
+}
+```
 
-## 5. Protect Long-Term Reproducibility Outside the Cloud
+- **Use Predictable Human-Readable Keys:** Format keys consistently as `firstauthorYearKeyword` (for example `nyalala2026cloves`, `he2016resnet`, `sainani2014writing`) so drafts read clearly during source review.
+- **Verify Zero Uncited or Undefined Citations:** Before exporting any submission archive, inspect Overleaf's log warnings to confirm zero `Citation '...' undefined` warnings, zero missing DOIs on `2020+` peer-reviewed articles, and zero unused entries inside `references.bib`.
 
-Overleaf's **History** panel helps when collaborating live, yet academic groups should not rely on a single proprietary web workspace as their sole backup. At every milestone (first complete draft, initial submission, revised rebuttal), download the full source zip or sync Overleaf via Git into your research group archive. Keeping raw source `.tex`, `.bib`, plotting scripts, and vector figures versioned together guarantees your work compiles cleanly twenty years from now. Students enrolled in IIT Madras Zanzibar courses can also inspect live compiled examples and BibTeX exports across the [Teaching Portal](/courses/) and [Publications catalog](/publications/), or reach out via [Collaborate & Supervision](/work-with-me/).
+## 4. Tables, Cross-References & Vector Figures That Pass Review
+
+Peer reviewers inspect figures zoomed in at `300%` on large monitors. Small typographic upgrades make tables and plots immediately publication-grade:
+
+- **Use `booktabs` Tables With Zero Vertical Rules:** Never wrap tables in `|c|c|` cell boxes. Use `\toprule`, `\midrule`, and `\bottomrule` from the `booktabs` package, right-align or decimal-align numbers (`tabular-nums` / `siunitx`), and reserve bold strictly for the strongest verified column value.
+- **Keep Captions Concise (1 to 2 Sentences):** Describe *what* the table or graphic displays cleanly in one or two sentences; place hyperparameter lists, seeds, and split definitions inside body text or brief `\dagger` table footnotes.
+- **Export Charts as Vector PDFs:** Save Matplotlib, Seaborn, and R plots directly via `fig.savefig("figures/fig1_ablations.pdf", bbox_inches="tight")` rather than low-resolution PNG screenshots so axis ticks, legends, and math symbols render crisply at any zoom level. Use colorblind-safe palettes such as **Okabe-Ito** or **viridis**.
+- **Consistent Cross-Referencing Conventions:** Connect labels tightly using non-breaking tildes (`Table~\ref{tab:ablation}`, `Eq.~(\ref{eq:loss})`), start sentences with spelled-out **`Figure~\ref{fig:pipeline}`**, and abbreviate **`Fig.~\ref{fig:pipeline}`** mid-sentence. Never begin a sentence with raw digits (`4,603 buds...` -> `Across all 4,603 buds...` or `The 4,603-image benchmark...`).
+
+## 5. Pre-Submission Overleaf Compilation & Backup Checklist
+
+Overleaf History is useful for day-to-day drafting, yet every student or research team should protect long-term reproducibility locally:
+
+1. **Snapshot Source at Every Milestone:** Export a clean source `.zip` containing **only `.tex`, `.bib`, and `figures/`** (excluding intermediate `.aux`, `.log`, `.out`, `.bbl`, and `.blg` build clutter) at draft freeze, submission, and revision stages, and verify that the `.zip` compiles standalone in a fresh directory or Git repository.
+2. **Eliminate LaTeX Warnings:** Resolve every `Overfull \hbox`, undefined label (`??`), and BibTeX warning before uploading to Editorial Manager or OpenReview.
+3. **Strip LaTeX Markup for Portal Copy-Paste Fields:** Submission forms break when `$\%$` or `~` commands get pasted into web Title or Abstract boxes; generate clean plain-text blocks separately before upload.
+
+Students preparing course reports or capstones at IIT Madras Zanzibar can also download verified BibTeX files from our [Publications catalog](/publications/), practice with structured templates in [Teaching & Courses](/courses/), or review research supervision paths on [Work With Me](/work-with-me/).

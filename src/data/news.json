@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "id": "2026-12-11-daraja-5-academic-perspective",
+      "date": "2026-12-11",
+      "dateRange": "11 December 2026",
+      "category": "Talk",
+      "featured": true,
+      "headline": "Delivered Academic & Careers Perspective at Daraja 5: Why Imported AI Fails in Africa (11 Dec 2026)",
+      "summary": "Presented the Academic and Careers Perspective at Daraja 5 ('Building for the African Reality', IIT Madras Zanzibar) alongside keynote speaker Mr. Taha Jiwaji (Founder & CEO, Beem Africa) and Mr. Naveen Kumar Bhansali on 11 December 2026.",
+      "body": "Delivered the Academic and Careers Perspective 'Why Imported AI Fails in Africa: Closing the Language, Cultural, and Resource Gap From Zanzibar' at the 5th Daraja Industry-Academia Linkage Session ('Building for the African Reality') at IIT Madras Zanzibar on Friday, 11 December 2026, alongside keynote speaker Mr. Taha Jiwaji (Founder and CEO, Beem Africa) and Mr. Naveen Kumar Bhansali. Addressing faculty, industry leaders, and Data Science and AI students, the session contrasted global cloud-first assumptions against rural East African deployment constraints (1 to 4 GB RAM smartphones, 1.2 Mbps links, and 4 to 8 hours of daily grid power across 2,000+ living African languages), sharing practical adaptation workflows across student-teacher distillation, LoRA/QLoRA fine-tuning, quantized edge vision, coastal Swahili provenance auditing, and student readiness for 2027 industry roles.",
+      "link": "/writing/adapting-ai-resource-constrained-africa/",
+      "linkLabel": "Read the Engineering Adaptation Guide",
+      "image": "/images/news/daraja-5-academic-perspective-2026.webp",
+      "imageAlt": "Daraja 5 presentation slide outlining student engineering priorities and IIT Madras Zanzibar 2027 industry internship and graduate placement windows",
+      "focal": "50% 45%",
+      "fit": "contain",
+      "source": "IITMZ Daraja 5 Series",
+      "sourceUrl": "/writing/student-skills-age-of-ai-careers/"
+    },
+    {
+      "id": "2026-12-08-advisor-placements-careers-iitmz",
+      "date": "2026-12-08",
+      "dateRange": "December 2026 (eff. 1 Dec)",
+      "category": "Appointment",
+      "featured": true,
+      "headline": "Appointed Advisor to the Director-in-Charge (Placements and Careers) at IIT Madras Zanzibar",
+      "summary": "Appointed by Director-in-Charge Prof. Prabhu Rajagopal as Advisor (Placements and Careers) at IIT Madras Zanzibar for a two-year term effective 1 December 2026.",
+      "body": "Formally appointed by IIT Madras Zanzibar Director-in-Charge Prof. Prabhu Rajagopal to serve as Advisor to the Director-in-Charge (Placements and Careers) for a two-year term effective 1 December 2026. Responsibilities span guiding BS and M.Tech students across industry, research, startup, and public-sector career tracks, organizing recruiter and industry outreach workshops and career fairs, coordinating 2027 industrial thesis internships and graduate hiring windows, and strengthening technical interview and job-readiness preparation.",
+      "link": "/work-with-me/#placements",
+      "linkLabel": "2027 Hiring & Internship Windows",
+      "image": "/images/news/iitmz-placements-careers-advisor-2026.webp",
+      "imageAlt": "Academic advisor mentoring two graduate data science students over resumes and portfolio analytics in an East African seminar room",
+      "focal": "50% 35%",
+      "fit": "cover",
+      "source": "IIT Madras Zanzibar",
+      "sourceUrl": "https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala"
+    },
+    {
       "id": "2026-12-02-zrcp-5th-conference",
       "date": "2026-12-02",
       "dateRange": "2 December 2026",

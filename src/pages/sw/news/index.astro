@@ -46,6 +46,16 @@ const CAT_SW: Record<string, string> = {
 };
 
 const SW_NEWS_MAP: Record<string, { headline: string; body: string; linkLabel?: string }> = {
+  '2026-12-11-daraja-5-academic-perspective': {
+    headline: 'Aliwasilisha Mtazamo wa Kitaaluma Katika Daraja 5: Kwa Nini AI ya Kuagiza Hushindwa Afrika (11 Des 2026)',
+    body: 'Dkt. Innocent Nyalala aliwasilisha mada kuhusu kuziba pengo la lugha, utamaduni, na uhaba wa rasilimali za kompyuta katika kikao cha 5 cha Daraja (IIT Madras Zanzibar) pamoja na Mgeni Mkuu Bw. Taha Jiwaji (Beem Africa) na Bw. Naveen Kumar Bhansali. Alifafanua mbinu za kurekebisha modeli za AI kwa simu za 1 hadi 4 GB RAM kupitia student-teacher distillation, LoRA/QLoRA, upunguzaji wa ukubwa wa modeli (quantization), na ujuzi saba muhimu kwa wahitimu wa Sayansi ya Data na AI.',
+    linkLabel: 'Soma Mwongozo wa Kurekebisha AI'
+  },
+  '2026-12-08-advisor-placements-careers-iitmz': {
+    headline: 'Ateuliwa Kuwa Mshauri wa Mkurugenzi Msimamizi (Ajira na Taaluma) katika IIT Madras Zanzibar',
+    body: 'Mkurugenzi Msimamizi Prof. Prabhu Rajagopal alimteua Dkt. Innocent Nyalala kuhudumu kama Mshauri (Placements and Careers) katika Chuo Kikuu cha IIT Madras Zanzibar kwa muda wa miaka miwili kuanzia 1 Desemba 2026, akisimamia ushauri wa taaluma, mafunzo ya vitendo ya viwandani, maonyesho ya ajira, na uhusiano wa waajiri kwa wanafunzi wa BS na M.Tech.',
+    linkLabel: 'Fursa za Ajira na Mafunzo 2027'
+  },
   '2026-12-02-zrcp-5th-conference': {
     headline: 'Alishiriki Kongamano la 5 la ZRCP/D4T Jijini Zanzibar (2 Desemba 2026)',
     body: 'Dkt. Innocent Nyalala alishiriki Kongamano la 5 la Pamoja la Kila Mwaka la ZRCP na Digital4Tanzania (D4T) kuhusu Miundombinu ya Kidijitali ya Umma (DPI) Jumatano tarehe 2 Desemba 2026 katika Hoteli ya Madinat Al Bahr, Zanzibar, lililofunguliwa rasmi na Rais wa Zanzibar Mhe. Dkt. Hussein Ali Mwinyi pamoja na Balozi wa Umoja wa Ulaya Mhe. Jean-Marc Pisani.',
@@ -366,7 +376,7 @@ const swNewsSchema = {
                       {item.linkLabel} &#8599;
                     </a>
                   ) : (
-                    <a href={item.link.startsWith('/') ? `/sw${item.link === '/courses/' ? '/courses/' : item.link.replace('/sw', '')}` : item.link} class="text-action">
+                    <a href={item.link.startsWith('/') ? (item.link.startsWith('/writing/') || item.link.startsWith('/sw/') ? item.link : `/sw${item.link}`) : item.link} class="text-action">
                       {item.linkLabel} &rarr;
                     </a>
                   )}

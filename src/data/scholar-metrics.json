@@ -2,9 +2,9 @@
   "scholarId": "jYVzIZUAAAAJ",
   "orcid": "0000-0002-7969-437X",
   "openalexId": "A5013656785",
-  "updatedAt": "2026-12-10",
-  "citations": 1292,
-  "citationsSince2021": 1224,
+  "updatedAt": "2026-12-12",
+  "citations": 1295,
+  "citationsSince2021": 1226,
   "citationsSinceYear": 2021,
   "hIndex": 15,
   "i10Index": 17,
@@ -24,7 +24,7 @@
     "2023": 219,
     "2024": 225,
     "2025": 264,
-    "2026": 246
+    "2026": 248
   },
   "citationsPerYearExact": true,
   "source": "Google Scholar Live Profile"
