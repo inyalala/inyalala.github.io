@@ -14,7 +14,7 @@ image: "/images/writing/resource-constrained-edge-ai.webp"
 imageAlt: "NVIDIA Jetson Nano Developer Kit compact edge AI computing board (Photo: Thomas Amberg, Wikimedia Commons CC BY-SA 2.0)"
 ---
 
-**Daraja 5 Slide Deck:** [Download the Daraja 5 Presentation Slides (PDF, 7 slides)](/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf) covering these compression trade-offs, Zanzibar edge deployments, and 2027 student engineering priorities.
+**Daraja 5 Slide Deck:** [Download the Daraja 5 Presentation Slides (PDF, 6 slides)](/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf) covering these compression trade-offs, Zanzibar edge deployments, and 2027 student engineering priorities.
 
 Most commercial foundation models are trained and benchmarked under assumptions that do not hold across East African farms, district clinics, or university laboratories. Frontier models assume high-memory cloud accelerators (`8 to 32 GB VRAM`), fiber broadband (`50 Mbps` or faster), uninterrupted grid electricity, and evaluation suites covering roughly `10 to 20` high-resource languages graded against Western norms. Across rural East Africa, supporting roughly `175 million` people who depend on smallholder agriculture, practical deployment runs on `1 to 4 GB RAM` Android phones, intermittent `1.2 Mbps` mobile links, `4 to 8 hours` of daily grid power, and more than `2,000` living African languages (`200+` in East Africa alone).
 
