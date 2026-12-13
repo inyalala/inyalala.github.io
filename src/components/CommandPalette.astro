@@ -586,6 +586,7 @@
   .cmd-results {
     max-height: min(56vh, 420px);
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.45rem 0;
   }
 
@@ -667,10 +668,13 @@
     .cmd-head {
       gap: 0.5rem;
     }
+    .cmd-input {
+      font-size: 16px;
+    }
     .cmd-clear,
     .cmd-close {
-      min-width: 38px;
-      min-height: 38px;
+      min-width: 40px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;

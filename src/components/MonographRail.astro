@@ -222,7 +222,7 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
       });
     });
 
-    function setDrawerOpen(open) {
+    function setDrawerOpen(open, restoreFocus) {
       if (!drawer || !backdrop || !menuBtn) return;
       drawer.hidden = !open;
       backdrop.hidden = !open;
@@ -243,7 +243,7 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
       if (open) {
         var firstLink = drawer.querySelector('a, button');
         firstLink && firstLink.focus();
-      } else {
+      } else if (restoreFocus !== false) {
         menuBtn.focus();
       }
     }
@@ -305,13 +305,7 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
     var mq = window.matchMedia('(min-width: 1021px)');
     mq.addEventListener('change', function (e) {
       if (e.matches && drawer && !drawer.hidden) {
-        drawer.hidden = true;
-        backdrop && (backdrop.hidden = true);
-        menuBtn && menuBtn.setAttribute('aria-expanded', 'false');
-        canvas && canvas.removeAttribute('inert');
-        mobileBar && mobileBar.removeAttribute('inert');
-        backToTop && backToTop.removeAttribute('inert');
-        document.body.style.overflow = '';
+        setDrawerOpen(false, false);
       }
     });
   });
@@ -595,8 +589,8 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      height: 36px;
-      padding: 0 0.65rem;
+      min-height: 40px;
+      padding: 0 0.72rem;
       border: 1px solid var(--rule-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -618,11 +612,14 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
       top: 0;
       right: 0;
       bottom: 0;
+      height: 100vh;
+      height: 100dvh;
       width: min(320px, 86vw);
       background: var(--bg-primary);
       border-left: 1px solid var(--rule-strong);
       padding: 1.25rem 1.4rem;
       overflow-y: auto;
+      overscroll-behavior: contain;
       z-index: 2000;
       display: flex;
       flex-direction: column;
@@ -648,8 +645,11 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
     }
 
     .drawer-close {
-      width: 34px;
-      height: 34px;
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--rule-strong);
       background: transparent;
       color: var(--text-primary);
@@ -666,7 +666,10 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
     }
 
     .drawer-link {
-      padding: 0.55rem 0.65rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0.65rem;
       font-size: 1rem;
       color: var(--text-secondary);
       text-decoration: none;

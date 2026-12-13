@@ -612,7 +612,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
         outVerdict.classList.remove('fit-ok', 'fit-tight', 'fit-over');
         if (usageFill) {
           usageFill.classList.remove('fit-ok', 'fit-tight', 'fit-over');
-          usageFill.style.width = Math.max(4, Math.min(100, pct)) + '%';
+          usageFill.style.transform = 'scaleX(' + (Math.max(4, Math.min(100, pct)) / 100).toFixed(3) + ')';
         }
 
         if (mode !== 'infer' && hw.canTrain === 'none') {
@@ -882,6 +882,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     .prose-body :global(table) {
       display: block;
       overflow-x: auto;
+      overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
     }
   }
@@ -1390,9 +1391,12 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   }
   .edge-meter-fill {
     height: 100%;
-    width: 0%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
     background: var(--accent-forest);
-    transition: width 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease-out;
   }
   .edge-meter-fill.fit-tight {
     background: var(--accent-clove);
