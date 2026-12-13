@@ -29,12 +29,13 @@ Deploying a deep neural model on a budget Android handset (`2 GB RAM`) or CPU-on
 - **Structured Pruning Over Unstructured Sparsity:** Zeroing isolated scalar weights (unstructured pruning) looks impressive in theoretical sparsity tables yet rarely yields real wall-clock speedups on commodity ARM CPUs or mobile NPUs unless sparse kernels exist. Removing entire convolutional filters, attention heads, or transformer layers (**structured pruning**) directly shrinks dense matrix dimensions and peak activation RAM.
 - **Lightweight Architectural Substitutions:** Replace standard `3x3` dense convolutions with depthwise separable blocks, limit quadratic self-attention at high pixel resolutions, and choose task-matched spatial inputs. In our **CARA-FM** study ([PMLR Vol. 302](https://saaillab.github.io/papers/cara-fm/)), compact domain-tuned edge models running at **21 milliseconds on CPU** outperformed cloud-heavy assumptions for continuous rural operation.
 
-| Compression Lever | Typical RAM Savings | Edge Speedup | Primary Failure Risk | Field Mitigation |
+| Method | RAM Saved | Speed / Hardware | Primary Risk | Field Check |
 | :--- | :--- | :--- | :--- | :--- |
-| Post-Training `INT8` | `3.5x - 4x` | `2x - 3x` on ARM/ONNX | Calibration skew under harsh field shadows | Calibrate on multi-day field frames, not studio splits |
-| `4-bit` (`AWQ` / `GPTQ`) | `6x - 8x` | `1.5x - 2.5x` memory-bound decode | Silent drop in Swahili fluency or refusal calibration | Audit failure-mode parity per language after quantization |
-| Student-Teacher Distillation | `10x - 30x` | `5x - 20x` end-to-end | Student inherits teacher hallucinations or background shortcuts | Clean/de-bias teacher labels and verify compositional masks |
-| Structured Channel Pruning | `1.5x - 3x` | `1.4x - 2.5x` actual CPU speedup | Sharp accuracy cliff on rare disease subclasses | Fine-tune post-prune with balanced class weighting |
+| Post-Training INT8 | 3.5x–4x | 2x–3x ARM / ONNX | Calibration skew in glare | Calibrate on multi-day field frames |
+| 4-bit (AWQ / GPTQ) | 6x–8x | 1.5x–2.5x decode | Drop in Swahili fluency | Audit Kiunguja and hazard refusals |
+| Student Distillation | 10x–30x | 5x–20x end-to-end | Inherits teacher cues | Clean labels and check masks |
+| LoRA / QLoRA (PEFT) | 60%–80% VRAM | Trains 7B (16 GB) | Overfits pilot sites | Regularize rank; hold out farms |
+| Structured Pruning | 1.5x–3x | 1.4x–2.5x CPU | Rare-class drop | Fine-tune with balanced weights |
 
 ## 2. Adapt to Scarce Data and Compute With LoRA, QLoRA, and Active Learning
 
