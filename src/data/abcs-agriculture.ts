@@ -615,8 +615,8 @@ export const ABCS_ENTRIES: AbcEntry[] = [
     subdomain: 'Controlled Environment Hydroponics',
     image: '/images/writing/abcs/v-vertical-farming.webp',
     thumb: '/images/thumbs/writing/abcs/v-vertical-farming.webp',
-    imageAlt: 'Vertical hydroponic greenhouse towers paired with optical and nutrient monitoring probes',
-    credit: 'Documentary greenhouse photograph created for this SAAIL Lab primer',
+    imageAlt: 'Hydroponic vertical farming towers growing leafy greens inside a controlled-environment greenhouse',
+    credit: 'Bright Agrotech, Wikimedia Commons (CC BY-SA 4.0)',
     plainSummary:
       'Vertical farms grow leafy greens and high-value botanicals in stacked hydroponic or aeroponic racks where AI regulates tunable LED spectra, electrical conductivity (EC), pH, airflow, and root-zone dosing.',
     stateOfTheArt:

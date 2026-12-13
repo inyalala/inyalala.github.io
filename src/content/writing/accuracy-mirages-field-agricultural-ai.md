@@ -11,8 +11,10 @@ tags:
   - East Africa
   - Computer Vision
 image: "/images/writing/smallholder-field-vision.webp"
-imageAlt: "Early-morning field documentary photograph of cassava leaves over terracotta soil beside a wooden field clipboard and matte black smartphone"
+imageAlt: "Field cassava plants growing on a smallholder demonstration farm in West Africa (Photo: BishopNana, Wikimedia Commons CC BY 4.0)"
 ---
+
+**Briefing Slide Deck:** [Download the Field Evaluation & Shortcut Auditing Briefing Slides (PDF, 6 slides)](/slides/Field_Evaluation_and_Shortcut_Auditing_AgriAI_2026.pdf).
 
 Deep learning classifiers routinely exceed `98%` top-1 validation accuracy on benchmark crop datasets yet fail during their first afternoon on a Tanzanian cassava plot or inside a Zanzibar clove warehouse. Over several years of field audits across Tanzania, Uganda, Kenya, and Chennai, I have found that deployment collapse almost never stems from insufficient neural network depth. Instead, models fail because evaluation pipelines reward statistical shortcuts built into naive train-test splits.
 

@@ -15,8 +15,8 @@
       "imageAlt": "Daraja 5 presentation slide outlining student engineering priorities and IIT Madras Zanzibar 2027 industry internship and graduate placement windows",
       "focal": "50% 45%",
       "fit": "contain",
-      "source": "IITMZ Daraja 5 Series",
-      "sourceUrl": "/writing/student-skills-age-of-ai-careers/"
+      "source": "Download Talk Slides (PDF)",
+      "sourceUrl": "/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf"
     },
     {
       "id": "2026-12-08-advisor-placements-careers-iitmz",
@@ -30,9 +30,9 @@
       "link": "/work-with-me/#placements",
       "linkLabel": "2027 Hiring & Internship Windows",
       "image": "/images/news/iitmz-placements-careers-advisor-2026.webp",
-      "imageAlt": "Academic advisor mentoring two graduate data science students over resumes and portfolio analytics in an East African seminar room",
-      "focal": "50% 35%",
-      "fit": "cover",
+      "imageAlt": "IIT Madras Zanzibar Office of Placements and Careers Master Deck cover slide for 2026-27 industry outreach",
+      "focal": "50% 50%",
+      "fit": "contain",
       "source": "IIT Madras Zanzibar",
       "sourceUrl": "https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala"
     },
@@ -120,8 +120,9 @@
       "link": "/courses/",
       "linkLabel": "Open Teaching Portal",
       "image": "/images/news/teaching-odd-2026.webp",
-      "imageAlt": "Sunlit teak lecture desk with green clothbound algorithms book, laptop, and chalkboard graph diagrams for Odd Semester 2026-27 teaching at IIT Madras Zanzibar",
+      "imageAlt": "Z5007 Data Structures and Algorithms Week 10 Graph Basics title slide from IIT Madras Zanzibar Fall 2026 lectures",
       "focal": "50% 50%",
+      "fit": "contain",
       "source": "IITMZ Teaching Hub",
       "sourceUrl": "https://inyalala.github.io/iitmz-teaching-site/"
     },
@@ -425,8 +426,9 @@
       "link": "https://saaillab.github.io/papers/ai-sovereignty-global-south-aaai2026/",
       "linkLabel": "Read Paper Summary",
       "image": "/images/news/aaai-2026-sovereignty.webp",
-      "imageAlt": "Oiled walnut table with green and terracotta clothbound policy dossiers alongside a brass pocket compass for the AAAI 2026 Global South AI Sovereignty study",
+      "imageAlt": "Summary card for the AAAI 2026 EGSAI workshop paper AI Sovereignty in the Global South: Power, Dependency, and Strategic Futures",
       "focal": "50% 50%",
+      "fit": "contain",
       "source": "SAAIL Lab",
       "sourceUrl": "https://saaillab.github.io/projects/responsible-ai-global-south/"
     },

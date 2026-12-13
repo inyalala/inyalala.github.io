@@ -11,7 +11,7 @@ tags:
   - Scientific Writing
   - Student Guide
 image: "/images/writing/overleaf-latex-guide.webp"
-imageAlt: "Scholar walnut study desk with open technical book, brass fountain pen, laptop split editor, and ceramic mug of spiced tea"
+imageAlt: "Laptop, open notebook, and coffee cup on a wooden research desk (Photo: Wikimedia Commons CC0)"
 ---
 
 Moving from fragile word-processor documents to **Overleaf** and **LaTeX** eliminates last-minute formatting chaos before conference, journal, and thesis deadlines. When cross-references, mathematical equations, table numbering, and bibliography entries synchronize automatically from structured plain-text source, authors can concentrate on statistical validity, crisp figures, and clear scientific argument.

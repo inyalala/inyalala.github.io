@@ -11,7 +11,7 @@ tags:
   - Precision Farming
   - Student Guide
 image: "/images/writing/abcs-ai-agriculture-hero.webp"
-imageAlt: "Quadcopter drone surveying terraced green smallholder crop slopes across East African highlands at sunrise"
+imageAlt: "Smallholder agricultural fields in Babati, Tanzania under overcast East African skies (Photo: AmyAbroad, Wikimedia Commons CC BY-SA 4.0)"
 ---
 
 Artificial intelligence in agriculture sits at the intersection of soil physics, botany, statistics, embedded hardware, and human livelihoods. Students entering from computer science rarely see why a dust storm or midday tropical shadow breaks an ImageNet classifier; agronomy and animal science scholars rarely hear why random dataset splits overstate accuracy on smallholder crops.

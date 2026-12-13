@@ -11,7 +11,7 @@ tags:
   - Kipemba
   - East Africa
 image: "/images/writing/kiunguja-swahili-zanzibar.webp"
-imageAlt: "Morning daylight on a carved Zanzibar teak doorway and weathered coral-rag wall beside a bound field journal"
+imageAlt: "Ornate hand-carved wooden Zanzibar doorway in Stone Town (Photo: Eric Kilby, Wikimedia Commons CC BY-SA 2.0)"
 ---
 
 Working at IIT Madras Zanzibar makes an engineering gap visible within weeks that standard NLP papers overlook: **Kiswahili is a geographically rich family of varieties across more than a hundred million speakers, never a single flat textbook corpus**. Although Standard Swahili (*Kiswahili sanifu*) emerged historically from coastal **Kiunguja** (the variety spoken across Unguja Island, Zanzibar), everyday spoken idioms, morphological contractions, loanwords, and specialized agricultural and maritime lexicons shift distinctly across **Unguja**, **Pemba (`Kipemba`)**, mainland **Tanzania**, and **Kenya** (from coastal **Kimvita** and **Kiamu** to Nairobi and upcountry speech).

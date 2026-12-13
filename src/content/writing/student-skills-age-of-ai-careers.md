@@ -11,8 +11,10 @@ tags:
   - IIT Madras Zanzibar
   - Engineering Rigor
 image: "/images/writing/student-skills-age-of-ai.webp"
-imageAlt: "Data science student desk in Zanzibar with terminal unit tests running on a laptop beside algorithm notebooks and a printed textbook"
+imageAlt: "Computer science teaching laboratory at the University of Botswana (Photo: Sikolethu, Wikimedia Commons CC BY-SA 4.0)"
 ---
+
+**Daraja 5 Slide Deck:** [Download the Daraja 5 Academic & Careers Slides (PDF, 7 slides)](/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf).
 
 When foundation models can draft routine functions and summarize boilerplate articles in seconds, hiring teams and research laboratories stop competing for graduates whose main skill is wrapping an external API around an English prompt. Speaking on **11 December 2026** at **Daraja 5** (*Building for the African Reality*, IIT Madras Zanzibar, alongside Mr. Taha Jiwaji of Beem Africa and Mr. Naveen Kumar Bhansali), I outlined what differentiates graduates who ship reliable systems under real-world constraints from candidates who stall after university notebooks.
 

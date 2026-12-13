@@ -11,7 +11,7 @@ tags:
   - East Africa
   - Field Reflections
 image: "/images/writing/zanzibar-seaweed-coast.webp"
-imageAlt: "Zanzibar tidal flats at low tide showing woven palm seaweed basket and wooden farming stakes across emerald shallow water"
+imageAlt: "Seaweed farmers harvesting coastal plots at low tide in Jambiani, Zanzibar (Photo: Yann Macherez, Wikimedia Commons CC BY-SA 4.0)"
 ---
 
 From my office in Bweleo and along the coastal road south of Stone Town, Zanzibar teaches any machine learning researcher quickly that rural livelihoods follow lunar tides, monsoon shifts, and drying floors rather than GPU cluster schedules. Walking onto low-tide seaweed flats alongside women growers in Jambiani or watching spice graders at the Zanzibar State Trading Corporation (`ZSTC`) floor in Saateni exposes the exact divide between tidy academic benchmarks and durable agricultural tools.

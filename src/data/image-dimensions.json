@@ -52,8 +52,8 @@
     "height": 640
   },
   "/images/news/aaai-2026-sovereignty.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 945,
+    "height": 532
   },
   "/images/news/africhi-2025-poster.webp": {
     "width": 1080,
@@ -160,8 +160,8 @@
     "height": 1214
   },
   "/images/news/iitmz-placements-careers-advisor-2026.webp": {
-    "width": 1344,
-    "height": 756
+    "width": 1600,
+    "height": 900
   },
   "/images/news/nyota-tech-hub-advisory.webp": {
     "width": 1400,
@@ -176,14 +176,10 @@
     "height": 538
   },
   "/images/news/teaching-odd-2026.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 900
   },
   "/images/news/thumbs/daraja-5-academic-perspective-2026.webp": {
-    "width": 640,
-    "height": 360
-  },
-  "/images/news/thumbs/iitmz-placements-careers-advisor-2026.webp": {
     "width": 640,
     "height": 360
   },
@@ -333,7 +329,7 @@
   },
   "/images/thumbs/news/aaai-2026-sovereignty.webp": {
     "width": 640,
-    "height": 400
+    "height": 360
   },
   "/images/thumbs/news/africhi-2025-poster.webp": {
     "width": 640,
@@ -437,7 +433,7 @@
   },
   "/images/thumbs/news/teaching-odd-2026.webp": {
     "width": 640,
-    "height": 400
+    "height": 360
   },
   "/images/thumbs/news/wsai-faculty-talks-poster.webp": {
     "width": 640,
@@ -473,7 +469,7 @@
   },
   "/images/thumbs/writing/abcs-ai-agriculture-hero.webp": {
     "width": 640,
-    "height": 400
+    "height": 480
   },
   "/images/thumbs/writing/abcs/a-autonomous-tractors.webp": {
     "width": 400,
@@ -560,8 +556,8 @@
     "height": 250
   },
   "/images/thumbs/writing/abcs/v-vertical-farming.webp": {
-    "width": 400,
-    "height": 250
+    "width": 640,
+    "height": 429
   },
   "/images/thumbs/writing/abcs/w-weed-detection.webp": {
     "width": 400,
@@ -581,15 +577,15 @@
   },
   "/images/thumbs/writing/kiunguja-swahili-zanzibar.webp": {
     "width": 640,
-    "height": 400
+    "height": 427
   },
   "/images/thumbs/writing/overleaf-latex-guide.webp": {
     "width": 640,
-    "height": 400
+    "height": 427
   },
   "/images/thumbs/writing/smallholder-field-vision.webp": {
     "width": 640,
-    "height": 400
+    "height": 427
   },
   "/images/thumbs/writing/visiting-iitmz-zanzibar.webp": {
     "width": 640,
@@ -597,11 +593,11 @@
   },
   "/images/thumbs/writing/zanzibar-seaweed-coast.webp": {
     "width": 640,
-    "height": 400
+    "height": 418
   },
   "/images/writing/abcs-ai-agriculture-hero.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 1200
   },
   "/images/writing/abcs/a-autonomous-tractors.webp": {
     "width": 960,
@@ -688,8 +684,8 @@
     "height": 600
   },
   "/images/writing/abcs/v-vertical-farming.webp": {
-    "width": 960,
-    "height": 600
+    "width": 1147,
+    "height": 768
   },
   "/images/writing/abcs/w-weed-detection.webp": {
     "width": 960,
@@ -708,39 +704,43 @@
     "height": 600
   },
   "/images/writing/kiunguja-swahili-zanzibar.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 1067
   },
   "/images/writing/overleaf-latex-guide.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 1067
   },
   "/images/writing/resource-constrained-edge-ai.webp": {
-    "width": 1344,
-    "height": 756
+    "width": 1600,
+    "height": 900
   },
   "/images/writing/smallholder-field-vision.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 1067
   },
   "/images/writing/student-skills-age-of-ai.webp": {
-    "width": 1344,
-    "height": 756
-  },
-  "/images/writing/thumbs/resource-constrained-edge-ai.webp": {
-    "width": 640,
-    "height": 360
-  },
-  "/images/writing/thumbs/student-skills-age-of-ai.webp": {
-    "width": 640,
-    "height": 360
+    "width": 1600,
+    "height": 1200
   },
   "/images/writing/visiting-iitmz-zanzibar.webp": {
     "width": 1200,
     "height": 750
   },
   "/images/writing/zanzibar-seaweed-coast.webp": {
-    "width": 1200,
-    "height": 750
+    "width": 1600,
+    "height": 1044
+  },
+  "/images/thumbs/news/iitmz-placements-careers-advisor-2026.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/images/thumbs/writing/resource-constrained-edge-ai.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/images/thumbs/writing/student-skills-age-of-ai.webp": {
+    "width": 640,
+    "height": 480
   }
 }
