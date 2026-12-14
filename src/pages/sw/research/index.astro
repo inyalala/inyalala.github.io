@@ -8,55 +8,163 @@ import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schem
 
 const pageUrl = 'https://inyalala.github.io/sw/research/';
 
-const pillarsSw = [
+interface SwResearchProject {
+  id?: string;
+  title: string;
+  venue: string;
+  ongoing: boolean;
+  categories: string[];
+  summary: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  fit: 'contain' | 'cover';
+  links: Array<{ label: string; href: string; external?: boolean }>;
+}
+
+const projectsSw: SwResearchProject[] = [
   {
     id: 'kilimo',
-    num: 'I · Kilimo cha Usahihi na Uchumi wa Buluu',
-    title: 'Utambuzi wa Magonjwa ya Mazao, Karafuu za ZSTC na Mwani wa Zanzibar',
+    title: 'Uwazi wa AI (XAI) katika Uwekaji Daraja wa Karafuu za Zanzibar',
+    venue: 'ETRI Journal 2026 · CVPR 2026 V4A · CLOVES-4603',
+    ongoing: true,
+    categories: ['ongoing', 'agriculture', 'responsible'],
     summary:
-      'Mazao ya wakulima wadogo na mwani wa pwani yanahitaji modeli nyepesi za kompyuta zinazofanya kazi bila intaneti kwenye simu janja za kawaida. Utafiti unahusisha uwekaji daraja wa karafuu za Zanzibar kwa njia ya uwazi (ETRI Journal 2026, CVPR 2026 V4A, ZSTC-Clove-V1), utambuzi wa magonjwa ya mihogo (COMPAG 2025, 2024), mradi wa CashewAI unaofadhiliwa na IC&SR, na ufuatiliaji wa joto la bahari kwa wakulima wa mwani.',
+      'Mfumo wa hatua mbili (U-Net na ResNet-18) uliolinganishwa na mbinu saba za uwazi za AI kwenye picha 4,603 za karafuu za ZSTC (99.45% macro-F1, 100% EER).',
     image: '/images/research/etri-2026-xai-comparison.webp',
     imageAlt: 'Ulinganisho uliochapishwa katika ETRI Journal 2026 kati ya Grad-CAM, LIME, GradientSHAP, na barakoa za utenganishaji kwenye daraja I hadi IV za karafuu za Zanzibar',
     caption: 'Ulinganisho wa uwazi wa ETRI Journal 2026: barakoa za utenganishaji zinalenga sehemu halisi za karafuu katika madaraja I hadi IV ya ZSTC (99.45% macro-F1, 100% EER).',
-    labHref: 'https://saaillab.github.io/projects/cropguard-pathology/',
-    labLabel: 'Miradi ya Mazao na Karafuu (SAAIL Lab)'
+    fit: 'contain',
+    links: [
+      { label: 'Makala ya ETRI DOI', href: 'https://doi.org/10.4218/etrij.2026-0225', external: true },
+      { label: 'CLOVES-4603', href: 'https://github.com/saaillab/CLOVES-4603', external: true },
+      { label: 'Jaribu Mtandaoni', href: 'https://saaillab.github.io/tools/#live-demo', external: true }
+    ]
   },
   {
-    id: 'kiswahili',
-    num: 'II · Usanifu wa Lugha ya Kiswahili na Asili ya Matini',
-    title: 'Korpasi ya Kiswahili cha Zanzibar na Kigunduzi cha Dira',
+    title: 'CashewAI: Ufuatiliaji wa Mikorosho ya Wakulima Wadogo',
+    venue: 'IC&SR IIT Madras · ERP 2026-27 (Rupia Laki 9.35)',
+    ongoing: true,
+    categories: ['ongoing', 'agriculture'],
     summary:
-      'Mkusanyiko mwingi wa data za Kiswahili mtandaoni hutegemea matini yaliyotafsiriwa kutoka lugha ya Kiingereza kwa programu za kompyuta na kupoteza lahaja halisi ya Kiunguja. Tunakusanya matini asilia ya magazeti, kilimo na mazungumzo ya Zanzibar pamoja na mfumo wa Dira wa kukagua asili ya matini dhidi ya tafsiri ya mashine, na mfumo wa CARA-FM (PMLR Vol. 302).',
-    image: '/images/research/swahili-corpus.png',
-    imageAlt: 'Chati ya usambazaji wa vyanzo katika Korpasi ya Kiswahili cha Zanzibar',
-    caption: 'Usambazaji wa vyanzo halisi vya Kiunguja na Kipemba ndani ya Korpasi ya Kiswahili cha Zanzibar.',
-    labHref: 'https://saaillab.github.io/projects/swahili-dira/',
-    labLabel: 'Mradi wa Kiswahili na Dira'
+      'Modeli nyepesi za maono ya kompyuta zinazofanya kazi bila intaneti kutambua magonjwa ya majani, wadudu, na kukadiria mavuno ya korosho nchini Tanzania.',
+    image: '/images/research/cashew-ai-samples.webp',
+    imageAlt: 'Sampuli za picha za shamba za majani na korosho kwa mradi wa CashewAI',
+    caption: 'Picha za uwanjani za CashewAI za ufuatiliaji wa magonjwa ya majani, wadudu, na mavuno ya korosho nchini Tanzania.',
+    fit: 'cover',
+    links: [
+      { label: 'Tovuti ya Mradi', href: 'https://saaillab.github.io/projects/cashew-ai/', external: true },
+      { label: 'Taarifa ya Ruzuku', href: '/news/#2026-08-18-icsr-cashew-ai-grant', external: false }
+    ]
   },
   {
     id: 'uwajibikaji',
-    num: 'III · Uhakiki wa Mifumo ya AI na Sera Afrika Mashariki',
-    title: 'Tathmini ya Pengo la Matumizi Halisi (DGS-Bench) na Utawala wa AI',
+    title: 'DGS-Bench: Kupima Pengo la Matumizi Halisi ya AI Shambani',
+    venue: 'Deep Learning Indaba 2026 · Tuzo ya Bango Bora',
+    ongoing: true,
+    categories: ['ongoing', 'responsible', 'agriculture'],
     summary:
-      'Usahihi wa juu katika vipimo vya maabara mara nyingi huficha makosa kwenye makundi machache ya data halisi shambani. Chapisho la DGS-Bench (Tuzo ya Bango Bora, Deep Learning Indaba 2026) linapima pengo hili katika majaribio 40 yaliyodhibitiwa; sambamba na uchunguzi wa sera za uhuru wa AI Afrika Mashariki (Oxford TAIS 2026, AAAI 2026).',
+      'Majaribio 40 yaliyodhibitiwa yanayoonyesha jinsi usahihi wa jumla unavyoficha kushindwa kwa modeli kwenye magonjwa adimu ya mihogo chini ya mabadiliko ya uwanjani.',
     image: '/images/research/dgs-bench-gap.png',
     imageAlt: 'Matokeo ya DGS-Bench yakilinganisha usahihi wa maabara na macro-F1',
     caption: 'Matokeo ya DGS-Bench kwenye majaribio 40 yakionyesha udhaifu wa vipimo vya jumla.',
-    labHref: 'https://saaillab.github.io/projects/responsible-ai-global-south/',
-    labLabel: 'Sera na Uhakiki wa AI'
+    fit: 'contain',
+    links: [
+      { label: 'Ukurasa wa Makala', href: 'https://saaillab.github.io/papers/dgs-bench/', external: true },
+      { label: 'Msimbo (GitHub)', href: 'https://github.com/saaillab/dgs-bench', external: true }
+    ]
+  },
+  {
+    title: 'CARA-FM: Modeli Msingi za Kilimo kwa Vifaa Vyenye Uwezo Mdogo',
+    venue: 'PMLR Vol. 302 · Tuzo ya Bango Bora DLI 2025',
+    ongoing: true,
+    categories: ['ongoing', 'agriculture', 'responsible'],
+    summary:
+      'Muundo wa nguzo nne na vipimo tisa vya tathmini kwa modeli msingi za kilimo zinazozingatia utamaduni wa Afrika Mashariki na ukomo wa kumbukumbu za simu janja.',
+    image: '/images/research/cara-fm-framework.webp',
+    imageAlt: 'Mchoro wa mfumo wa CARA-FM kutoka PMLR Vol. 302',
+    caption: 'Mfumo wa CARA-FM na vipimo tisa vya tathmini vilivyochapishwa katika PMLR Vol. 302 (2026).',
+    fit: 'contain',
+    links: [
+      { label: 'Makala ya PMLR', href: 'https://proceedings.mlr.press/v302/nyalala26a.html', external: true },
+      { label: 'Msimbo (GitHub)', href: 'https://github.com/saaillab/cara-fm', external: true }
+    ]
+  },
+  {
+    id: 'kiswahili',
+    title: 'Korpasi ya Kiswahili cha Zanzibar na Kigunduzi cha Dira',
+    venue: 'Kiunguja NLP · Ukaguzi wa Asili ya Matini',
+    ongoing: true,
+    categories: ['ongoing', 'swahili'],
+    summary:
+      'Mkusanyiko wa matini asilia ya Kiunguja na Kipemba pamoja na kigunduzi cha Dira cha kubaini tafsiri za mashine katika hifadhidata za lugha ya Kiswahili.',
+    image: '/images/research/swahili-corpus.png',
+    imageAlt: 'Chati ya usambazaji wa vyanzo katika Korpasi ya Kiswahili cha Zanzibar',
+    caption: 'Usambazaji wa vyanzo halisi vya Kiunguja na Kipemba ndani ya Korpasi ya Kiswahili cha Zanzibar.',
+    fit: 'contain',
+    links: [
+      { label: 'Mradi wa Dira', href: 'https://saaillab.github.io/projects/swahili-dira/', external: true },
+      { label: 'Soma Makala', href: '/writing/kiunguja-swahili-coastal-dialect-nlp/', external: false }
+    ]
   },
   {
     id: 'afya',
-    num: 'IV · Afya ya Mama na Mtoto na Picha za Kliniki',
-    title: 'PlacentaVision: Uchambuzi wa Kondo la Uzazi na Utabiri wa Kliniki',
+    title: 'PlacentaVision: Uchambuzi Sanifu wa Kondo la Uzazi',
+    venue: 'Penn State & CPHK Pemba · Afya ya Mama na Mtoto',
+    ongoing: true,
+    categories: ['ongoing', 'healthcare'],
     summary:
-      'Kwa ushirikiano na Chuo Kikuu cha Penn State na CPHK Pemba, PlacentaVision inachambua picha 9,883 za kondo la uzazi kutoka hospitali za Pemba kwa kipimo sanifu cha rula (udhibiti wa ubora 98.92%). Kazi sambamba zinahusu modeli za ubashiri zinazofafanua hatari ya kuzaliwa kabla ya wakati na utambuzi wa vivimbe (BAFNet, ESWA 2025).',
+      'Inachambua picha 9,883 za kondo la uzazi kutoka hospitali za Pemba kwa kipimo sanifu cha rula (udhibiti wa ubora 98.92%) pamoja na modeli za SHAP na BAFNet.',
     image: '/images/research/placentavision-pipeline.webp',
     imageAlt: 'Mfumo wa PlacentaVision wa kupima kondo la uzazi kwa picha tatu',
     caption: 'PlacentaVision ikiunganisha uchambuzi wa picha tatu na kipimo sanifu cha milimita.',
-    labHref: 'https://saaillab.github.io/projects/placentavision/',
-    labLabel: 'Ushirika wa PlacentaVision'
+    fit: 'contain',
+    links: [
+      { label: 'Ushirika wa PlacentaVision', href: 'https://saaillab.github.io/projects/placentavision/', external: true },
+      { label: 'Machapisho ya Afya', href: '/publications/?topic=Healthcare', external: false }
+    ]
+  },
+  {
+    title: 'Uwiano wa Sera za AI Afrika Mashariki na Uhuru wa Kidijitali',
+    venue: 'Oxford TAIS 2026 · AAAI 2026 · NeurIPS/EurIPS PAIG',
+    ongoing: true,
+    categories: ['ongoing', 'responsible'],
+    summary:
+      'Ulinganisho wa sera za kitaifa za AI za Ethiopia, Kenya, na Rwanda pamoja na tathmini ya mihimili saba ya uhuru wa kidijitali kwa nchi za Kusini mwa Dunia.',
+    image: '/images/research/tais-2026-policy.webp',
+    imageAlt: 'Mfumo wa uwiano wa sera za AI Afrika Mashariki uliowasilishwa Oxford TAIS 2026',
+    caption: 'Mfumo wa uwiano wa sera za AI unaozingatia utamaduni wa Afrika Mashariki (Oxford TAIS 2026).',
+    fit: 'contain',
+    links: [
+      { label: 'TAIS 2026 DOI', href: 'https://doi.org/10.13140/rg.2.2.19812.13443', external: true },
+      { label: 'Sera na Uwajibikaji', href: 'https://saaillab.github.io/projects/responsible-ai-global-south/', external: true }
+    ]
+  },
+  {
+    title: 'Utambuzi wa Dalili Hafifu za Magonjwa ya Majani ya Mihogo',
+    venue: 'Comput. Electron. Agric. 2025 & 2024 · AIIA 2024',
+    ongoing: false,
+    categories: ['agriculture'],
+    summary:
+      'Mifumo ya urekebishaji wa ishara (MAIANet na uchaguzi wa sifa muhimu) inayorejesha dalili hafifu za awali za magonjwa ya mihogo kwenye picha ngumu za shambani.',
+    image: '/images/research/cassava-compag-2025.webp',
+    imageAlt: 'Muundo wa kurejesha ishara hafifu za magonjwa ya mihogo katika COMPAG 2025',
+    caption: 'Muundo wa utambuzi wa magonjwa ya majani ya mihogo uliochapishwa katika Computers and Electronics in Agriculture (2025).',
+    fit: 'contain',
+    links: [
+      { label: 'COMPAG 2025 DOI', href: 'https://doi.org/10.1016/j.compag.2025.110107', external: true },
+      { label: 'Machapisho ya Mihogo', href: '/publications/?q=cassava', external: false }
+    ]
   }
+];
+
+const filtersSw = [
+  { key: 'all', label: 'Yote', count: projectsSw.length },
+  { key: 'ongoing', label: 'Inayoendelea', count: projectsSw.filter((p) => p.categories.includes('ongoing')).length },
+  { key: 'agriculture', label: 'Maono ya Kilimo', count: projectsSw.filter((p) => p.categories.includes('agriculture')).length },
+  { key: 'swahili', label: 'Kiswahili NLP', count: projectsSw.filter((p) => p.categories.includes('swahili')).length },
+  { key: 'responsible', label: 'AI ya Uwajibikaji na Sera', count: projectsSw.filter((p) => p.categories.includes('responsible')).length },
+  { key: 'healthcare', label: 'Afya na Kliniki', count: projectsSw.filter((p) => p.categories.includes('healthcare')).length }
 ];
 
 const datasetsSw = [
@@ -206,42 +314,76 @@ const swResearchSchema = {
         </div>
       </section>
 
-      <section class="rule-section">
-        <div class="sw-pillars">
-          {pillarsSw.map((p) => {
-            const dim = getImageDim(p.image);
+      <section id="miradi" class="rule-section">
+        <span class="mono-eyebrow">Miradi ya Utafiti na Michoro ya Mbinu</span>
+        <div class="section-bar">
+          <h2 class="section-h">Mbinu, Vipimo na Mifumo Halisi</h2>
+          <span id="swResearchFilterStatus" class="rcard-status tabular-nums" aria-live="polite">
+            Inaonyesha miradi {projectsSw.length} kati ya {projectsSw.length}
+          </span>
+        </div>
+
+        <div class="rcard-filters" role="group" aria-label="Chuja miradi ya utafiti kwa mada">
+          {filtersSw.map((flt, idx) => (
+            <button
+              type="button"
+              class={`filter-btn${idx === 0 ? ' is-active' : ''}`}
+              data-sw-research-filter={flt.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {flt.label} ({flt.count})
+            </button>
+          ))}
+        </div>
+
+        <div class="research-grid">
+          {projectsSw.map((p, idx) => {
+            const thumb = getThumbSrc(p.image);
+            const dim = getImageDim(thumb, 640, 400);
             return (
-              <article id={p.id} class="sw-pillar-row">
-                <div class="sw-pillar-text">
-                  <span class="mono-eyebrow">{p.num}</span>
-                  <h2 class="sw-pillar-h">{p.title}</h2>
-                  <p class="sw-pillar-body">{p.summary}</p>
-                  <p class="sw-pillar-links">
-                    <a href={p.labHref} target="_blank" rel="noopener" class="text-action">
-                      {p.labLabel} (EN) &#8599;
-                    </a>
-                  </p>
+              <article id={p.id} class="research-card" data-categories={p.categories.join(' ')}>
+                <div class="rcard-head">
+                  <div class="rcard-meta">
+                    <span class="rcard-venue">{p.venue}</span>
+                    {p.ongoing && <span class="rcard-badge">Inaendelea</span>}
+                  </div>
+                  <h3>{p.title}</h3>
                 </div>
-                <figure class="sw-fig">
+
+                <figure class="rcard-fig">
                   <button
                     type="button"
-                    class="sw-zoom-btn"
+                    class={`sw-zoom-btn rcard-stage${p.fit === 'cover' ? ' rcard-stage-cover' : ''}`}
                     data-zoom-src={p.image}
                     data-zoom-alt={p.caption}
                     aria-label={`Kuza mchoro: ${p.imageAlt}`}
                   >
                     <img
-                      src={getThumbSrc(p.image, 760)}
+                      src={thumb}
                       alt={p.imageAlt}
                       width={dim.width}
                       height={dim.height}
-                      loading="lazy"
+                      loading={idx < 4 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
                     <span class="sw-zoom-cue" aria-hidden="true">Kuza</span>
                   </button>
-                  <figcaption>{p.caption}</figcaption>
                 </figure>
+
+                <p class="rcard-summary">{p.summary}</p>
+
+                <div class="rcard-links">
+                  {p.links.map((lk) => (
+                    <a
+                      href={lk.href}
+                      target={lk.external ? '_blank' : undefined}
+                      rel={lk.external ? 'noopener' : undefined}
+                      class="text-action"
+                    >
+                      {lk.label} {lk.external ? '↗' : '→'}
+                    </a>
+                  ))}
+                </div>
               </article>
             );
           })}
@@ -294,6 +436,34 @@ const swResearchSchema = {
 
   <script is:inline>
     document.addEventListener('DOMContentLoaded', function () {
+      var swFilterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sw-research-filter]'));
+      var swCards = Array.prototype.slice.call(document.querySelectorAll('.research-card'));
+      var swStatus = document.getElementById('swResearchFilterStatus');
+
+      function applySwFilter(filterKey) {
+        var visibleCount = 0;
+        swCards.forEach(function (card) {
+          var cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+          var show = filterKey === 'all' || cats.indexOf(filterKey) !== -1;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+        swFilterBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-sw-research-filter') === filterKey;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (swStatus) {
+          swStatus.textContent = 'Inaonyesha miradi ' + visibleCount + ' kati ya ' + swCards.length;
+        }
+      }
+
+      swFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applySwFilter(btn.getAttribute('data-sw-research-filter') || 'all');
+        });
+      });
+
       var lb = document.getElementById('swResearchLightbox');
       var lbImg = document.getElementById('swLbImg');
       var lbCap = document.getElementById('swLbCap');
@@ -303,11 +473,19 @@ const swResearchSchema = {
       var lbClose = document.getElementById('swLbClose');
       var lbBackdrop = lb && lb.querySelector('.sw-lb-backdrop');
       var bgEls = document.querySelectorAll('.monograph-rail, .mobile-header, .monograph-canvas, #backToTop');
-      var zoomBtns = Array.prototype.slice.call(document.querySelectorAll('.sw-zoom-btn'));
+      var allZoomBtns = Array.prototype.slice.call(document.querySelectorAll('.sw-zoom-btn'));
+      var activeZoomBtns = allZoomBtns.slice();
       var lbIdx = 0;
       var lastFocus = null;
       var touchStartX = null;
       var blankSrc = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+      function getVisibleZoomBtns() {
+        return allZoomBtns.filter(function (b) {
+          var card = b.closest('.research-card');
+          return !card || !card.hidden;
+        });
+      }
 
       function setInert(state) {
         bgEls.forEach(function (el) {
@@ -317,13 +495,13 @@ const swResearchSchema = {
       }
 
       function showSlide(idx) {
-        if (!zoomBtns.length || !lbImg || !lbCap) return;
-        lbIdx = (idx + zoomBtns.length) % zoomBtns.length;
-        var btn = zoomBtns[lbIdx];
+        if (!activeZoomBtns.length || !lbImg || !lbCap) return;
+        lbIdx = (idx + activeZoomBtns.length) % activeZoomBtns.length;
+        var btn = activeZoomBtns[lbIdx];
         lbImg.src = btn.getAttribute('data-zoom-src') || blankSrc;
         lbImg.alt = btn.getAttribute('data-zoom-alt') || 'Mchoro wa utafiti';
         lbCap.textContent = btn.getAttribute('data-zoom-alt') || '';
-        if (lbCount) lbCount.textContent = (lbIdx + 1) + ' / ' + zoomBtns.length;
+        if (lbCount) lbCount.textContent = (lbIdx + 1) + ' / ' + activeZoomBtns.length;
       }
 
       function closeLb() {
@@ -335,11 +513,13 @@ const swResearchSchema = {
         if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
       }
 
-      zoomBtns.forEach(function (btn, idx) {
+      allZoomBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           if (!lb) return;
+          activeZoomBtns = getVisibleZoomBtns();
+          var visIdx = activeZoomBtns.indexOf(btn);
           lastFocus = btn;
-          showSlide(idx);
+          showSlide(visIdx >= 0 ? visIdx : 0);
           lb.hidden = false;
           setInert(true);
           document.body.style.overflow = 'hidden';
@@ -406,60 +586,110 @@ const swResearchSchema = {
     color: var(--text-secondary);
     line-height: 1.62;
   }
-  .sw-pillars {
-    border-top: 1px solid var(--rule);
+  .rcard-status {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
   }
-  .sw-pillar-row {
+  .rcard-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.45rem;
+  }
+  .research-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 2rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
-  .sw-pillar-h {
-    font-size: 1.65rem;
-    line-height: 1.18;
-    margin-bottom: 0.65rem;
-  }
-  .sw-pillar-body {
-    color: var(--text-secondary);
-    line-height: 1.72;
-    font-size: 0.98rem;
-  }
-  .sw-pillar-links {
-    margin-top: 0.85rem;
-  }
-  .sw-fig {
-    border: 1px solid var(--rule-strong);
+  .research-card {
     background: var(--bg-surface);
-    padding: 0.5rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color 0.16s ease-out;
   }
-  .sw-zoom-btn {
+  .research-card:hover {
+    border-color: var(--accent-forest);
+  }
+  .research-card[hidden] {
+    display: none;
+  }
+  .rcard-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .rcard-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.65rem;
+  }
+  .rcard-venue {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.03em;
+    color: var(--accent-clove);
+  }
+  .rcard-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-forest);
+    color: var(--accent-forest);
+    background: var(--bg-page);
+    white-space: nowrap;
+  }
+  .rcard-head h3 {
+    font-size: 1.22rem;
+    line-height: 1.26;
+    color: var(--text-primary);
+  }
+  .rcard-fig {
+    margin: 0;
+  }
+  .rcard-stage {
     position: relative;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
+    aspect-ratio: 16 / 10;
+    padding: 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: #ffffff;
+    overflow: hidden;
     cursor: zoom-in;
   }
-  .sw-fig img {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: var(--bg-surface);
-    mix-blend-mode: multiply;
+  .rcard-stage-cover {
+    padding: 0;
+    background: var(--bg-page);
   }
-  :global([data-theme='dark']) .sw-fig img {
-    background: #ede7db;
-    mix-blend-mode: normal;
+  .rcard-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 3px;
+  }
+  .rcard-stage-cover img {
+    object-fit: cover;
+    border-radius: 4px;
   }
   .sw-zoom-cue {
     position: absolute;
-    right: 0.45rem;
-    bottom: 0.45rem;
-    padding: 0.18rem 0.45rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.18rem 0.48rem;
     background: rgba(21, 20, 18, 0.86);
     color: #f8f5ee;
     font-family: var(--font-mono);
@@ -472,6 +702,20 @@ const swResearchSchema = {
   .sw-zoom-btn:hover .sw-zoom-cue,
   .sw-zoom-btn:focus-visible .sw-zoom-cue {
     opacity: 1;
+  }
+  .rcard-summary {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.62;
+    margin: 0;
+  }
+  .rcard-links {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.05rem;
   }
   .sw-lightbox {
     position: fixed;
@@ -572,7 +816,7 @@ const swResearchSchema = {
   }
   @media (max-width: 820px) {
     .grants-ledger,
-    .sw-pillar-row,
+    .research-grid,
     .ds-grid {
       grid-template-columns: 1fr;
     }

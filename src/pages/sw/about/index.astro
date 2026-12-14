@@ -204,7 +204,7 @@ const swAboutSchema = {
               Dkt. Innocent Nyalala ni Profesa Msaidizi wa Sayansi ya Data na Akili Mnemba katika Kitivo cha Uhandisi na Sayansi, Chuo Kikuu cha IIT Madras Zanzibar, Tanzania, na Mtafiti Shirikishi katika Kituo cha Wadhwani cha Sayansi ya Data na Akili Mnemba (WSAI), IIT Madras, Chennai. Kabla ya kujiunga na IIT Madras Zanzibar Oktoba 2024, alifundisha katika Idara ya Sayansi ya Kompyuta ya Chuo Kikuu cha Egerton nchini Kenya, baada ya kuhitimu Shahada ya Uzamili (2016) na Uzamivu (2023) katika Chuo Kikuu cha Kilimo cha Nanjing nchini China. Katika IIT Madras Zanzibar alianzisha Maabara ya SAAIL akisimamia watafiti wa uzamivu, uzamili, na shahada ya kwanza katika maono ya kompyuta kwa mazao na karafuu za Afrika Mashariki, lugha ya Kiswahili asilia, uhakiki wa haki na uwajibikaji wa AI, na tiba ya mama na mtoto. Rekodi yake inajumuisha machapisho {metrics.totalWorks}, nukuu {metrics.citations.toLocaleString('en-US')} kwenye Google Scholar (h-index {metrics.hIndex}), tuzo mbili mfululizo za bango bora za Deep Learning Indaba (Kigali 2025 na Lagos 2026), ujumbe wa bodi za uhariri za Discover Artificial Intelligence na Arsya Tech Journal (ATT), na Kamati ya Programu ya IFAC Agri-Control 2027.
             </p>
             <div class="about-actions">
-              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="btn-mono">Pakua Wasifu Kamili (CV) &#8599;</a>
+              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="btn-mono">Pakua Wasifu Kamili (CV PDF) &#8599;</a>
               <a href="/sw/media-kit/" class="btn-mono-outline">Vifaa vya Habari &rarr;</a>
               <a href="/sw/faq/" class="text-action">Soma Maswali (FAQ) &rarr;</a>
             </div>
@@ -290,6 +290,69 @@ const swAboutSchema = {
               <a href="/publications/theses/phd-dissertation-2023/" class="text-action">Tasnifu ya Uzamivu (Ph.D., 2023) &rarr;</a>
               <a href="/publications/theses/msc-thesis-2016/" class="text-action">Tasnifu ya Uzamili (M.Sc., 2016) &rarr;</a>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="service" class="rule-section">
+        <span class="mono-eyebrow">Bodi za Uhariri, Kamati za Programu na Ukaguzi wa Rika</span>
+        <div class="section-bar">
+          <h2 class="section-h">Huduma za Kitaaluma na Ukaguzi wa Makala</h2>
+          <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="text-action">CV Kamili (Desemba 2026 PDF) &#8599;</a>
+        </div>
+
+        <div class="service-tree">
+          <div class="service-branch">
+            <h3 class="service-heading">Bodi za Uhariri, Kamati za Programu na Ushauri</h3>
+            <ul class="service-items">
+              {PROFILE.professionalService.editorialAndAdvisory.map((item) => (
+                <li>
+                  <span class="service-main">
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener" class="inline-link">{item.title} &#8599;</a>
+                    ) : (
+                      item.title
+                    )}
+                  </span>
+                  <span class="service-period tabular-nums">{item.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="service-branch">
+            <h3 class="service-heading">Mkaguzi wa Makala za Makongamano ({PROFILE.professionalService.conferenceReviewer.length})</h3>
+            <ul class="service-items">
+              {PROFILE.professionalService.conferenceReviewer.map((conf) => (
+                <li><span class="service-main">{conf}</span></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="service-branch">
+            <h3 class="service-heading">Mkaguzi wa Majarida ya Kisayansi (Majarida {PROFILE.professionalService.journalReviewer.length}, 2019 - Sasa)</h3>
+            <ul class="service-items service-items-two-col">
+              {PROFILE.professionalService.journalReviewer.map((jr) => (
+                <li>
+                  <span class="service-main">
+                    <em>{jr.journal}</em>
+                    <span class="service-pub">({jr.publisher})</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="service-branch">
+            <h3 class="service-heading">Huduma za Kiutawala (IIT Madras Zanzibar)</h3>
+            <ul class="service-items">
+              {PROFILE.professionalService.institutional.map((inst) => (
+                <li>
+                  <span class="service-main">{inst.role}</span>
+                  <span class="service-period tabular-nums">{inst.period}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -517,6 +580,80 @@ const swAboutSchema = {
     color: var(--text-secondary);
     margin-top: 0.2rem;
   }
+  .service-tree {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .service-branch {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--rule-strong);
+  }
+  .service-branch::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0.35rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-clove);
+    box-shadow: 0 0 0 3px var(--bg-page);
+  }
+  .service-heading {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    color: var(--text-primary);
+    margin-bottom: 0.7rem;
+  }
+  .service-items {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.48rem 1.75rem;
+  }
+  .service-items-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-items li {
+    position: relative;
+    padding-left: 1.05rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .service-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.52rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-forest);
+    background: var(--bg-page);
+  }
+  .service-main {
+    color: var(--text-primary);
+  }
+  .service-pub {
+    margin-left: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .service-period {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-clove);
+    white-space: nowrap;
+  }
   .id-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -559,7 +696,8 @@ const swAboutSchema = {
   }
   @media (max-width: 820px) {
     .id-grid,
-    .awards-list {
+    .awards-list,
+    .service-items-two-col {
       grid-template-columns: 1fr;
     }
     .about-grid,

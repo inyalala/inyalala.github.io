@@ -253,7 +253,7 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
         else if (href.indexOf('iitmz-teaching-site') !== -1) clkKey = 'clk-teaching';
         else if (href.indexOf('saaillab.github.io') !== -1) clkKey = 'clk-saail';
         else if (href.indexOf('doi.org') !== -1 || href.indexOf('proceedings.mlr.press') !== -1 || href.indexOf('openreview.net') !== -1) clkKey = 'clk-paper-link';
-        else if (href.indexOf('drive.google.com') !== -1) clkKey = 'clk-cv';
+        else if (href.indexOf('/cv/') !== -1 || href.indexOf('Innocent_Nyalala_CV.pdf') !== -1 || href.indexOf('drive.google.com') !== -1) clkKey = 'clk-cv';
         if (clkKey) {
           fetch(abacusBase + '/hit/inyalala.github.io/' + clkKey, { cache: 'no-store', keepalive: true }).catch(function () {});
         }

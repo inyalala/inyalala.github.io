@@ -23,7 +23,7 @@ export const PROFILE = {
   facultyProfileUrl: 'https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala',
   teachingSiteUrl: 'https://inyalala.github.io/iitmz-teaching-site/',
   teachingSiteRepoUrl: 'https://github.com/inyalala/iitmz-teaching-site',
-  cvUrl: 'https://drive.google.com/drive/folders/1CbcLd6g3chAAzOIp5gescR7A0eQFuYYj?usp=sharing',
+  cvUrl: '/cv/Innocent_Nyalala_CV.pdf',
   email: 'innocent@iitmz.ac.in',
   labEmail: 'saail_lab@iitmz.ac.in',
   placementEmail: 'placement@iitmz.ac.in',
@@ -244,6 +244,66 @@ export const PROFILE = {
     url?: string;
     linkLabel?: string;
   }>,
+  professionalService: {
+    editorialAndAdvisory: [
+      {
+        title: 'Editorial Board Member, Discover Artificial Intelligence (Springer Nature)',
+        period: 'Dec 2025 - Present',
+        url: 'https://link.springer.com/journal/44163/editorial-board'
+      },
+      {
+        title: 'Editorial Board Member & Section Editor, Arsya Tech Journal: Applied Research in Science, Yield and Automation Technology (ATT)',
+        period: '2026 - Present',
+        url: 'https://journal.arsya-kreatif.org/index.php/ATT/editorial'
+      },
+      {
+        title: 'International Program Committee Member, IFAC Conference on Agricultural Robotics and Automation (Agri-Control 2027), Wageningen, The Netherlands',
+        period: '2026 - 2027'
+      },
+      {
+        title: 'Emerging Technologies Advisor, Nyota Tech Hub (ZRCP, Zanzibar)',
+        period: 'Mar 2026 - Present',
+        url: 'https://nyotahub.co.tz/team/advisory'
+      },
+      {
+        title: 'Data Science for Agriculture Expert, BeyondData ICT (Mombasa, Kenya)',
+        period: 'Apr 2026 - Present',
+        url: 'https://beyonddataict.com/team'
+      }
+    ] as ReadonlyArray<{ title: string; period: string; url?: string }>,
+    conferenceReviewer: [
+      'International Conference on Machine Learning (ICML 2026)',
+      'Conference on Neural Information Processing Systems (NeurIPS 2026)',
+      'IFAC Conference on Agricultural Robotics and Automation (Agri-Control 2027)'
+    ],
+    journalReviewer: [
+      { journal: 'Artificial Intelligence in Agriculture', publisher: 'Elsevier' },
+      { journal: 'Computers and Electronics in Agriculture', publisher: 'Elsevier' },
+      { journal: 'Biosystems Engineering', publisher: 'Elsevier' },
+      { journal: 'Smart Agricultural Technology', publisher: 'Elsevier' },
+      { journal: 'Journal of Food Engineering', publisher: 'Elsevier' },
+      { journal: 'Poultry Science', publisher: 'Elsevier' },
+      { journal: 'Drying Technology', publisher: 'Taylor & Francis' },
+      { journal: 'International Journal of Food Properties', publisher: 'Taylor & Francis' },
+      { journal: 'Scientific Reports', publisher: 'Springer Nature' },
+      { journal: 'Discover Artificial Intelligence', publisher: 'Springer Nature' },
+      { journal: 'Nutrire', publisher: 'Springer Nature' },
+      { journal: 'Journal of Food Processing and Preservation', publisher: 'Wiley' },
+      { journal: 'Animals', publisher: 'MDPI · 2025 Acknowledged Reviewer' },
+      { journal: 'Sensors', publisher: 'MDPI' },
+      { journal: 'Electronics', publisher: 'MDPI' },
+      { journal: 'Entropy', publisher: 'MDPI' },
+      { journal: 'AgriEngineering', publisher: 'MDPI' },
+      { journal: 'International Agricultural Engineering Journal', publisher: 'AAAE' },
+      { journal: 'Agricultural Engineering International (CIGR Journal)', publisher: 'CIGR' }
+    ],
+    institutional: [
+      { role: 'Advisor to the Director-in-Charge (Placements and Careers), IIT Madras Zanzibar', period: 'Dec 2026 - Present' },
+      { role: 'In-Charge of Computing Resources, IIT Madras Zanzibar', period: 'Feb 2025 - Present' },
+      { role: 'Member, MTech Project Committee, IIT Madras Zanzibar', period: 'Nov 2024 - Present' },
+      { role: 'Member, Faculty Recruitment Committee, IIT Madras Zanzibar', period: 'Nov 2024 - Present' }
+    ]
+  },
   bios: {
     oneLine: 'Innocent Nyalala is an Assistant Professor of Data Science and Artificial Intelligence at the School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, Advisor to the Director-in-Charge (Placements and Careers), and Principal Investigator of SAAIL Lab.',
     short: 'Innocent Nyalala is an Assistant Professor of Data Science and Artificial Intelligence at the School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, where he also serves as Advisor to the Director-in-Charge (Placements and Careers), and an Associate Research Fellow at the Wadhwani School of Data Science and Artificial Intelligence, IIT Madras. He founded and directs the Sustainable AI for Agriculture and Intelligent Livelihoods (SAAIL) Lab in Zanzibar, Tanzania, developing lightweight computer vision systems for African agriculture and blue-economy commodities, native Swahili language evaluation benchmarks, deployment-gap audits, and clinical machine learning models. His work has appeared in ETRI Journal, Computers and Electronics in Agriculture, Expert Systems with Applications, PMLR, workshops at CVPR, ICLR, and AAAI, Oxford TAIS, and Deep Learning Indaba, where he earned consecutive Best Poster Awards in 2025 and 2026.',

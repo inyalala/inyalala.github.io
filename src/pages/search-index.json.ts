@@ -109,10 +109,10 @@ export const GET: APIRoute = () => {
     },
     {
       group: 'Pages',
-      title: 'Biography & Academic Career',
-      meta: 'Appointments · NAU PhD · Egerton · IITMZ',
+      title: 'Biography, CV & Professional Service',
+      meta: 'CV PDF · Reviewer (19 Journals, ICML, NeurIPS) · Editorial Boards',
       url: '/about/',
-      keywords: 'biography cv education awards nanjing agricultural university egerton nyota tech hub beyonddata ict datathon pwani mdpi animals advisor keynote'
+      keywords: 'biography cv pdf education awards nanjing agricultural university egerton nyota tech hub beyonddata ict datathon pwani mdpi animals advisor keynote reviewer peer review professional service icml neurips ifac editorial board'
     },
     {
       group: 'Pages',
