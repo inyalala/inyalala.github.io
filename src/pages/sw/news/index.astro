@@ -194,6 +194,75 @@ const SW_NEWS_MAP: Record<string, { headline: string; body: string; linkLabel?: 
 };
 
 const sortedItems = ([...newsData.items] as NewsEntry[]).sort((a, b) => b.date.localeCompare(a.date));
+
+const invitedTalksSw = [
+  {
+    date: 'Des 2026',
+    role: 'Mtazamo wa Kitaaluma',
+    venue: 'Daraja 5 · IIT Madras Zanzibar',
+    title: 'Kujenga na Kurekebisha Modeli za AI kwa Mazingira Yenye Rasilimali Chache Afrika Mashariki',
+    slidesHref: '/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf',
+    slidesLabel: 'Pakua Slaidi (PDF)',
+    detailHref: '/writing/adapting-ai-resource-constrained-africa/',
+    detailLabel: 'Soma Mwongozo (EN)',
+    external: false
+  },
+  {
+    date: '30 Nov & 2 Des 2026',
+    role: 'Kongamano na Warsha ya Viongozi',
+    venue: 'Kongamano la 5 la ZRCP/D4T & Warsha ya DPI · Zanzibar',
+    title: 'Miundombinu ya Kidijitali ya Umma (DPI) kwa Kukuza Uchumi wa Kidijitali Zanzibar',
+    slidesHref: '#2026-12-02-zrcp-5th-conference',
+    slidesLabel: 'Taarifa ya Kongamano',
+    detailHref: '#2026-11-30-zrcp-dpi-executive-workshop',
+    detailLabel: 'Warsha ya Viongozi',
+    external: false
+  },
+  {
+    date: '2-3 Okt 2026',
+    role: 'Mzungumzaji Mkuu',
+    venue: 'Datathon Pwani 2026 · Mombasa, Kenya',
+    title: 'AI Tumizi na Sayansi ya Data ya Kilimo kwa Mifumo ya Chakula Afrika Mashariki',
+    slidesHref: '#2026-10-02-datathon-pwani-2026-keynote',
+    slidesLabel: 'Taarifa ya Mhadhara',
+    detailHref: 'https://www.datathonpwani.co.ke/speakers',
+    detailLabel: 'Wazungumzaji Rasmi',
+    external: true
+  },
+  {
+    date: 'Jul & Ago 2026',
+    role: 'Mhadhara na Bango Bora',
+    venue: 'Deep Learning Indaba 2026 (Lagos) & Data Science Africa 2026 (Kampala)',
+    title: 'Tathmini ya Uwanjani, Ukaguzi wa Njia za Mkato, na Pengo la Matumizi ya AI ya Kilimo',
+    slidesHref: '/slides/Field_Evaluation_and_Shortcut_Auditing_AgriAI_2026.pdf',
+    slidesLabel: 'Pakua Slaidi (PDF)',
+    detailHref: '/writing/accuracy-mirages-field-agricultural-ai/',
+    detailLabel: 'Soma Dokezo (EN)',
+    external: false
+  },
+  {
+    date: 'Feb 2026',
+    role: 'Mhadhara wa Mwaliko',
+    venue: 'Alliance4AI',
+    title: 'Hifadhidata za Kilimo na Programu za Simu Zisizohitaji Intaneti kwa Wakulima Wadogo',
+    slidesHref: '#2026-02-11-alliance4ai-invited-talk',
+    slidesLabel: 'Taarifa ya Mhadhara',
+    detailHref: 'https://saaillab.github.io/datasets/',
+    detailLabel: 'Hifadhidata Wazi',
+    external: true
+  },
+  {
+    date: 'Sep 2025',
+    role: 'Mhadhara wa Kitivo',
+    venue: 'WSAI & NPTEL · IIT Madras, Chennai',
+    title: 'Kompyuta Kwenye Mipaka ya Uwezo: AI ya Kilimo kwa Afrika Mashariki',
+    slidesHref: '#2025-09-11-wsai-faculty-talk-iitm',
+    slidesLabel: 'Taarifa ya Mhadhara',
+    detailHref: '/sw/research/',
+    detailLabel: 'Ajenda ya Utafiti',
+    external: false
+  }
+];
 const catCounts: Record<string, number> = {};
 for (const it of sortedItems) {
   catCounts[it.category] = (catCounts[it.category] || 0) + 1;
@@ -288,6 +357,46 @@ const swNewsSchema = {
           Inaonyesha taarifa {sortedItems.length} kati ya {sortedItems.length}
         </p>
       </header>
+
+      <section id="talks" class="rule-section talks-section" style="padding-top: 0;">
+        <span class="mono-eyebrow">Kumbukumbu ya Mihadhara na Slaidi</span>
+        <div class="section-bar">
+          <h2 class="section-h">Mihadhara ya Mwaliko, Hotuba Kuu na Slaidi</h2>
+          <a href="/sw/work-with-me/" class="text-action">Alika kwa Mhadhara &rarr;</a>
+        </div>
+        <ol class="talks-ledger">
+          {invitedTalksSw.map((tk) => (
+            <li class="talk-row">
+              <div class="talk-left">
+                <span class="talk-date tabular-nums">{tk.date}</span>
+                <span class="talk-role">{tk.role}</span>
+              </div>
+              <div class="talk-right">
+                <h3>{tk.title}</h3>
+                <p class="talk-venue">{tk.venue}</p>
+                <div class="talk-links">
+                  <a
+                    href={tk.slidesHref}
+                    target={tk.slidesHref.endsWith('.pdf') ? '_blank' : undefined}
+                    rel={tk.slidesHref.endsWith('.pdf') ? 'noopener' : undefined}
+                    class="text-action"
+                  >
+                    {tk.slidesLabel} {tk.slidesHref.endsWith('.pdf') ? '↗' : '↓'}
+                  </a>
+                  <a
+                    href={tk.detailHref}
+                    target={tk.external ? '_blank' : undefined}
+                    rel={tk.external ? 'noopener' : undefined}
+                    class="text-action"
+                  >
+                    {tk.detailLabel} {tk.external ? '↗' : tk.detailHref.startsWith('#') ? '↓' : '→'}
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section class="rule-section" style="padding-top: 0;" id="swNewsContainer">
         {withDividers.map((item) => (
@@ -773,6 +882,61 @@ const swNewsSchema = {
   @media (max-width: 640px) {
     .zoom-btn {
       height: 220px;
+    }
+  }
+  .talks-section {
+    margin-bottom: 1.5rem;
+  }
+  .talks-ledger {
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .talk-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .talk-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .talk-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-clove);
+  }
+  .talk-role {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-forest);
+    font-weight: 600;
+  }
+  .talk-right h3 {
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 0.22rem;
+  }
+  .talk-venue {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.42rem;
+  }
+  .talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+  }
+  @media (max-width: 740px) {
+    .talk-row {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
     }
   }
 </style>

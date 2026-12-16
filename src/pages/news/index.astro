@@ -34,6 +34,75 @@ interface NewsEntry {
 
 const sortedItems = ([...newsData.items] as NewsEntry[]).sort((a, b) => b.date.localeCompare(a.date));
 
+const invitedTalksLedger = [
+  {
+    date: 'Dec 2026',
+    role: 'Academic Perspective',
+    venue: 'Daraja 5 · IIT Madras Zanzibar',
+    title: 'Building and Adapting AI Models for Resource-Constrained East African Realities',
+    slidesHref: '/slides/Daraja_5_Building_AI_for_African_Reality_Dec2026.pdf',
+    slidesLabel: 'Download Slides (PDF)',
+    detailHref: '/writing/adapting-ai-resource-constrained-africa/',
+    detailLabel: 'Read Field Guide',
+    external: false
+  },
+  {
+    date: 'Nov 30 & Dec 2, 2026',
+    role: 'Conference & Invited Workshop',
+    venue: '5th ZRCP/D4T Joint Annual Conference & DPI Executive Workshop · Zanzibar',
+    title: 'Digital Public Infrastructure for Advancing Zanzibar’s Digital Economy',
+    slidesHref: '#2026-12-02-zrcp-5th-conference',
+    slidesLabel: 'Conference Dispatch',
+    detailHref: '#2026-11-30-zrcp-dpi-executive-workshop',
+    detailLabel: 'Executive Workshop',
+    external: false
+  },
+  {
+    date: 'Oct 2-3, 2026',
+    role: 'Keynote Speaker',
+    venue: 'Datathon Pwani 2026 · Mombasa, Kenya',
+    title: 'Applied AI and Agricultural Data Science for East African Food Systems',
+    slidesHref: '#2026-10-02-datathon-pwani-2026-keynote',
+    slidesLabel: 'Keynote Dispatch',
+    detailHref: 'https://www.datathonpwani.co.ke/speakers',
+    detailLabel: 'Official Speaker Lineup',
+    external: true
+  },
+  {
+    date: 'Jul & Aug 2026',
+    role: 'Oral & Best Poster',
+    venue: 'Deep Learning Indaba 2026 (Lagos) & Data Science Africa 2026 (Kampala)',
+    title: 'Field Evaluation, Shortcut Auditing, and Deployment Gaps in African Agricultural AI',
+    slidesHref: '/slides/Field_Evaluation_and_Shortcut_Auditing_AgriAI_2026.pdf',
+    slidesLabel: 'Download Slides (PDF)',
+    detailHref: '/writing/accuracy-mirages-field-agricultural-ai/',
+    detailLabel: 'Read Research Note',
+    external: false
+  },
+  {
+    date: 'Feb 2026',
+    role: 'Invited Talk',
+    venue: 'Alliance4AI Continental Series',
+    title: 'Agricultural Vision Datasets and Offline Mobile Diagnostics for Smallholders',
+    slidesHref: '#2026-02-11-alliance4ai-invited-talk',
+    slidesLabel: 'Talk Dispatch',
+    detailHref: 'https://saaillab.github.io/datasets/',
+    detailLabel: 'Open Datasets',
+    external: true
+  },
+  {
+    date: 'Sep 2025',
+    role: 'Faculty Talk',
+    venue: 'WSAI & NPTEL · IIT Madras, Chennai',
+    title: 'Computing at the Edge of Possibility: Agricultural AI for Resource-Constrained East Africa',
+    slidesHref: '#2025-09-11-wsai-faculty-talk-iitm',
+    slidesLabel: 'Faculty Talk Dispatch',
+    detailHref: '/research/',
+    detailLabel: 'Research Portfolio',
+    external: false
+  }
+];
+
 const catCounts: Record<string, number> = {};
 for (const it of sortedItems) {
   catCounts[it.category] = (catCounts[it.category] || 0) + 1;
@@ -141,6 +210,47 @@ const newsSchema = {
           Showing {sortedItems.length} of {sortedItems.length} dispatches
         </p>
       </header>
+
+      <!-- Dedicated Invited Talks, Keynotes & Downloadable Slide Decks Ledger -->
+      <section id="talks" class="rule-section talks-section" style="padding-top: 0;">
+        <span class="mono-eyebrow">Speaking &amp; Slide Archive</span>
+        <div class="section-bar">
+          <h2 class="section-h">Invited Talks, Keynotes &amp; Slide Decks</h2>
+          <a href="/work-with-me/" class="text-action">Invite for Speaking &rarr;</a>
+        </div>
+        <ol class="talks-ledger">
+          {invitedTalksLedger.map((tk) => (
+            <li class="talk-row">
+              <div class="talk-left">
+                <span class="talk-date tabular-nums">{tk.date}</span>
+                <span class="talk-role">{tk.role}</span>
+              </div>
+              <div class="talk-right">
+                <h3>{tk.title}</h3>
+                <p class="talk-venue">{tk.venue}</p>
+                <div class="talk-links">
+                  <a
+                    href={tk.slidesHref}
+                    target={tk.slidesHref.endsWith('.pdf') ? '_blank' : undefined}
+                    rel={tk.slidesHref.endsWith('.pdf') ? 'noopener' : undefined}
+                    class="text-action"
+                  >
+                    {tk.slidesLabel} {tk.slidesHref.endsWith('.pdf') ? '↗' : '↓'}
+                  </a>
+                  <a
+                    href={tk.detailHref}
+                    target={tk.external ? '_blank' : undefined}
+                    rel={tk.external ? 'noopener' : undefined}
+                    class="text-action"
+                  >
+                    {tk.detailLabel} {tk.external ? '↗' : tk.detailHref.startsWith('#') ? '↓' : '→'}
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section class="rule-section" style="padding-top: 0;" id="newsContainer">
         {withDividers.map((item) => (
@@ -744,5 +854,61 @@ const newsSchema = {
     font-size: 0.8rem;
     text-align: center;
     max-width: 70ch;
+  }
+
+  .talks-section {
+    margin-bottom: 1.5rem;
+  }
+  .talks-ledger {
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .talk-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .talk-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .talk-date {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-clove);
+  }
+  .talk-role {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-forest);
+    font-weight: 600;
+  }
+  .talk-right h3 {
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 0.22rem;
+  }
+  .talk-venue {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.42rem;
+  }
+  .talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+  }
+  @media (max-width: 740px) {
+    .talk-row {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
   }
 </style>

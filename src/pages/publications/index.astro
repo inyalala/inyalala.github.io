@@ -379,6 +379,7 @@ const schemaCollection = {
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="journal">Journals</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="conference">Conferences &amp; Workshops</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="oa">Open Access ({openAccessCount})</button>
+            <button type="button" id="pubMostCitedBtn" class="filter-btn filter-btn-accent" aria-pressed="false">Most Cited &#8595;</button>
           </div>
 
           <div class="search-sort">
@@ -642,7 +643,8 @@ const schemaCollection = {
     var topicPills = document.querySelectorAll('.topic-pill[data-topic]');
     var venuePills = document.querySelectorAll('.venue-pill');
     var announceEl = document.getElementById('copyAnnounce');
-    var tabs = document.querySelectorAll('.filter-btn');
+    var tabs = document.querySelectorAll('.filter-btn[data-filter]');
+    var mostCitedBtn = document.getElementById('pubMostCitedBtn');
     if (!listEl) return;
 
     var cards = Array.prototype.slice.call(listEl.querySelectorAll('.pub-entry'));
@@ -703,7 +705,9 @@ const schemaCollection = {
       thesesEl.classList.add('is-flash');
       setTimeout(function () { thesesEl.classList.remove('is-flash'); }, 1600);
       if (chartReadout) {
-        chartReadout.textContent = '2023: 119 citations · scrolled to PhD & MSc Thesis Monographs';
+        var col2023 = document.querySelector('.chart-col[data-year="2023"]');
+        var c2023 = col2023 ? col2023.getAttribute('data-cites') : '219';
+        chartReadout.textContent = '2023: ' + c2023 + ' citations · scrolled to PhD & MSc Thesis Monographs';
       }
     }
 
@@ -844,6 +848,11 @@ const schemaCollection = {
       });
 
       if (emptyEl) emptyEl.hidden = visible > 0;
+      if (mostCitedBtn) {
+        var isCitedSort = sortMode === 'citations';
+        mostCitedBtn.setAttribute('aria-pressed', String(isCitedSort));
+        mostCitedBtn.classList.toggle('is-active', isCitedSort);
+      }
       var isFiltered = activeFilter !== 'all' || Boolean(activeYear) || Boolean(activeTopic) || Boolean(activeVenue) || Boolean(q) || sortMode !== 'default';
       if (resetBtn) resetBtn.hidden = !isFiltered;
 
@@ -860,10 +869,12 @@ const schemaCollection = {
       if (countEl) {
         var parts = [];
         if (activeFilter !== 'all') {
-          var activeBtn = document.querySelector('.filter-btn[aria-pressed="true"]');
+          var activeBtn = document.querySelector('.filter-btn[data-filter][aria-pressed="true"]');
           var lbl = activeBtn ? activeBtn.textContent.replace(/\s*\(\d+\)\s*$/, '') : activeFilter;
           parts.push(lbl);
         }
+        if (sortMode === 'citations') parts.push('Sorted by Most Cited');
+        else if (sortMode === 'title') parts.push('Sorted A-Z');
         if (activeYear) parts.push('Year: ' + activeYear);
         if (activeTopic) parts.push('Topic: ' + activeTopic);
         if (activeVenue) parts.push('Venue: ' + activeVenue);
@@ -890,6 +901,13 @@ const schemaCollection = {
       activeVenue = activeVenue.toUpperCase() === venue.toUpperCase() ? '' : venue;
       applyFilterAndSort();
     }
+
+    mostCitedBtn &&
+      mostCitedBtn.addEventListener('click', function () {
+        if (!sortEl) return;
+        sortEl.value = sortEl.value === 'citations' ? 'default' : 'citations';
+        applyFilterAndSort();
+      });
 
     function resetAll() {
       if (searchEl) searchEl.value = '';

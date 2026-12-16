@@ -138,9 +138,15 @@ const swPubSchema = {
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="conference">Mikutano ({confCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="saail">SAAIL Lab ({saailCount})</button>
             <button type="button" class="filter-btn" aria-pressed="false" data-filter="oa">Ufikivu Huria ({openAccessCount})</button>
+            <button type="button" id="swMostCitedBtn" class="filter-btn" aria-pressed="false">Zilizotajwa Zaidi &#8595;</button>
           </div>
           <div class="search-sort">
             <input type="search" id="swPubSearch" class="search-input" placeholder="Tafuta kichwa, mwandishi, jarida, au mada..." aria-label="Tafuta machapisho" />
+            <select id="swPubSort" aria-label="Panga machapisho" class="sort-select">
+              <option value="default">Mpya Kwanza</option>
+              <option value="citations">Nukuu Nyingi Zaidi</option>
+              <option value="title">Kichwa A-Z</option>
+            </select>
             <button type="button" id="swResetPubFilters" class="reset-btn" hidden>Ondoa Vichujio</button>
           </div>
         </div>
@@ -153,11 +159,14 @@ const swPubSchema = {
         </div>
 
         <ol id="swPubList" class="bib-list">
-          {sortedPubs.map((pub) => {
+          {sortedPubs.map((pub, idx) => {
             const bibId = `sw-bib-${pub.slug}`;
             return (
               <li
                 class="pub-entry"
+                data-idx={idx}
+                data-citations={pub.citations}
+                data-title={pub.title.toLowerCase()}
                 data-category={pub.category}
                 data-saail={pub.isSaailLab ? 'yes' : 'no'}
                 data-oa={pub.openAccess ? 'yes' : 'no'}
@@ -271,6 +280,8 @@ const swPubSchema = {
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.getElementById('swPubList');
       var search = document.getElementById('swPubSearch');
+      var sortEl = document.getElementById('swPubSort');
+      var mostCitedBtn = document.getElementById('swMostCitedBtn');
       var countEl = document.getElementById('swPubCount');
       var emptyEl = document.getElementById('swPubEmpty');
       var resetBtn = document.getElementById('swResetPubFilters');
@@ -291,8 +302,19 @@ const swPubSchema = {
 
       function apply() {
         var q = ((search && search.value) || '').trim().toLowerCase();
+        var sortMode = (sortEl && sortEl.value) || 'default';
+        var sorted = cards.slice().sort(function (a, b) {
+          if (sortMode === 'citations') {
+            return Number(b.getAttribute('data-citations') || 0) - Number(a.getAttribute('data-citations') || 0);
+          }
+          if (sortMode === 'title') {
+            return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
+          }
+          return Number(a.getAttribute('data-idx') || 0) - Number(b.getAttribute('data-idx') || 0);
+        });
         var vis = 0;
-        cards.forEach(function (card) {
+        sorted.forEach(function (card) {
+          list.appendChild(card);
           var cat = card.getAttribute('data-category') || '';
           var saail = card.getAttribute('data-saail') === 'yes';
           var oa = card.getAttribute('data-oa') === 'yes';
@@ -307,9 +329,17 @@ const swPubSchema = {
           card.style.display = show ? 'grid' : 'none';
           if (show) vis++;
         });
+        if (mostCitedBtn) {
+          var isCit = sortMode === 'citations';
+          mostCitedBtn.setAttribute('aria-pressed', String(isCit));
+          mostCitedBtn.classList.toggle('is-active', isCit);
+        }
         if (emptyEl) emptyEl.hidden = vis > 0;
-        if (resetBtn) resetBtn.hidden = activeFilter === 'all' && !q;
-        if (countEl) countEl.textContent = 'Inaonyesha machapisho ' + vis + ' kati ya ' + cards.length;
+        if (resetBtn) resetBtn.hidden = activeFilter === 'all' && !q && sortMode === 'default';
+        if (countEl) {
+          var suffix = sortMode === 'citations' ? ' · Nukuu Nyingi Zaidi' : sortMode === 'title' ? ' · A-Z' : '';
+          countEl.textContent = 'Inaonyesha machapisho ' + vis + ' kati ya ' + cards.length + suffix;
+        }
       }
 
       tabs.forEach(function (t) {
@@ -319,10 +349,18 @@ const swPubSchema = {
           apply();
         });
       });
+      mostCitedBtn &&
+        mostCitedBtn.addEventListener('click', function () {
+          if (!sortEl) return;
+          sortEl.value = sortEl.value === 'citations' ? 'default' : 'citations';
+          apply();
+        });
+      sortEl && sortEl.addEventListener('change', apply);
       search && search.addEventListener('input', apply);
       function clearAll() {
         activeFilter = 'all';
         if (search) search.value = '';
+        if (sortEl) sortEl.value = 'default';
         tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'all')); });
         apply();
       }
@@ -566,7 +604,20 @@ const swPubSchema = {
     margin-bottom: 0.6rem;
     color: var(--text-primary);
   }
+  .sort-select {
+    min-height: 40px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    border-radius: 2px;
+  }
   @media (max-width: 780px) {
+    .sort-select {
+      font-size: 16px;
+    }
     .ledger-five {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
