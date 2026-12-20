@@ -41,6 +41,23 @@ const resolvedOgImage = post.image
     : `https://inyalala.github.io${post.image}`
   : 'https://inyalala.github.io/images/og-innocent-nyalala.png';
 
+const seenKw = new Set<string>();
+const articleKeywords = [
+  ...(post.keywords || []),
+  ...post.tags,
+  'Innocent Nyalala',
+  'Agricultural AI',
+  'IIT Madras Zanzibar',
+  'SAAIL Lab'
+]
+  .filter((k) => {
+    const norm = k.trim().toLowerCase();
+    if (!norm || seenKw.has(norm)) return false;
+    seenKw.add(norm);
+    return true;
+  })
+  .join(', ');
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -58,10 +75,12 @@ const articleSchema = {
       '@id': `${pageUrl}#article`,
       headline: post.title,
       description: post.summary,
+      articleSection: post.category,
       inLanguage: 'en-US',
-      keywords: post.tags.join(', '),
+      keywords: articleKeywords,
+      isAccessibleForFree: true,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated || post.date,
       author: { '@id': 'https://inyalala.github.io/#person' },
       publisher: { '@id': 'https://inyalala.github.io/#person' },
       isPartOf: { '@id': `${pageUrl}#webpage` },
@@ -96,6 +115,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   ogImageHeight={imgDim ? imgDim.height : 630}
   publishedTime={post.date}
   tags={post.tags}
+  keywords={articleKeywords}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
@@ -829,13 +849,13 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   .prose-body :global(table) {
     width: 100%;
     max-width: 100%;
-    table-layout: auto;
+    table-layout: fixed;
     border-collapse: collapse;
-    margin: 1.55rem 0;
-    font-size: 0.79rem;
-    line-height: 1.44;
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-strong);
+    margin: 1.75rem 0;
+    font-size: 0.87rem;
+    line-height: 1.56;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 2px solid var(--rule-strong);
   }
   .prose-body :global(thead th) {
     font-family: var(--font-mono);
@@ -844,18 +864,27 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     letter-spacing: 0.03em;
     text-transform: uppercase;
     text-align: left;
-    padding: 0.6rem 0.55rem;
+    padding: 0.75rem 0.85rem;
     background: var(--bg-surface);
     color: var(--text-primary);
     border-bottom: 1px solid var(--rule-strong);
     vertical-align: bottom;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   .prose-body :global(tbody td) {
-    padding: 0.6rem 0.55rem;
+    padding: 0.78rem 0.85rem;
     border-bottom: 1px solid var(--rule);
     color: var(--text-secondary);
     vertical-align: top;
+    white-space: normal;
     overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+  .prose-body :global(tbody tr:nth-child(even)) {
+    background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
   }
   .prose-body :global(tbody tr:last-child td) {
     border-bottom: none;
@@ -867,23 +896,88 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     font-weight: 600;
     color: var(--text-primary);
   }
-  .prose-body :global(tbody td:nth-child(2)) {
-    white-space: nowrap;
+  /* Balanced column widths by table column count */
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) th:nth-child(1)),
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) td:nth-child(1)) {
+    width: 24%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) th:nth-child(2)),
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) td:nth-child(2)) {
+    width: 38%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) th:nth-child(3)),
+  .prose-body :global(table:has(thead tr th:nth-child(3):last-child) td:nth-child(3)) {
+    width: 38%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) th:nth-child(1)),
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) td:nth-child(1)) {
+    width: 19%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) th:nth-child(2)),
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) td:nth-child(2)) {
+    width: 27%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) th:nth-child(3)),
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) td:nth-child(3)) {
+    width: 30%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) th:nth-child(4)),
+  .prose-body :global(table:has(thead tr th:nth-child(4):last-child) td:nth-child(4)) {
+    width: 24%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child)) {
+    font-size: 0.83rem;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) thead th),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) tbody td) {
+    padding: 0.72rem 0.65rem;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) th:nth-child(1)),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) td:nth-child(1)) {
+    width: 20%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) th:nth-child(2)),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) td:nth-child(2)) {
+    width: 15%;
     font-variant-numeric: tabular-nums;
   }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) th:nth-child(3)),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) td:nth-child(3)) {
+    width: 20%;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) th:nth-child(4)),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) td:nth-child(4)) {
+    width: 21%;
+  }
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) th:nth-child(5)),
+  .prose-body :global(table:has(thead tr th:nth-child(5):last-child) td:nth-child(5)) {
+    width: 24%;
+  }
   .prose-body :global(table code) {
-    background: transparent;
-    border: none;
-    padding: 0;
-    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--rule);
+    padding: 0.05rem 0.28rem;
     color: var(--text-primary);
+    white-space: normal;
+    overflow-wrap: break-word;
   }
   @media (max-width: 780px) {
     .prose-body :global(table) {
       display: block;
+      table-layout: auto;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      font-size: 0.82rem;
+    }
+    .prose-body :global(table th),
+    .prose-body :global(table td) {
+      width: auto !important;
+      min-width: 150px;
+      padding: 0.65rem 0.7rem;
     }
   }
   .prose-body :global(pre) {

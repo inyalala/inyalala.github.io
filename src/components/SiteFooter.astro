@@ -247,6 +247,10 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
         var href = a.getAttribute('href') || '';
         var clkKey = '';
         if (href.indexOf('/writing/abcs-of-ai-in-agriculture') !== -1) clkKey = 'clk-abcs-open';
+        else if (/^\/writing\/[a-z0-9-]+/i.test(href) || /^https?:\/\/inyalala\.github\.io\/writing\/[a-z0-9-]+/i.test(href)) {
+          var m = href.match(/\/writing\/([a-z0-9-]+)/i);
+          if (m && m[1]) clkKey = 'clk-writing-' + m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        }
         else if (a.closest && a.closest('.abc-research-list')) clkKey = 'clk-abcs-ref';
         else if (a.closest && (a.closest('.abc-jump-bar') || a.closest('.abcs-poster-grid'))) clkKey = 'clk-abcs-concept';
         else if (href.indexOf('scholar.google.com') !== -1) clkKey = 'clk-scholar';

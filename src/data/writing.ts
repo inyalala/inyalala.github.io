@@ -17,10 +17,12 @@ export interface WritingPost {
   title: string;
   shortTitle?: string;
   date: string;
+  updated?: string;
   category: WritingCategory;
   readingTime: string;
   summary: string;
   tags: string[];
+  keywords?: string[];
   image?: string;
   imageAlt?: string;
   headings: WritingHeading[];
@@ -32,10 +34,12 @@ interface MarkdownModule {
     title: string;
     shortTitle?: string;
     date: string;
+    updated?: string;
     category: WritingCategory;
     readingTime: string;
     summary: string;
     tags?: string[];
+    keywords?: string[];
     image?: string;
     imageAlt?: string;
   };
@@ -55,10 +59,12 @@ export const WRITING_POSTS: WritingPost[] = Object.entries(modules)
       title: mod.frontmatter.title,
       shortTitle: mod.frontmatter.shortTitle,
       date: mod.frontmatter.date,
+      updated: mod.frontmatter.updated,
       category: mod.frontmatter.category,
       readingTime: mod.frontmatter.readingTime,
       summary: mod.frontmatter.summary,
       tags: mod.frontmatter.tags || [],
+      keywords: mod.frontmatter.keywords,
       image: mod.frontmatter.image,
       imageAlt: mod.frontmatter.imageAlt,
       headings,

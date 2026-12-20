@@ -66,7 +66,7 @@ export const GET: APIRoute = () => {
     path: `/writing/${p.slug}/`,
     priority: '0.85',
     changefreq: 'monthly',
-    lastmod: clampDate(p.date)
+    lastmod: clampDate(p.updated || p.date)
   }));
 
   const urls = [...staticPages, ...coursePages, ...thesisPages, ...priorPaperPages, ...writingPages];

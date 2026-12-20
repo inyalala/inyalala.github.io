@@ -4,13 +4,19 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { WRITING_POSTS } from '../../data/writing';
 
-const pinnedPageItems = [
-  { key: 'pv-writing-abcs-of-ai-in-agriculture', label: 'The ABCs of AI in Agriculture (Pinned Primer)', path: '/writing/abcs-of-ai-in-agriculture/' },
-  ...WRITING_POSTS.filter((p) => p.slug !== 'abcs-of-ai-in-agriculture').map((p) => ({
-    key: `pv-writing-${p.slug}`,
-    label: p.shortTitle || p.title,
-    path: `/writing/${p.slug}/`
-  })),
+const articleItems = [
+  ...WRITING_POSTS.filter((p) => p.slug === 'abcs-of-ai-in-agriculture'),
+  ...WRITING_POSTS.filter((p) => p.slug !== 'abcs-of-ai-in-agriculture')
+].map((p) => ({
+  slug: p.slug,
+  pvKey: `pv-writing-${p.slug}`,
+  clkKey: p.slug === 'abcs-of-ai-in-agriculture' ? 'clk-abcs-open' : `clk-writing-${p.slug}`,
+  label: p.slug === 'abcs-of-ai-in-agriculture' ? 'The ABCs of AI in Agriculture (Pinned Primer)' : p.shortTitle || p.title,
+  path: `/writing/${p.slug}/`,
+  pinned: p.slug === 'abcs-of-ai-in-agriculture'
+}));
+
+const sitePageItems = [
   { key: 'pv-home', label: 'Home Monograph', path: '/' },
   { key: 'pv-sw', label: 'Kiswahili Home (/sw/)', path: '/sw/' },
   { key: 'pv-publications', label: 'Publications Catalog', path: '/publications/' },
@@ -71,8 +77,12 @@ const clickItems = [
             <span>Total Site Visitors (2000 + live hits)</span>
           </div>
           <div class="an-tile">
+            <strong id="anTotalArticleViews" class="tabular-nums">--</strong>
+            <span>Total Article Views</span>
+          </div>
+          <div class="an-tile">
             <strong id="anAbcsViews" class="tabular-nums">--</strong>
-            <span>ABCs of AI in Agriculture Page Views</span>
+            <span>ABCs of AI in Agriculture Views</span>
           </div>
           <div class="an-tile">
             <strong id="anTotalClicks" class="tabular-nums">--</strong>
@@ -82,8 +92,35 @@ const clickItems = [
       </section>
 
       <section class="rule-section">
-        <span class="mono-eyebrow">I &middot; Page Views Since Telemetry Activation</span>
-        <h2 class="section-h" style="margin-bottom: 1rem;">Tracked Pages (ABCs Pinned First)</h2>
+        <span class="mono-eyebrow">I &middot; Articles Performance (ABCs Pinned First)</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Articles Performance (Views &amp; Link Clicks)</h2>
+        <div class="an-table-wrap">
+          <table class="an-table">
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th>Route</th>
+                <th class="num-col">Views</th>
+                <th class="num-col">Link Clicks</th>
+              </tr>
+            </thead>
+            <tbody id="anArticleRows">
+              {articleItems.map((item) => (
+                <tr data-pv-key={item.pvKey} data-clk-key={item.clkKey} data-pinned={item.pinned ? 'true' : 'false'}>
+                  <td>{item.label}</td>
+                  <td><code>{item.path}</code></td>
+                  <td class="num-col tabular-nums" data-pv-cell>...</td>
+                  <td class="num-col tabular-nums" data-clk-cell>...</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rule-section">
+        <span class="mono-eyebrow">II &middot; Site Pages Since Telemetry Activation</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Site Pages</h2>
         <div class="an-table-wrap">
           <table class="an-table">
             <thead>
@@ -94,8 +131,8 @@ const clickItems = [
               </tr>
             </thead>
             <tbody id="anPageRows">
-              {pinnedPageItems.map((item, idx) => (
-                <tr data-pv-key={item.key} data-pinned={idx === 0 ? 'true' : 'false'}>
+              {sitePageItems.map((item) => (
+                <tr data-pv-key={item.key}>
                   <td>{item.label}</td>
                   <td><code>{item.path}</code></td>
                   <td class="num-col tabular-nums" data-count-cell>...</td>
@@ -107,8 +144,8 @@ const clickItems = [
       </section>
 
       <section class="rule-section">
-        <span class="mono-eyebrow">II &middot; Link &amp; Primer Interactions</span>
-        <h2 class="section-h" style="margin-bottom: 1rem;">Tracked Outbound &amp; ABCs Click Events</h2>
+        <span class="mono-eyebrow">III &middot; Link &amp; Primer Interactions</span>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Outbound Clicks &amp; ABCs Events</h2>
         <div class="an-table-wrap">
           <table class="an-table">
             <thead>
@@ -140,8 +177,10 @@ const clickItems = [
       var base = 'https://abacus.jasoncameron.dev/get/inyalala.github.io/';
       var statusEl = document.getElementById('anStatus');
       var totalEl = document.getElementById('anTotalVisitors');
+      var articleViewsEl = document.getElementById('anTotalArticleViews');
       var abcsEl = document.getElementById('anAbcsViews');
       var clicksEl = document.getElementById('anTotalClicks');
+      var articleBody = document.getElementById('anArticleRows');
       var pageBody = document.getElementById('anPageRows');
       var clickBody = document.getElementById('anClickRows');
       var refreshBtn = document.getElementById('anRefreshBtn');
@@ -162,10 +201,15 @@ const clickItems = [
 
       function loadAll() {
         if (statusEl) statusEl.textContent = 'Refreshing read-only telemetry...';
+        var artRows = articleBody ? Array.from(articleBody.querySelectorAll('tr[data-pv-key]')) : [];
         var pvRows = pageBody ? Array.from(pageBody.querySelectorAll('tr[data-pv-key]')) : [];
         var clkRows = clickBody ? Array.from(clickBody.querySelectorAll('tr[data-clk-key]')) : [];
 
         var tasks = [fetchCounter('total-v2')];
+        artRows.forEach(function (tr) {
+          tasks.push(fetchCounter(tr.getAttribute('data-pv-key') || ''));
+          tasks.push(fetchCounter(tr.getAttribute('data-clk-key') || ''));
+        });
         pvRows.forEach(function (tr) {
           tasks.push(fetchCounter(tr.getAttribute('data-pv-key') || ''));
         });
@@ -178,19 +222,45 @@ const clickItems = [
           if (totalEl) totalEl.textContent = String(2000 + totalHits);
 
           var offset = 1;
+          var artViewSum = 0;
+          var artClkSum = 0;
+          var artRecords = artRows.map(function (tr, i) {
+            var pv = vals[offset + i * 2] || 0;
+            var clk = vals[offset + i * 2 + 1] || 0;
+            artViewSum += pv;
+            var pvCell = tr.querySelector('[data-pv-cell]');
+            var clkCell = tr.querySelector('[data-clk-cell]');
+            if (pvCell) pvCell.textContent = pv.toLocaleString('en-US');
+            if (clkCell) clkCell.textContent = clk.toLocaleString('en-US');
+            if (tr.getAttribute('data-pv-key') === 'pv-writing-abcs-of-ai-in-agriculture' && abcsEl) {
+              abcsEl.textContent = pv.toLocaleString('en-US');
+            } else {
+              artClkSum += clk;
+            }
+            return { tr: tr, pv: pv, pinned: tr.getAttribute('data-pinned') === 'true' };
+          });
+
+          artRecords
+            .sort(function (a, b) {
+              if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+              return b.pv - a.pv;
+            })
+            .forEach(function (rec) {
+              if (articleBody) articleBody.appendChild(rec.tr);
+            });
+
+          if (articleViewsEl) articleViewsEl.textContent = artViewSum.toLocaleString('en-US');
+
+          offset += artRows.length * 2;
           var pvRecords = pvRows.map(function (tr, i) {
             var v = vals[offset + i] || 0;
             var cell = tr.querySelector('[data-count-cell]');
             if (cell) cell.textContent = v.toLocaleString('en-US');
-            if (tr.getAttribute('data-pv-key') === 'pv-writing-abcs-of-ai-in-agriculture' && abcsEl) {
-              abcsEl.textContent = v.toLocaleString('en-US');
-            }
-            return { tr: tr, v: v, pinned: tr.getAttribute('data-pinned') === 'true' };
+            return { tr: tr, v: v };
           });
 
           pvRecords
             .sort(function (a, b) {
-              if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
               return b.v - a.v;
             })
             .forEach(function (rec) {
@@ -198,7 +268,7 @@ const clickItems = [
             });
 
           offset += pvRows.length;
-          var clickSum = 0;
+          var clickSum = artClkSum;
           var clkRecords = clkRows.map(function (tr, i) {
             var v = vals[offset + i] || 0;
             clickSum += v;
@@ -224,8 +294,23 @@ const clickItems = [
       }
 
       function exportCsv() {
-        var lines = ['section,label,target_or_scope,count'];
-        if (totalEl) lines.push('"summary","Total Site Visitors","total-v2",' + (totalEl.textContent || '0'));
+        var lines = ['section,label,target_or_scope,count,clicks'];
+        if (totalEl) lines.push('"summary","Total Site Visitors","total-v2",' + (totalEl.textContent || '0') + ',');
+        if (articleViewsEl) lines.push('"summary","Total Article Views","all-writing",' + (articleViewsEl.textContent || '0').replace(/,/g, '') + ',');
+        document.querySelectorAll('#anArticleRows tr').forEach(function (tr) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length < 4) return;
+          lines.push(
+            '"article","' +
+              (tds[0].textContent || '').replace(/"/g, '""') +
+              '","' +
+              (tds[1].textContent || '').replace(/"/g, '""') +
+              '",' +
+              (tds[2].textContent || '0').replace(/,/g, '') +
+              ',' +
+              (tds[3].textContent || '0').replace(/,/g, '')
+          );
+        });
         document.querySelectorAll('#anPageRows tr').forEach(function (tr) {
           var tds = tr.querySelectorAll('td');
           if (tds.length < 3) return;
@@ -235,7 +320,8 @@ const clickItems = [
               '","' +
               (tds[1].textContent || '').replace(/"/g, '""') +
               '",' +
-              (tds[2].textContent || '0').replace(/,/g, '')
+              (tds[2].textContent || '0').replace(/,/g, '') +
+              ','
           );
         });
         document.querySelectorAll('#anClickRows tr').forEach(function (tr) {
@@ -247,7 +333,8 @@ const clickItems = [
               '","' +
               (tds[1].textContent || '').replace(/"/g, '""') +
               '",' +
-              (tds[2].textContent || '0').replace(/,/g, '')
+              (tds[2].textContent || '0').replace(/,/g, '') +
+              ','
           );
         });
         var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -295,7 +382,7 @@ const clickItems = [
   }
   .an-summary-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
   }
   .an-tile {
@@ -348,7 +435,12 @@ const clickItems = [
     text-align: right !important;
     white-space: nowrap;
   }
-  @media (max-width: 780px) {
+  @media (max-width: 960px) {
+    .an-summary-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
     .an-summary-strip {
       grid-template-columns: 1fr;
     }

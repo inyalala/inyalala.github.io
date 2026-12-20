@@ -365,7 +365,7 @@ export const COURSES: CourseData[] = [
     schedule: [
       { session: 'Lectures', frequency: '4 sessions per week', details: 'Monday, Wednesday, Thursday, and Friday (Mon 9:00-9:50 AM, Wed 11:00-11:50 AM, Thu 10:00-10:50 AM, Fri 11:00-11:50 AM)' },
       { session: 'Laboratory', frequency: 'Thursday, 2:00 PM - 4:40 PM EAT', details: '2 hr 40 min weekly lab; four In-Class Assignments run 2:00-2:45 PM' },
-      { session: 'Office Hours', frequency: 'Tuesday, 2:00 PM - 4:00 PM EAT', details: 'Room 105 (F1) or email with Z5007 in subject' }
+      { session: 'Office Hours', frequency: 'Wednesday, 2:00 PM - 4:00 PM EAT', details: 'Room 105 (F1) or email with Z5007 in subject' }
     ],
     prerequisites: [
       'Foundational Python proficiency (functions, recursion basics, loops, OOP classes, and reading Python error traces) plus discrete mathematics.'
