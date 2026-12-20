@@ -394,10 +394,10 @@ def audit_dist(ci_mode: bool = False) -> dict:
             errors.append("[dist] publications/index.html still contains placeholder thesis notice")
 
     writing_posts = [p for p in (SITE_DIST / "writing").glob("*/index.html")]
-    if not ci_mode and len(writing_posts) != 8:
-        errors.append(f"[dist/writing] Expected 8 writing post pages, found {len(writing_posts)}")
-    elif ci_mode and len(writing_posts) < 8:
-        errors.append(f"[dist/writing] Expected >= 8 writing post pages, found {len(writing_posts)}")
+    if not ci_mode and len(writing_posts) != 9:
+        errors.append(f"[dist/writing] Expected 9 writing post pages, found {len(writing_posts)}")
+    elif ci_mode and len(writing_posts) < 9:
+        errors.append(f"[dist/writing] Expected >= 9 writing post pages, found {len(writing_posts)}")
 
     for path in html_files:
         rel = path.relative_to(SITE_DIST).as_posix()

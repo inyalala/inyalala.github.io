@@ -237,7 +237,20 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
         if (allowed[norm]) pathKey = 'pv-' + norm;
       }
       if (pathKey) {
-        fetch(abacusBase + '/hit/inyalala.github.io/' + pathKey, { cache: 'no-store', keepalive: true }).catch(function () {});
+        fetch(abacusBase + '/hit/inyalala.github.io/' + pathKey, { cache: 'no-store', keepalive: true })
+          .then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+          .then(function (data) {
+            if (!data || typeof data.value !== 'number') return;
+            if (pathKey.indexOf('pv-writing-') === 0) {
+              window.__articlePv = { key: pathKey, value: data.value };
+              try {
+                window.dispatchEvent(new CustomEvent('article-pv-loaded', { detail: { key: pathKey, value: data.value } }));
+              } catch (e) {}
+            }
+          })
+          .catch(function () {});
       }
 
       document.addEventListener('click', function (ev) {

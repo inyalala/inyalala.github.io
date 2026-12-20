@@ -81,11 +81,24 @@ const articleSchema = {
       isAccessibleForFree: true,
       datePublished: post.date,
       dateModified: post.updated || post.date,
+      timeRequired: (() => {
+        const m = String(post.readingTime || '').match(/(\d+)/);
+        return m ? `PT${m[1]}M` : undefined;
+      })(),
       author: { '@id': 'https://inyalala.github.io/#person' },
       publisher: { '@id': 'https://inyalala.github.io/#person' },
       isPartOf: { '@id': `${pageUrl}#webpage` },
       mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-      image: resolvedOgImage
+      image: {
+        '@type': 'ImageObject',
+        url: resolvedOgImage,
+        width: imgDim ? imgDim.width : 1200,
+        height: imgDim ? imgDim.height : 630
+      },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.page-title', '.page-lead']
+      }
     },
     breadcrumbList(
       [
@@ -97,6 +110,14 @@ const articleSchema = {
     )
   ]
 };
+const shareText = `${post.title} by Innocent Nyalala`;
+const encodedUrl = encodeURIComponent(pageUrl);
+const encodedTitle = encodeURIComponent(post.title);
+const encodedShareText = encodeURIComponent(`${shareText} ${pageUrl}`);
+const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+const xShareUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodedUrl}`;
+const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedShareText}`;
+const emailShareUrl = `mailto:?subject=${encodedTitle}&body=${encodeURIComponent(`${post.summary}\n\nRead the full article: ${pageUrl}`)}`;
 const tocHeadings = post.headings || [];
 const hasToc = tocHeadings.length >= 2;
 const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
@@ -114,6 +135,9 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   ogImageWidth={imgDim ? imgDim.width : 1200}
   ogImageHeight={imgDim ? imgDim.height : 630}
   publishedTime={post.date}
+  modifiedTime={post.updated || post.date}
+  section={post.category}
+  readingTime={post.readingTime}
   tags={post.tags}
   keywords={articleKeywords}
 >
@@ -138,7 +162,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
       <article class="essay-article">
         <header class="page-masthead">
           <span class="mono-eyebrow">
-            {post.category} &middot; {post.date} &middot; {post.readingTime}
+            {post.category} &middot; {post.date} &middot; {post.readingTime} &middot; <span id="articleViewsTop" class="article-views-top tabular-nums">--</span> views
           </span>
           <h1 class="page-title">{post.title}</h1>
           <p class="page-lead">{post.summary}</p>
@@ -430,6 +454,92 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
           </section>
         )}
 
+        <section
+          class="article-engage"
+          id="articleEngage"
+          aria-label="Article engagement and sharing"
+          data-slug={post.slug}
+          data-url={pageUrl}
+          data-title={post.title}
+        >
+          <div class="engage-stats-row">
+            <div class="engage-metrics">
+              <span class="engage-stat">
+                <strong id="articleViewsCount" class="tabular-nums">--</strong> <span id="articleViewsLabel">views</span>
+              </span>
+              <span class="engage-stat">
+                <strong id="articleSharesCount" class="tabular-nums">--</strong> <span id="articleSharesLabel">shares</span>
+              </span>
+            </div>
+            <button
+              type="button"
+              id="articleLikeBtn"
+              class="engage-like-btn"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">&#9829;</span>
+              <span>Helpful</span>
+              <span id="articleLikeCount" class="engage-like-count tabular-nums">--</span>
+            </button>
+          </div>
+          <div class="engage-share-row">
+            <span class="mono-eyebrow engage-share-label">Share &amp; Repost</span>
+            <div class="engage-share-actions">
+              <a
+                href={linkedinShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="engage-share-btn"
+                data-share-platform="linkedin"
+              >
+                LinkedIn &#8599;
+              </a>
+              <a
+                href={xShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="engage-share-btn"
+                data-share-platform="x"
+              >
+                X &#8599;
+              </a>
+              <a
+                href={whatsappShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="engage-share-btn"
+                data-share-platform="whatsapp"
+              >
+                WhatsApp &#8599;
+              </a>
+              <a
+                href={emailShareUrl}
+                class="engage-share-btn"
+                data-share-platform="email"
+              >
+                Email
+              </a>
+              <button
+                type="button"
+                id="copyArticleLinkBtn"
+                class="engage-share-btn"
+                data-share-platform="copy"
+              >
+                Copy Link
+              </button>
+              <button
+                type="button"
+                id="nativeShareBtn"
+                class="engage-share-btn"
+                data-share-platform="native"
+                hidden
+              >
+                Share
+              </button>
+            </div>
+          </div>
+        </section>
+
         {relatedPosts.length > 0 && (
           <section class="related-writing" aria-label="Related writing and guides">
             <span class="mono-eyebrow">Continue Reading</span>
@@ -492,6 +602,158 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
           });
         }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
         headings.forEach(function (h) { io.observe(h); });
+      }
+    })();
+
+    (function () {
+      var root = document.getElementById('articleEngage');
+      if (!root) return;
+      var slug = root.getAttribute('data-slug') || '';
+      var shareUrl = root.getAttribute('data-url') || window.location.href;
+      var shareTitle = root.getAttribute('data-title') || document.title;
+      if (!slug) return;
+
+      var normSlug = slug.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      var pvKey = 'pv-writing-' + normSlug;
+      var likeKey = 'like-writing-' + normSlug;
+      var shareKey = 'clk-share-writing-' + normSlug;
+      var abacusBase = 'https://abacus.jasoncameron.dev';
+
+      var viewsTop = document.getElementById('articleViewsTop');
+      var viewsCount = document.getElementById('articleViewsCount');
+      var viewsLabel = document.getElementById('articleViewsLabel');
+      var likeBtn = document.getElementById('articleLikeBtn');
+      var likeCount = document.getElementById('articleLikeCount');
+      var sharesCount = document.getElementById('articleSharesCount');
+      var sharesLabel = document.getElementById('articleSharesLabel');
+      var copyBtn = document.getElementById('copyArticleLinkBtn');
+      var nativeBtn = document.getElementById('nativeShareBtn');
+
+      var currentShares = 0;
+      var currentLikes = 0;
+
+      function setViews(val) {
+        if (typeof val !== 'number') return;
+        var txt = val.toLocaleString('en-US');
+        if (viewsTop) viewsTop.textContent = txt;
+        if (viewsCount) viewsCount.textContent = txt;
+        if (viewsLabel) viewsLabel.textContent = val === 1 ? 'view' : 'views';
+      }
+
+      function setLikes(val) {
+        if (typeof val !== 'number') return;
+        currentLikes = val;
+        if (likeCount) likeCount.textContent = val.toLocaleString('en-US');
+      }
+
+      function setShares(val) {
+        if (typeof val !== 'number') return;
+        currentShares = val;
+        if (sharesCount) sharesCount.textContent = val.toLocaleString('en-US');
+        if (sharesLabel) sharesLabel.textContent = val === 1 ? 'share' : 'shares';
+      }
+
+      function getCount(key, cb) {
+        fetch(abacusBase + '/get/inyalala.github.io/' + key, { cache: 'no-store' })
+          .then(function (r) {
+            if (r.status === 404) return { value: 0 };
+            return r.ok ? r.json() : null;
+          })
+          .then(function (d) { if (d && typeof d.value === 'number') cb(d.value); })
+          .catch(function () {});
+      }
+
+      function hitCount(key, cb) {
+        fetch(abacusBase + '/hit/inyalala.github.io/' + key, { cache: 'no-store', keepalive: true })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (cb && d && typeof d.value === 'number') cb(d.value); })
+          .catch(function () {});
+      }
+
+      if (window.__articlePv && window.__articlePv.key === pvKey) {
+        setViews(window.__articlePv.value);
+      } else {
+        window.addEventListener('article-pv-loaded', function (ev) {
+          if (ev && ev.detail && ev.detail.key === pvKey) {
+            setViews(ev.detail.value);
+          }
+        });
+        setTimeout(function () {
+          if (viewsCount && viewsCount.textContent === '--') {
+            getCount(pvKey, setViews);
+          }
+        }, 1500);
+      }
+
+      getCount(likeKey, setLikes);
+      getCount(shareKey, setShares);
+
+      var likedStoreKey = 'liked-writing-' + normSlug;
+      var alreadyLiked = false;
+      try {
+        alreadyLiked = localStorage.getItem(likedStoreKey) === '1';
+      } catch (e) {}
+      if (alreadyLiked && likeBtn) {
+        likeBtn.setAttribute('aria-pressed', 'true');
+        likeBtn.classList.add('is-liked');
+      }
+
+      if (likeBtn) {
+        likeBtn.addEventListener('click', function () {
+          if (alreadyLiked) return;
+          alreadyLiked = true;
+          likeBtn.setAttribute('aria-pressed', 'true');
+          likeBtn.classList.add('is-liked');
+          try {
+            localStorage.setItem(likedStoreKey, '1');
+          } catch (e) {}
+          setLikes(currentLikes + 1);
+          hitCount(likeKey, setLikes);
+        });
+      }
+
+      function recordShare(platform) {
+        setShares(currentShares + 1);
+        hitCount(shareKey, setShares);
+        if (platform && platform !== 'native') {
+          hitCount('clk-share-' + platform);
+        }
+      }
+
+      root.querySelectorAll('[data-share-platform]').forEach(function (el) {
+        var plat = el.getAttribute('data-share-platform') || '';
+        if (plat === 'copy' || plat === 'native') return;
+        el.addEventListener('click', function () {
+          recordShare(plat);
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var finish = function () {
+            copyBtn.textContent = 'Link Copied';
+            copyBtn.classList.add('is-copied');
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Link';
+              copyBtn.classList.remove('is-copied');
+            }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(finish).catch(finish);
+          } else {
+            finish();
+          }
+          recordShare('copy');
+        });
+      }
+
+      if (nativeBtn && typeof navigator.share === 'function') {
+        nativeBtn.hidden = false;
+        nativeBtn.addEventListener('click', function () {
+          navigator.share({ title: shareTitle, url: shareUrl })
+            .then(function () { recordShare('native'); })
+            .catch(function () {});
+        });
       }
     })();
   </script>
@@ -1024,6 +1286,125 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
     transform: scaleX(0);
     z-index: 2500;
     pointer-events: none;
+  }
+
+  .article-views-top {
+    display: inline-block;
+    min-width: 1.6ch;
+    text-align: right;
+  }
+
+  .article-engage {
+    margin-top: 2.35rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--accent-forest);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .engage-stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .engage-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .engage-stat strong {
+    display: inline-block;
+    min-width: 1.6ch;
+    text-align: right;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .engage-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .engage-like-btn:hover {
+    border-color: var(--accent-forest);
+    color: var(--accent-forest);
+  }
+  .engage-like-btn.is-liked {
+    background: var(--accent-forest);
+    border-color: var(--accent-forest);
+    color: #f8f5ee;
+  }
+  :global([data-theme='dark']) .engage-like-btn.is-liked {
+    color: #151412;
+  }
+  .engage-like-count {
+    display: inline-block;
+    min-width: 1.5ch;
+    text-align: right;
+    font-weight: 600;
+  }
+  .engage-share-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .engage-share-label {
+    margin-bottom: 0;
+  }
+  .engage-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .engage-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .engage-share-btn:hover {
+    border-color: var(--accent-forest);
+    color: var(--accent-forest);
+  }
+  .engage-share-btn.is-copied {
+    background: var(--accent-forest);
+    border-color: var(--accent-forest);
+    color: #f8f5ee;
+  }
+  :global([data-theme='dark']) .engage-share-btn.is-copied {
+    color: #151412;
   }
 
   .related-writing {

@@ -16,6 +16,9 @@ export interface Props {
   ogImageHeight?: number;
   ogType?: 'website' | 'profile' | 'article';
   publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  readingTime?: string;
   tags?: string[];
   lang?: string;
   alternates?: HrefAlternate[];
@@ -34,6 +37,9 @@ const {
   ogImageHeight,
   ogType = 'website',
   publishedTime,
+  modifiedTime,
+  section,
+  readingTime,
   tags = [],
   lang = 'en',
   alternates,
@@ -148,6 +154,8 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     {ogType === 'article' && (
       <>
         {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+        {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+        {section && <meta property="article:section" content={section} />}
         <meta property="article:author" content="https://inyalala.github.io/about/" />
         {tags.map((tag) => (
           <meta property="article:tag" content={tag} />
@@ -161,6 +169,18 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && (
+      <>
+        <meta name="twitter:label1" content="Written by" />
+        <meta name="twitter:data1" content="Innocent Nyalala" />
+        {readingTime && (
+          <>
+            <meta name="twitter:label2" content="Reading time" />
+            <meta name="twitter:data2" content={readingTime} />
+          </>
+        )}
+      </>
+    )}
 
     <!-- Preload Self-Hosted Monograph Typography (Zero FOUT Flash) -->
     <link rel="preload" href="/fonts/cormorant-garamond-600-normal.woff2" as="font" type="font/woff2" crossorigin />

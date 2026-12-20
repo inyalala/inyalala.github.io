@@ -11,6 +11,8 @@ const articleItems = [
   slug: p.slug,
   pvKey: `pv-writing-${p.slug}`,
   clkKey: p.slug === 'abcs-of-ai-in-agriculture' ? 'clk-abcs-open' : `clk-writing-${p.slug}`,
+  likeKey: `like-writing-${p.slug}`,
+  shareKey: `clk-share-writing-${p.slug}`,
   label: p.slug === 'abcs-of-ai-in-agriculture' ? 'The ABCs of AI in Agriculture (Pinned Primer)' : p.shortTitle || p.title,
   path: `/writing/${p.slug}/`,
   pinned: p.slug === 'abcs-of-ai-in-agriculture'
@@ -43,7 +45,12 @@ const clickItems = [
   { key: 'clk-teaching', label: 'Teaching Portal CDN Clicks', detail: 'Links opening iitmz-teaching-site materials' },
   { key: 'clk-saail', label: 'SAAIL Lab Portal Clicks', detail: 'Links opening saaillab.github.io' },
   { key: 'clk-scholar', label: 'Google Scholar Profile Clicks', detail: 'Clicks on Google Scholar profile links' },
-  { key: 'clk-cv', label: 'Curriculum Vitae (PDF) Clicks', detail: 'Clicks on full CV PDF download links' }
+  { key: 'clk-cv', label: 'Curriculum Vitae (PDF) Clicks', detail: 'Clicks on full CV PDF download links' },
+  { key: 'clk-share-linkedin', label: 'Article Shares: LinkedIn', detail: 'Clicks on LinkedIn share buttons across articles' },
+  { key: 'clk-share-x', label: 'Article Shares: X', detail: 'Clicks on X share buttons across articles' },
+  { key: 'clk-share-whatsapp', label: 'Article Shares: WhatsApp', detail: 'Clicks on WhatsApp share buttons across articles' },
+  { key: 'clk-share-copy', label: 'Article Shares: Copy Link', detail: 'Clicks on Copy Link buttons across articles' },
+  { key: 'clk-share-email', label: 'Article Shares: Email', detail: 'Clicks on Email share buttons across articles' }
 ];
 ---
 
@@ -93,7 +100,7 @@ const clickItems = [
 
       <section class="rule-section">
         <span class="mono-eyebrow">I &middot; Articles Performance (ABCs Pinned First)</span>
-        <h2 class="section-h" style="margin-bottom: 1rem;">Articles Performance (Views &amp; Link Clicks)</h2>
+        <h2 class="section-h" style="margin-bottom: 1rem;">Articles Performance (Views, Clicks, Likes &amp; Shares)</h2>
         <div class="an-table-wrap">
           <table class="an-table">
             <thead>
@@ -102,15 +109,19 @@ const clickItems = [
                 <th>Route</th>
                 <th class="num-col">Views</th>
                 <th class="num-col">Link Clicks</th>
+                <th class="num-col">Likes</th>
+                <th class="num-col">Shares</th>
               </tr>
             </thead>
             <tbody id="anArticleRows">
               {articleItems.map((item) => (
-                <tr data-pv-key={item.pvKey} data-clk-key={item.clkKey} data-pinned={item.pinned ? 'true' : 'false'}>
+                <tr data-pv-key={item.pvKey} data-clk-key={item.clkKey} data-like-key={item.likeKey} data-share-key={item.shareKey} data-pinned={item.pinned ? 'true' : 'false'}>
                   <td>{item.label}</td>
                   <td><code>{item.path}</code></td>
                   <td class="num-col tabular-nums" data-pv-cell>...</td>
                   <td class="num-col tabular-nums" data-clk-cell>...</td>
+                  <td class="num-col tabular-nums" data-like-cell>...</td>
+                  <td class="num-col tabular-nums" data-share-cell>...</td>
                 </tr>
               ))}
             </tbody>
@@ -209,6 +220,8 @@ const clickItems = [
         artRows.forEach(function (tr) {
           tasks.push(fetchCounter(tr.getAttribute('data-pv-key') || ''));
           tasks.push(fetchCounter(tr.getAttribute('data-clk-key') || ''));
+          tasks.push(fetchCounter(tr.getAttribute('data-like-key') || ''));
+          tasks.push(fetchCounter(tr.getAttribute('data-share-key') || ''));
         });
         pvRows.forEach(function (tr) {
           tasks.push(fetchCounter(tr.getAttribute('data-pv-key') || ''));
@@ -225,13 +238,19 @@ const clickItems = [
           var artViewSum = 0;
           var artClkSum = 0;
           var artRecords = artRows.map(function (tr, i) {
-            var pv = vals[offset + i * 2] || 0;
-            var clk = vals[offset + i * 2 + 1] || 0;
+            var pv = vals[offset + i * 4] || 0;
+            var clk = vals[offset + i * 4 + 1] || 0;
+            var likes = vals[offset + i * 4 + 2] || 0;
+            var shares = vals[offset + i * 4 + 3] || 0;
             artViewSum += pv;
             var pvCell = tr.querySelector('[data-pv-cell]');
             var clkCell = tr.querySelector('[data-clk-cell]');
+            var likeCell = tr.querySelector('[data-like-cell]');
+            var shareCell = tr.querySelector('[data-share-cell]');
             if (pvCell) pvCell.textContent = pv.toLocaleString('en-US');
             if (clkCell) clkCell.textContent = clk.toLocaleString('en-US');
+            if (likeCell) likeCell.textContent = likes.toLocaleString('en-US');
+            if (shareCell) shareCell.textContent = shares.toLocaleString('en-US');
             if (tr.getAttribute('data-pv-key') === 'pv-writing-abcs-of-ai-in-agriculture' && abcsEl) {
               abcsEl.textContent = pv.toLocaleString('en-US');
             } else {
@@ -251,7 +270,7 @@ const clickItems = [
 
           if (articleViewsEl) articleViewsEl.textContent = artViewSum.toLocaleString('en-US');
 
-          offset += artRows.length * 2;
+          offset += artRows.length * 4;
           var pvRecords = pvRows.map(function (tr, i) {
             var v = vals[offset + i] || 0;
             var cell = tr.querySelector('[data-count-cell]');
@@ -294,12 +313,12 @@ const clickItems = [
       }
 
       function exportCsv() {
-        var lines = ['section,label,target_or_scope,count,clicks'];
-        if (totalEl) lines.push('"summary","Total Site Visitors","total-v2",' + (totalEl.textContent || '0') + ',');
-        if (articleViewsEl) lines.push('"summary","Total Article Views","all-writing",' + (articleViewsEl.textContent || '0').replace(/,/g, '') + ',');
+        var lines = ['section,label,target_or_scope,count,clicks,likes,shares'];
+        if (totalEl) lines.push('"summary","Total Site Visitors","total-v2",' + (totalEl.textContent || '0') + ',,,');
+        if (articleViewsEl) lines.push('"summary","Total Article Views","all-writing",' + (articleViewsEl.textContent || '0').replace(/,/g, '') + ',,,');
         document.querySelectorAll('#anArticleRows tr').forEach(function (tr) {
           var tds = tr.querySelectorAll('td');
-          if (tds.length < 4) return;
+          if (tds.length < 6) return;
           lines.push(
             '"article","' +
               (tds[0].textContent || '').replace(/"/g, '""') +
@@ -308,7 +327,11 @@ const clickItems = [
               '",' +
               (tds[2].textContent || '0').replace(/,/g, '') +
               ',' +
-              (tds[3].textContent || '0').replace(/,/g, '')
+              (tds[3].textContent || '0').replace(/,/g, '') +
+              ',' +
+              (tds[4].textContent || '0').replace(/,/g, '') +
+              ',' +
+              (tds[5].textContent || '0').replace(/,/g, '')
           );
         });
         document.querySelectorAll('#anPageRows tr').forEach(function (tr) {
@@ -321,7 +344,7 @@ const clickItems = [
               (tds[1].textContent || '').replace(/"/g, '""') +
               '",' +
               (tds[2].textContent || '0').replace(/,/g, '') +
-              ','
+              ',,,'
           );
         });
         document.querySelectorAll('#anClickRows tr').forEach(function (tr) {
@@ -334,7 +357,7 @@ const clickItems = [
               (tds[1].textContent || '').replace(/"/g, '""') +
               '",' +
               (tds[2].textContent || '0').replace(/,/g, '') +
-              ','
+              ',,,'
           );
         });
         var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
