@@ -72,7 +72,18 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://www.google.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <meta name="google-site-verification" content="79eI-0LpoZO40_fi3NrESGSWSn00G909GMgS_4GV6YM" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BM25HEGWNW"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BM25HEGWNW', {
+        anonymize_ip: true,
+        send_page_view: window.location.hostname === 'inyalala.github.io' && window.location.pathname.indexOf('/analytics') !== 0
+      });
+    </script>
     <title>{title}</title>
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

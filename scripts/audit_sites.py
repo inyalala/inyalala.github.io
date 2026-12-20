@@ -361,7 +361,10 @@ def audit_dist(ci_mode: bool = False) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     metrics = check_data_invariants(errors, ci_mode=ci_mode)
-    html_files = sorted(SITE_DIST.rglob("*.html"))
+    html_files = [
+        p for p in sorted(SITE_DIST.rglob("*.html"))
+        if not re.fullmatch(r"google[0-9a-f]{16}\.html", p.relative_to(SITE_DIST).as_posix())
+    ]
     titles: dict[str, str] = {}
     descs: dict[str, str] = {}
     canonicals: dict[str, str] = {}
