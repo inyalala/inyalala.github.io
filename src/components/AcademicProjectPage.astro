@@ -5,7 +5,7 @@ import SiteFooter from './SiteFooter.astro';
 import type { PriorPaper } from '../data/prior-papers';
 import { PRIOR_COMPANIONS, PHD_CHAPTER_SLUGS, getImageDims } from '../data/prior-papers';
 import { fitAtWord } from '../data/text-utils';
-import { breadcrumbList, personEntity, webPageEntity, websiteEntity } from '../data/schema';
+import { breadcrumbList, personEntity, webPageEntity, websiteEntity, safeJsonLd } from '../data/schema';
 
 export interface Props {
   pub: PriorPaper;
@@ -214,7 +214,7 @@ const jsonLdGraph = {
 >
   <Fragment slot="head">
     <Fragment set:html={headScholarHtml} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+    <script type="application/ld+json" set:html={safeJsonLd(jsonLdGraph)} />
   </Fragment>
 
   <MonographRail currentPage="publications" />
@@ -296,7 +296,7 @@ const jsonLdGraph = {
             return (
               <span class="author-token">
                 {author.url ? (
-                  <a href={author.url} target="_blank" rel="noopener" class="author-link">{author.name}</a>
+                  <a href={author.url} target="_blank" rel="noopener noreferrer" class="author-link">{author.name}</a>
                 ) : (
                   <span class="author-name">{author.name}</span>
                 )}
@@ -333,12 +333,12 @@ const jsonLdGraph = {
             </a>
           )}
           {doiUrl && (
-            <a href={doiUrl} target="_blank" rel="noopener" class="btn-mono">
+            <a href={doiUrl} target="_blank" rel="noopener noreferrer" class="btn-mono">
               DOI &#8599;
             </a>
           )}
           {pub.pdfUrl && (
-            <a href={pub.pdfUrl} target="_blank" rel="noopener" class="btn-mono-outline">
+            <a href={pub.pdfUrl} target="_blank" rel="noopener noreferrer" class="btn-mono-outline">
               Publisher PDF &#8599;
             </a>
           )}

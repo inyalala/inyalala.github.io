@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { PROFILE } from '../../data/profile';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const collabSchema = {
   '@context': 'https://schema.org',
@@ -41,7 +41,7 @@ const collabSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(collabSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(collabSchema)} />
   </Fragment>
 
   <MonographRail currentPage="collaborate" />
@@ -86,7 +86,7 @@ const collabSchema = {
               <h2>MTech, PhD &amp; Postdoc Mentorship</h2>
               <p>
                 Structured research supervision in computer vision, responsible ML evaluation, Swahili NLP, and healthcare AI. Detailed onboarding openings and lab application steps live on the{' '}
-                <a href="https://saaillab.github.io/hiring/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://saaillab.github.io/hiring/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   SAAIL Lab Hiring portal &#8599;
                 </a>
                 .

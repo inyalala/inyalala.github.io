@@ -5,7 +5,7 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { THESES, type ThesisMonograph } from '../../../data/theses';
 import { PUBLICATIONS } from '../../../data/publications';
 import { fitAtWord } from '../../../data/text-utils';
-import { breadcrumbList, personEntity, webPageEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, webPageEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 export function getStaticPaths() {
   return THESES.map((thesis) => ({
@@ -66,7 +66,7 @@ const thesisSchema = {
 
 <BaseLayout title={shortTitle} description={metaDesc} canonical={pageUrl}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(thesisSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(thesisSchema)} />
   </Fragment>
 
   <MonographRail currentPage="publications" />
@@ -221,7 +221,7 @@ const thesisSchema = {
                     </a>
                   )}
                   {ch.doi && (
-                    <a href={`https://doi.org/${ch.doi}`} target="_blank" rel="noopener" class="text-action">
+                    <a href={`https://doi.org/${ch.doi}`} target="_blank" rel="noopener noreferrer" class="text-action">
                       Read DOI {ch.doi} &#8599;
                     </a>
                   )}

@@ -6,7 +6,7 @@ import { PROFILE } from '../../../data/profile';
 import { PUBLICATIONS } from '../../../data/publications';
 import metrics from '../../../data/scholar-metrics.json';
 import { getImageDim } from '../../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/media-kit/';
 const iitmzDim = getImageDim('/images/brand/iitmz-logo.webp', 857, 291);
@@ -68,7 +68,7 @@ const swMediaSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swMediaSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swMediaSchema)} />
   </Fragment>
 
   <MonographRail currentPage="media-kit" lang="sw" />

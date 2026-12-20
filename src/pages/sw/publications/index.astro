@@ -5,7 +5,7 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { PUBLICATIONS } from '../../../data/publications';
 import { THESES } from '../../../data/theses';
 import metrics from '../../../data/scholar-metrics.json';
-import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/publications/';
 
@@ -86,7 +86,7 @@ const swPubSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swPubSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swPubSchema)} />
   </Fragment>
 
   <MonographRail currentPage="publications" lang="sw" />
@@ -100,9 +100,9 @@ const swPubSchema = {
           Fahirisi kamili inayojumuisha makala {saailCount} za Maabara ya SAAIL zilizochapishwa au kukubaliwa pamoja na tafiti {priorCount} za awali (2015-2024) zinazohifadhiwa hapa.
         </p>
         <div class="pub-ext-links">
-          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener" class="text-action">Google Scholar &#8599;</a>
-          <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener" class="text-action">ORCID &#8599;</a>
-          <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener" class="text-action">OpenAlex &#8599;</a>
+          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-action">Google Scholar &#8599;</a>
+          <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener noreferrer" class="text-action">ORCID &#8599;</a>
+          <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener noreferrer" class="text-action">OpenAlex &#8599;</a>
           <a href="#theses" class="text-action">Tasnifu za Uzamivu na Uzamili ({THESES.length}) &darr;</a>
         </div>
       </header>
@@ -181,7 +181,7 @@ const swPubSchema = {
                 <div class="pub-body">
                   <h2 class="pub-title">
                     {pub.isSaailLab ? (
-                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener">{pub.title}</a>
+                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener noreferrer">{pub.title}</a>
                     ) : (
                       <a href={`/papers/${pub.slug}/`}>{pub.title}</a>
                     )}
@@ -202,15 +202,15 @@ const swPubSchema = {
                   <p class="pub-tldr">{pub.tldr}</p>
                   <div class="pub-actions">
                     {pub.isSaailLab ? (
-                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener" class="row-ext">Ukurasa wa SAAIL &#8599;</a>
+                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">Ukurasa wa SAAIL &#8599;</a>
                     ) : (
                       <a href={`/papers/${pub.slug}/`} class="row-ext">Maelezo ya Mradi &rarr;</a>
                     )}
                     {pub.doi && (
-                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="row-ext">DOI &#8599;</a>
+                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="row-ext">DOI &#8599;</a>
                     )}
                     {!pub.doi && pub.paperUrl && (
-                      <a href={pub.paperUrl} target="_blank" rel="noopener" class="row-ext">Makala / PDF &#8599;</a>
+                      <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">Makala / PDF &#8599;</a>
                     )}
                     {pub.bibtex && (
                       <button type="button" class="bib-btn bib-toggle" aria-expanded="false" aria-controls={bibId}>BibTeX</button>

@@ -5,7 +5,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { PUBLICATIONS } from '../../data/publications';
 import { THESES } from '../../data/theses';
 import metrics from '../../data/scholar-metrics.json';
-import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, websiteEntity } from '../../data/schema';
+import { breadcrumbList, isInnocentNyalala, personEntity, scholarlyArticleNode, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const sortedPubs = [...PUBLICATIONS].sort((a, b) => {
   if (b.year !== a.year) return b.year - a.year;
@@ -189,7 +189,7 @@ const schemaCollection = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(schemaCollection)} />
+    <script type="application/ld+json" set:html={safeJsonLd(schemaCollection)} />
   </Fragment>
 
   <MonographRail currentPage="publications" />
@@ -201,29 +201,29 @@ const schemaCollection = {
         <h1 class="page-title">Publications ({sortedPubs.length})</h1>
         <p class="page-lead">
           Complete publication index spanning {saailCount} published or accepted SAAIL Lab works (project pages on{' '}
-          <a href="https://saaillab.github.io/publications/" target="_blank" rel="noopener" class="inline-link">SAAIL Lab &#8599;</a>) and {priorCount} prior studies (2015–2024) hosted natively in this personal archive.
+          <a href="https://saaillab.github.io/publications/" target="_blank" rel="noopener noreferrer" class="inline-link">SAAIL Lab &#8599;</a>) and {priorCount} prior studies (2015–2024) hosted natively in this personal archive.
         </p>
 
         <div class="pub-ext-links">
-          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener" class="text-action">
+          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-action">
             Google Scholar &#8599;
           </a>
-          <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener" class="text-action">
+          <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener noreferrer" class="text-action">
             ORCID &#8599;
           </a>
-          <a href="https://www.scopus.com/authid/detail.uri?authorId=57190215419" target="_blank" rel="noopener" class="text-action">
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=57190215419" target="_blank" rel="noopener noreferrer" class="text-action">
             Scopus &#8599;
           </a>
-          <a href="https://www.webofscience.com/wos/author/record/X-4277-2018" target="_blank" rel="noopener" class="text-action">
+          <a href="https://www.webofscience.com/wos/author/record/X-4277-2018" target="_blank" rel="noopener noreferrer" class="text-action">
             Web of Science &#8599;
           </a>
-          <a href="https://openreview.net/profile?id=~Innocent_Nyalala1" target="_blank" rel="noopener" class="text-action">
+          <a href="https://openreview.net/profile?id=~Innocent_Nyalala1" target="_blank" rel="noopener noreferrer" class="text-action">
             OpenReview &#8599;
           </a>
-          <a href="https://www.semanticscholar.org/author/3406658" target="_blank" rel="noopener" class="text-action">
+          <a href="https://www.semanticscholar.org/author/3406658" target="_blank" rel="noopener noreferrer" class="text-action">
             Semantic Scholar &#8599;
           </a>
-          <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener" class="text-action">
+          <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener noreferrer" class="text-action">
             OpenAlex &#8599;
           </a>
           <a href="#theses" class="text-action">
@@ -459,11 +459,11 @@ const schemaCollection = {
                 <div class="pub-body">
                   <h2 class="pub-title">
                     {pub.doi ? (
-                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">
+                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">
                         {pub.title}
                       </a>
                     ) : pub.isSaailLab ? (
-                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener">
+                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener noreferrer">
                         {pub.title}
                       </a>
                     ) : (
@@ -506,7 +506,7 @@ const schemaCollection = {
 
                   <div class="pub-actions">
                     {pub.isSaailLab ? (
-                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener" class="row-ext">
+                      <a href={pub.saailPaperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">
                         SAAIL Companion &#8599;
                       </a>
                     ) : (
@@ -515,22 +515,22 @@ const schemaCollection = {
                       </a>
                     )}
                     {pub.doi && (
-                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="row-ext">
+                      <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="row-ext">
                         DOI &#8599;
                       </a>
                     )}
                     {!pub.doi && pub.paperUrl && (
-                      <a href={pub.paperUrl} target="_blank" rel="noopener" class="row-ext">
+                      <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">
                         Paper / PDF &#8599;
                       </a>
                     )}
                     {pub.codeUrl && (
-                      <a href={pub.codeUrl} target="_blank" rel="noopener" class="row-ext">
+                      <a href={pub.codeUrl} target="_blank" rel="noopener noreferrer" class="row-ext">
                         Code &#8599;
                       </a>
                     )}
                     {pub.datasetUrl && (
-                      <a href={pub.datasetUrl} target="_blank" rel="noopener" class="row-ext">
+                      <a href={pub.datasetUrl} target="_blank" rel="noopener noreferrer" class="row-ext">
                         Dataset &#8599;
                       </a>
                     )}

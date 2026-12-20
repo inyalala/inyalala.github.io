@@ -4,7 +4,7 @@ import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import newsData from '../../../data/news.json';
 import { getImageDim, getThumbSrc } from '../../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 interface GalleryItem {
   src: string;
@@ -329,7 +329,7 @@ const swNewsSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swNewsSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swNewsSchema)} />
   </Fragment>
 
   <MonographRail currentPage="news" lang="sw" />
@@ -415,7 +415,7 @@ const swNewsSchema = {
                   <>
                     <span>&middot;</span>
                     {item.sourceUrl ? (
-                      <a href={item.sourceUrl} target="_blank" rel="noopener" class="entry-src">
+                      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" class="entry-src">
                         {item.source} &#8599;
                       </a>
                     ) : (
@@ -481,7 +481,7 @@ const swNewsSchema = {
               {item.link && (
                 <p class="entry-foot">
                   {item.link.startsWith('http') ? (
-                    <a href={item.link} target="_blank" rel="noopener" class="text-action">
+                    <a href={item.link} target="_blank" rel="noopener noreferrer" class="text-action">
                       {item.linkLabel} &#8599;
                     </a>
                   ) : (

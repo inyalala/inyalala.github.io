@@ -44,10 +44,16 @@ def normalize_image_path(raw):
     val = (raw or "").strip().replace("\\", "/")
     if not val:
         return None
+    if val.startswith("//"):
+        print("::warning::Rejected protocol-relative image URL: %r" % val)
+        return None
     if ".." in val.split("/"):
         print("::warning::Rejected unsafe image path containing '..': %r" % val)
         return None
-    if val.startswith(("http://", "https://")):
+    if val.startswith("http://"):
+        print("::warning::Rejected plaintext http:// image URL: %r" % val)
+        return None
+    if val.startswith("https://"):
         return val
     if val.startswith("/"):
         resolved = val
@@ -65,9 +71,9 @@ def validate_link(raw):
     val = (raw or "").strip()
     if not val:
         return None
-    if val.startswith(("https://", "http://", "/")):
+    if val.startswith("https://") or (val.startswith("/") and not val.startswith("//")):
         return val
-    print("::warning::Ignoring invalid link scheme: %r" % val)
+    print("::warning::Ignoring unsafe or non-HTTPS link scheme: %r" % val)
     return None
 
 

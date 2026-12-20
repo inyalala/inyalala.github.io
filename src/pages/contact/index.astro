@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { PROFILE } from '../../data/profile';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const contactSchema = {
   '@context': 'https://schema.org',
@@ -41,7 +41,7 @@ const contactSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(contactSchema)} />
   </Fragment>
 
   <MonographRail currentPage="contact" />
@@ -75,17 +75,17 @@ const contactSchema = {
               <div class="form-row">
                 <div class="form-group">
                   <label for="firstName">First Name *</label>
-                  <input id="firstName" name="firstName" type="text" required autocomplete="given-name" placeholder="First name" />
+                  <input id="firstName" name="firstName" type="text" required maxlength="80" autocomplete="given-name" placeholder="First name" />
                 </div>
                 <div class="form-group">
                   <label for="lastName">Last Name *</label>
-                  <input id="lastName" name="lastName" type="text" required autocomplete="family-name" placeholder="Last name" />
+                  <input id="lastName" name="lastName" type="text" required maxlength="80" autocomplete="family-name" placeholder="Last name" />
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="email">Email Address *</label>
-                <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@institution.edu" />
+                <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@institution.edu" />
               </div>
 
               <div class="form-group">
@@ -103,7 +103,7 @@ const contactSchema = {
 
               <div class="form-group">
                 <label for="message">Message *</label>
-                <textarea id="message" name="message" rows="5" required placeholder="Outline your research goal, course question, or proposed meeting timing..."></textarea>
+                <textarea id="message" name="message" rows="5" required maxlength="4000" placeholder="Outline your research goal, course question, or proposed meeting timing..."></textarea>
               </div>
 
               <div class="form-actions">
@@ -112,8 +112,7 @@ const contactSchema = {
                 <a
                   id="gmailFallback"
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}`}
-                  target="_blank"
-                  rel="noopener"
+                  target="_blank" rel="noopener noreferrer"
                   class="text-action"
                 >
                   Open in Gmail &#8599;
@@ -135,7 +134,7 @@ const contactSchema = {
                 </div>
                 <div>
                   <dt>Research Group</dt>
-                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener" class="inline-link">SAAIL Lab ({PROFILE.labEmail}) &#8599;</a></dd>
+                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">SAAIL Lab ({PROFILE.labEmail}) &#8599;</a></dd>
                 </div>
                 <div>
                   <dt>Campus Office</dt>
@@ -180,7 +179,8 @@ const contactSchema = {
             height="320"
             style="border:0; display:block;"
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           ></iframe>
         </div>
       </section>
@@ -269,6 +269,12 @@ const contactSchema = {
           banner.hidden = true;
 
           var fd = new FormData(form);
+          if (String(fd.get('_honey') || '').trim()) {
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message \u2192';
+            return;
+          }
           fd.append('_replyto', fd.get('email') || '');
 
           fetch(form.action, {
@@ -291,16 +297,20 @@ const contactSchema = {
             .catch(function () {
               var p = buildPayload();
               banner.className = 'form-banner is-warn';
-              banner.innerHTML =
-                'Direct relay unavailable right now. Please send via <a href="mailto:' +
+              banner.textContent = '';
+              var fallbackLink = document.createElement('a');
+              fallbackLink.href =
+                'mailto:' +
                 TARGET_EMAIL +
                 '?subject=' +
                 encodeURIComponent(p.subject) +
                 '&body=' +
-                encodeURIComponent(p.body) +
-                '" class="inline-link">your email app</a> or write directly to ' +
-                TARGET_EMAIL +
-                '.';
+                encodeURIComponent(p.body);
+              fallbackLink.className = 'inline-link';
+              fallbackLink.textContent = 'your email app';
+              banner.appendChild(document.createTextNode('Direct relay unavailable right now. Please send via '));
+              banner.appendChild(fallbackLink);
+              banner.appendChild(document.createTextNode(' or write directly to ' + TARGET_EMAIL + '.'));
               banner.hidden = false;
               banner.focus();
             })

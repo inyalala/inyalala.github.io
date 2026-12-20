@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /analytics/
 
 User-agent: Googlebot
 Allow: /

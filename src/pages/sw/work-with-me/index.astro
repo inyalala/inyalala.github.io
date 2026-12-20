@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { PROFILE } from '../../../data/profile';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/work-with-me/';
 
@@ -48,7 +48,7 @@ const swCollabSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swCollabSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swCollabSchema)} />
   </Fragment>
 
   <MonographRail currentPage="collaborate" lang="sw" />
@@ -93,7 +93,7 @@ const swCollabSchema = {
               <h2>Usimamizi wa MTech, PhD na Postdoc</h2>
               <p>
                 Usimamizi wa utafiti katika maono ya kompyuta, tathmini ya haki katika mashine, usindikaji wa lugha ya Kiswahili, na afya. Maelezo ya nafasi za kujiunga na timu yanapatikana kwenye{' '}
-                <a href="https://saaillab.github.io/hiring/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://saaillab.github.io/hiring/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   ukurasa wa nafasi za Maabara ya SAAIL (EN) &#8599;
                 </a>
                 .

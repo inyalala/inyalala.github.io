@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { PROFILE } from '../../../data/profile';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/contact/';
 
@@ -48,7 +48,7 @@ const swContactSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swContactSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swContactSchema)} />
   </Fragment>
 
   <MonographRail currentPage="contact" lang="sw" />
@@ -82,17 +82,17 @@ const swContactSchema = {
               <div class="form-row">
                 <div class="form-group">
                   <label for="swFirstName">Jina la Kwanza *</label>
-                  <input id="swFirstName" name="firstName" type="text" required autocomplete="given-name" placeholder="Jina la kwanza" />
+                  <input id="swFirstName" name="firstName" type="text" required maxlength="80" autocomplete="given-name" placeholder="Jina la kwanza" />
                 </div>
                 <div class="form-group">
                   <label for="swLastName">Jina la Mwisho *</label>
-                  <input id="swLastName" name="lastName" type="text" required autocomplete="family-name" placeholder="Jina la mwisho" />
+                  <input id="swLastName" name="lastName" type="text" required maxlength="80" autocomplete="family-name" placeholder="Jina la mwisho" />
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="swEmail">Anwani ya Barua Pepe *</label>
-                <input id="swEmail" name="email" type="email" required autocomplete="email" placeholder="jina@taasisi.ac.tz" />
+                <input id="swEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="jina@taasisi.ac.tz" />
               </div>
 
               <div class="form-group">
@@ -110,7 +110,7 @@ const swContactSchema = {
 
               <div class="form-group">
                 <label for="swMessage">Ujumbe *</label>
-                <textarea id="swMessage" name="message" rows="5" required placeholder="Eleza kwa ufupi lengo la utafiti, swali la somo, au muda unaopendekeza wa kukutana..."></textarea>
+                <textarea id="swMessage" name="message" rows="5" required maxlength="4000" placeholder="Eleza kwa ufupi lengo la utafiti, swali la somo, au muda unaopendekeza wa kukutana..."></textarea>
               </div>
 
               <div class="form-actions">
@@ -119,8 +119,7 @@ const swContactSchema = {
                 <a
                   id="swGmail"
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}`}
-                  target="_blank"
-                  rel="noopener"
+                  target="_blank" rel="noopener noreferrer"
                   class="text-action"
                 >
                   Fungua Gmail &#8599;
@@ -142,7 +141,7 @@ const swContactSchema = {
                 </div>
                 <div>
                   <dt>Maabara ya Utafiti</dt>
-                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener" class="inline-link">Maabara ya SAAIL ({PROFILE.labEmail}) &#8599;</a></dd>
+                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">Maabara ya SAAIL ({PROFILE.labEmail}) &#8599;</a></dd>
                 </div>
                 <div>
                   <dt>Ofisi ya Kampasi</dt>
@@ -185,7 +184,8 @@ const swContactSchema = {
             height="320"
             style="border:0; display:block;"
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           ></iframe>
         </div>
       </section>
@@ -265,6 +265,12 @@ const swContactSchema = {
           banner.hidden = true;
 
           var fd = new FormData(form);
+          if (String(fd.get('_honey') || '').trim()) {
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Tuma Ujumbe \u2192';
+            return;
+          }
           fd.append('_replyto', fd.get('email') || '');
 
           fetch(form.action, {
@@ -287,16 +293,20 @@ const swContactSchema = {
             .catch(function () {
               var p = buildPayload();
               banner.className = 'form-banner is-warn';
-              banner.innerHTML =
-                'Huduma ya kutuma moja kwa moja haikupatikana sasa. Tafadhali tuma kupitia <a href="mailto:' +
+              banner.textContent = '';
+              var fallbackLink = document.createElement('a');
+              fallbackLink.href =
+                'mailto:' +
                 TARGET_EMAIL +
                 '?subject=' +
                 encodeURIComponent(p.subject) +
                 '&body=' +
-                encodeURIComponent(p.body) +
-                '" class="inline-link">programu yako ya barua pepe</a> au andika kwenda ' +
-                TARGET_EMAIL +
-                '.';
+                encodeURIComponent(p.body);
+              fallbackLink.className = 'inline-link';
+              fallbackLink.textContent = 'programu yako ya barua pepe';
+              banner.appendChild(document.createTextNode('Huduma ya kutuma moja kwa moja haikupatikana sasa. Tafadhali tuma kupitia '));
+              banner.appendChild(fallbackLink);
+              banner.appendChild(document.createTextNode(' au andika kwenda ' + TARGET_EMAIL + '.'));
               banner.hidden = false;
               banner.focus();
             })

@@ -4,7 +4,7 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { WRITING_POSTS } from '../../data/writing';
 import { getImageDim, getThumbSrc } from '../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const categories = ['All', 'Research Note', 'Scholar Guide', 'Essay & Reflection', 'Zanzibar & Campus Guide'];
 
@@ -59,7 +59,7 @@ const writingSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(writingSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(writingSchema)} />
   </Fragment>
 
   <MonographRail currentPage="writing" />

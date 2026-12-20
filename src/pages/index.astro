@@ -9,7 +9,7 @@ import { COURSES } from '../data/courses';
 import { PUBLICATIONS } from '../data/publications';
 import { WRITING_POSTS } from '../data/writing';
 import { getImageDim, getThumbSrc } from '../data/media';
-import { personEntity, websiteEntity } from '../data/schema';
+import { personEntity, websiteEntity, safeJsonLd } from '../data/schema';
 
 const latestNews = [...newsData.items]
   .sort((a, b) => b.date.localeCompare(a.date))
@@ -64,7 +64,7 @@ const schemaGraph = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+    <script type="application/ld+json" set:html={safeJsonLd(schemaGraph)} />
   </Fragment>
 
   <MonographRail currentPage="home" />
@@ -82,7 +82,7 @@ const schemaGraph = {
             <div class="hero-affils">
               <p>
                 {PROFILE.school},{' '}
-                <a href="https://www.iitmz.ac.in/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://www.iitmz.ac.in/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   {PROFILE.institution}
                 </a>
               </p>
@@ -91,13 +91,13 @@ const schemaGraph = {
               </p>
               <p>
                 {PROFILE.secondaryRole},{' '}
-                <a href="https://wsai.iitm.ac.in/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://wsai.iitm.ac.in/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   Wadhwani School of Data Science &amp; AI, IIT Madras
                 </a>
               </p>
               <p>
                 Principal Investigator,{' '}
-                <a href={PROFILE.labUrl} target="_blank" rel="noopener" class="lab-link">
+                <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="lab-link">
                   SAAIL Lab &#8599;
                 </a>
               </p>
@@ -111,7 +111,7 @@ const schemaGraph = {
               <a href="/courses/" class="btn-mono">Courses &amp; Slides &rarr;</a>
               <a href="/publications/" class="btn-mono-outline">Publications ({metrics.totalWorks})</a>
               <a href="/work-with-me/" class="btn-mono-outline">Collaborate</a>
-              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="text-action">
+              <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" class="text-action">
                 Curriculum Vitae (PDF) &#8599;
               </a>
             </div>
@@ -120,7 +120,7 @@ const schemaGraph = {
               {PROFILE.socials.map((s) => {
                 const key = s.label.toLowerCase();
                 return (
-                  <a href={s.url} target="_blank" rel="noopener" class="profile-anchor">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="profile-anchor">
                     <img
                       src={s.icon}
                       alt=""
@@ -166,7 +166,7 @@ const schemaGraph = {
               <div class="hc-row">
                 <dt>Lab</dt>
                 <dd>
-                  <a href={PROFILE.labUrl} target="_blank" rel="noopener">SAAIL Lab &#8599;</a>
+                  <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer">SAAIL Lab &#8599;</a>
                 </dd>
               </div>
             </dl>
@@ -175,7 +175,7 @@ const schemaGraph = {
 
         <!-- Ruled Academic Ledger Strip (Zero Box Cards) -->
         <div class="ledger-strip" aria-label="Academic metrics">
-          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener" class="ledger-cell">
+          <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="ledger-cell">
             <span class="ledger-val tabular-nums">{metrics.citations.toLocaleString()}</span>
             <span class="ledger-name">Google Scholar Citations &#8599;</span>
             <span class="ledger-meta tabular-nums">h-index {metrics.hIndex} &middot; i10-index {metrics.i10Index}</span>
@@ -225,9 +225,9 @@ const schemaGraph = {
                 <p class="row-summary">{c.summary}</p>
                 <p class="row-links">
                   <a href={`/courses/${c.slug}/`} class="text-action">Course Dossier &amp; Modules &rarr;</a>
-                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener" class="row-ext">Materials CDN &#8599;</a>
+                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="row-ext">Materials CDN &#8599;</a>
                   {c.links.questionBank && (
-                    <a href={c.links.questionBank} target="_blank" rel="noopener" class="row-ext">Question Bank &#8599;</a>
+                    <a href={c.links.questionBank} target="_blank" rel="noopener noreferrer" class="row-ext">Question Bank &#8599;</a>
                   )}
                 </p>
               </div>
@@ -284,7 +284,7 @@ const schemaGraph = {
                   <p class="dispatch-links">
                     <a href={`/news/#${item.id}`} class="text-action">Full Note &rarr;</a>
                     {item.link && item.link.startsWith('http') && (
-                      <a href={item.link} target="_blank" rel="noopener" class="row-ext">
+                      <a href={item.link} target="_blank" rel="noopener noreferrer" class="row-ext">
                         {item.linkLabel || 'Reference'} &#8599;
                       </a>
                     )}
@@ -305,7 +305,7 @@ const schemaGraph = {
         </div>
         <p class="section-intro">
           This site records my personal faculty bibliography, teaching, and supervision inquiries; full student group rosters, open datasets, Android prototypes, and interactive project portals are hosted separately on{' '}
-          <a href={PROFILE.labUrl} target="_blank" rel="noopener" class="inline-link">saaillab.github.io &#8599;</a>.
+          <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">saaillab.github.io &#8599;</a>.
         </p>
 
         <div class="directions-grid">
@@ -315,7 +315,7 @@ const schemaGraph = {
             <p>
               Designing compact agricultural vision architectures, commercial Zanzibar clove datasets and attribution methods (CLOVES-4603 at CVPR 2026 V4A and clove attribution in ETRI Journal 2026), IC&amp;SR-funded CashewAI orchard scouting, and marine heatwave modeling for Zanzibar seaweed farms.
             </p>
-            <a href="https://saaillab.github.io/projects/cropguard-pathology/" target="_blank" rel="noopener" class="row-ext">SAAIL Project Pages &#8599;</a>
+            <a href="https://saaillab.github.io/projects/cropguard-pathology/" target="_blank" rel="noopener noreferrer" class="row-ext">SAAIL Project Pages &#8599;</a>
           </article>
 
           <article class="direction-item">
@@ -324,7 +324,7 @@ const schemaGraph = {
             <p>
               Curating coastal Kiunguja prose and spoken agricultural question-answering alongside the Dira stylometric detector separating human writing from translationese, paired with resource-aware CARA-FM principles (PMLR Vol. 302).
             </p>
-            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="row-ext">Explore Swahili Corpus &#8599;</a>
+            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer" class="row-ext">Explore Swahili Corpus &#8599;</a>
           </article>
 
           <article class="direction-item">
@@ -333,7 +333,7 @@ const schemaGraph = {
             <p>
               Quantifying evaluation mirages through DGS-Bench (DLI 2026 Best Poster), diagnosing DCGAN failures (DSA 2026) and shortcut confounding (ICLR 2026), and harmonizing East African AI policy frameworks (Oxford TAIS 2026, AAAI 2026).
             </p>
-            <a href="https://saaillab.github.io/projects/responsible-ai-global-south/" target="_blank" rel="noopener" class="row-ext">Explore Audits &amp; Policy &#8599;</a>
+            <a href="https://saaillab.github.io/projects/responsible-ai-global-south/" target="_blank" rel="noopener noreferrer" class="row-ext">Explore Audits &amp; Policy &#8599;</a>
           </article>
 
           <article class="direction-item">
@@ -342,7 +342,7 @@ const schemaGraph = {
             <p>
               Advancing calibrated three-view placental morphometry across 9,883 bedside images with Penn State University and CPHK Pemba (PlacentaVision), SHAP preterm birth models, and boundary-gated polyp segmentation (BAFNet, ESWA 2025).
             </p>
-            <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener" class="row-ext">Explore Clinical AI &#8599;</a>
+            <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener noreferrer" class="row-ext">Explore Clinical AI &#8599;</a>
           </article>
         </div>
       </section>
@@ -364,7 +364,7 @@ const schemaGraph = {
               </div>
               <div class="bib-main-col">
                 <h3>
-                  <a href={pub.doi ? `https://doi.org/${pub.doi}` : pub.saailPaperUrl} target="_blank" rel="noopener">
+                  <a href={pub.doi ? `https://doi.org/${pub.doi}` : pub.saailPaperUrl} target="_blank" rel="noopener noreferrer">
                     {pub.title}
                   </a>
                 </h3>
@@ -376,18 +376,18 @@ const schemaGraph = {
                 <p class="bib-tldr">{pub.tldr}</p>
                 <p class="bib-links">
                   {pub.doi && (
-                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="row-ext">DOI &#8599;</a>
+                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" class="row-ext">DOI &#8599;</a>
                   )}
                   {!pub.doi && pub.paperUrl && (
-                    <a href={pub.paperUrl} target="_blank" rel="noopener" class="row-ext">Paper / PDF &#8599;</a>
+                    <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">Paper / PDF &#8599;</a>
                   )}
                   {pub.codeUrl && (
-                    <a href={pub.codeUrl} target="_blank" rel="noopener" class="row-ext">Code &#8599;</a>
+                    <a href={pub.codeUrl} target="_blank" rel="noopener noreferrer" class="row-ext">Code &#8599;</a>
                   )}
                   {pub.datasetUrl && (
-                    <a href={pub.datasetUrl} target="_blank" rel="noopener" class="row-ext">Dataset &#8599;</a>
+                    <a href={pub.datasetUrl} target="_blank" rel="noopener noreferrer" class="row-ext">Dataset &#8599;</a>
                   )}
-                  <a href={pub.saailPaperUrl} target="_blank" rel="noopener" class="row-ext">SAAIL Companion &#8599;</a>
+                  <a href={pub.saailPaperUrl} target="_blank" rel="noopener noreferrer" class="row-ext">SAAIL Companion &#8599;</a>
                 </p>
               </div>
             </li>

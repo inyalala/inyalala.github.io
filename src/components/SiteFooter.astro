@@ -33,21 +33,21 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
       <p class="colophon-links">
         <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         <span>&middot;</span>
-        <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://scholar.google.com/citations?user=jYVzIZUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
         <span>&middot;</span>
-        <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener noreferrer">ORCID</a>
         <span>&middot;</span>
-        <a href="https://www.scopus.com/authid/detail.uri?authorId=57190215419" target="_blank" rel="noopener">Scopus</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57190215419" target="_blank" rel="noopener noreferrer">Scopus</a>
         <span>&middot;</span>
-        <a href="https://openreview.net/profile?id=~Innocent_Nyalala1" target="_blank" rel="noopener">OpenReview</a>
+        <a href="https://openreview.net/profile?id=~Innocent_Nyalala1" target="_blank" rel="noopener noreferrer">OpenReview</a>
         <span>&middot;</span>
-        <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener">OpenAlex</a>
+        <a href="https://openalex.org/A5013656785" target="_blank" rel="noopener noreferrer">OpenAlex</a>
         <span>&middot;</span>
-        <a href="https://github.com/inyalala" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/inyalala" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>&middot;</span>
-        <a href="https://www.linkedin.com/in/innocentnyalala/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/innocentnyalala/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span>&middot;</span>
-        <a href={PROFILE.labUrl} target="_blank" rel="noopener">{isSw ? 'Maabara ya SAAIL' : 'SAAIL Lab'} &#8599;</a>
+        <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer">{isSw ? 'Maabara ya SAAIL' : 'SAAIL Lab'} &#8599;</a>
       </p>
     </div>
 
@@ -76,7 +76,7 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
           <li><a href="/courses/z2005/">{isSw ? 'Z2005 Prog & DS (Rejea)' : 'Z2005 Prog & DS (Reference)'}</a></li>
           <li><a href="/courses/z2004/">{isSw ? 'Z2004 DBMS (Kumbukumbu)' : 'Z2004 DBMS (Archive)'}</a></li>
           <li><a href="/courses/z5008/">{isSw ? 'Z5008 Big Data (Kumbukumbu)' : 'Z5008 Big Data Lab (Archive)'}</a></li>
-          <li><a href={PROFILE.teachingSiteUrl} target="_blank" rel="noopener">{isSw ? 'Tovuti ya Slaidi' : 'Slides CDN'} &#8599;</a></li>
+          <li><a href={PROFILE.teachingSiteUrl} target="_blank" rel="noopener noreferrer">{isSw ? 'Tovuti ya Slaidi' : 'Slides CDN'} &#8599;</a></li>
         </ul>
       </div>
     </div>
@@ -131,16 +131,16 @@ const blankImg = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAA
       {isSw ? (
         <>
           &copy; {new Date().getUTCFullYear()} Innocent Nyalala &middot; Kitivo cha Uhandisi na Sayansi, IIT Madras Zanzibar.
-          Matini yanatolewa chini ya <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener">CC BY-NC 4.0</a>;
-          vifaa vya masomo vinatolewa chini ya <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>;
-          msimbo chanzo unatolewa chini ya <a href="https://github.com/inyalala/inyalala.github.io/blob/main/LICENSE" target="_blank" rel="license noopener">Leseni ya MIT</a>.
+          Matini yanatolewa chini ya <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a>;
+          vifaa vya masomo vinatolewa chini ya <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>;
+          msimbo chanzo unatolewa chini ya <a href="https://github.com/inyalala/inyalala.github.io/blob/main/LICENSE" target="_blank" rel="license noopener noreferrer">Leseni ya MIT</a>.
         </>
       ) : (
         <>
           &copy; {new Date().getUTCFullYear()} Innocent Nyalala &middot; School of Engineering and Science, IIT Madras Zanzibar.
-          Prose licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener">CC BY-NC 4.0</a>;
-          course materials under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>;
-          source code under <a href="https://github.com/inyalala/inyalala.github.io/blob/main/LICENSE" target="_blank" rel="license noopener">MIT License</a>.
+          Prose licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a>;
+          course materials under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>;
+          source code under <a href="https://github.com/inyalala/inyalala.github.io/blob/main/LICENSE" target="_blank" rel="license noopener noreferrer">MIT License</a>.
         </>
       )}
     </p>

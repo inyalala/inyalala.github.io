@@ -5,7 +5,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { PROFILE } from '../../data/profile';
 import metrics from '../../data/scholar-metrics.json';
 import { getImageDim, getThumbSrc } from '../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 interface ResearchProject {
   id?: string;
@@ -242,7 +242,7 @@ const researchSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(researchSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(researchSchema)} />
   </Fragment>
 
   <MonographRail currentPage="research" />
@@ -254,13 +254,13 @@ const researchSchema = {
         <h1 class="page-title">Research Agenda &amp; Consortia</h1>
         <p class="page-lead">
           My research program designs machine learning, computer vision, and natural language systems around East African field constraints. Interactive lab project portals, team rosters, open datasets, and mobile applications live separately on{' '}
-          <a href={PROFILE.labUrl} target="_blank" rel="noopener" class="inline-link">saaillab.github.io &#8599;</a>.
+          <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">saaillab.github.io &#8599;</a>.
         </p>
 
         <div class="res-top-actions">
           <a href="/publications/" class="btn-mono">All {metrics.totalWorks} Publications &rarr;</a>
           <a href="/work-with-me/" class="btn-mono-outline">Collaborate or Supervise</a>
-          <a href={PROFILE.labUrl} target="_blank" rel="noopener" class="text-action">Open SAAIL Lab Portal &#8599;</a>
+          <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="text-action">Open SAAIL Lab Portal &#8599;</a>
         </div>
       </header>
 
@@ -354,27 +354,27 @@ const researchSchema = {
             </a>
 
             <!-- Column 2: Key Systems / Datasets -->
-            <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="cloves" data-desc="CLOVES-4603: 4,603 ZSTC Clove Images (CVPR V4A & ETRI 2026)" aria-label="CLOVES-4603 GitHub repository, 4,603 ZSTC clove images">
+            <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="cloves" data-desc="CLOVES-4603: 4,603 ZSTC Clove Images (CVPR V4A & ETRI 2026)" aria-label="CLOVES-4603 GitHub repository, 4,603 ZSTC clove images">
               <rect x="310" y="38" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="60" class="lin-lbl">CLOVES-4603 (4,603 imgs)</text>
             </a>
-            <a href="https://saaillab.github.io/projects/cashew-ai/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag" data-system="cashew" data-desc="CashewAI: IC&SR ERP 2026-27 Smallholder Cashew Scouting" aria-label="CashewAI project portal on SAAIL Lab">
+            <a href="https://saaillab.github.io/projects/cashew-ai/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="ag" data-system="cashew" data-desc="CashewAI: IC&SR ERP 2026-27 Smallholder Cashew Scouting" aria-label="CashewAI project portal on SAAIL Lab">
               <rect x="310" y="92" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="114" class="lin-lbl">CashewAI (IC&amp;SR ERP)</text>
             </a>
-            <a href="https://saaillab.github.io/papers/cara-fm/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="carafm" data-desc="CARA-FM: Resource-Aware Agricultural Models (PMLR Vol. 302)" aria-label="CARA-FM framework paper on SAAIL Lab">
+            <a href="https://saaillab.github.io/papers/cara-fm/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="ag resp" data-system="carafm" data-desc="CARA-FM: Resource-Aware Agricultural Models (PMLR Vol. 302)" aria-label="CARA-FM framework paper on SAAIL Lab">
               <rect x="310" y="146" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="168" class="lin-lbl">CARA-FM (PMLR Vol. 302)</text>
             </a>
-            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="sw" data-system="dira" data-desc="Dira: Coastal Kiunguja Corpus & Translationese Provenance" aria-label="Dira Swahili Provenance project on SAAIL Lab">
+            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="sw" data-system="dira" data-desc="Dira: Coastal Kiunguja Corpus & Translationese Provenance" aria-label="Dira Swahili Provenance project on SAAIL Lab">
               <rect x="310" y="200" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="222" class="lin-lbl">Dira Swahili Provenance</text>
             </a>
-            <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="resp sw" data-system="dgs" data-desc="DGS-Bench: 40-Run Deployment-Gap Suite (DLI 2026 Best Poster)" aria-label="DGS-Bench project page on SAAIL Lab">
+            <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="resp sw" data-system="dgs" data-desc="DGS-Bench: 40-Run Deployment-Gap Suite (DLI 2026 Best Poster)" aria-label="DGS-Bench project page on SAAIL Lab">
               <rect x="310" y="254" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="276" class="lin-lbl">DGS-Bench (DLI Best Poster)</text>
             </a>
-            <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener" class="lin-node" data-kind="system" data-pillars="health" data-system="placenta" data-desc="PlacentaVision: 9,883 Bedside Images with CPHK Pemba & Penn State" aria-label="PlacentaVision clinical consortium project on SAAIL Lab">
+            <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="system" data-pillars="health" data-system="placenta" data-desc="PlacentaVision: 9,883 Bedside Images with CPHK Pemba & Penn State" aria-label="PlacentaVision clinical consortium project on SAAIL Lab">
               <rect x="310" y="306" width="210" height="36" rx="2" class="lin-box" />
               <text x="322" y="328" class="lin-lbl">PlacentaVision (9,883 imgs)</text>
             </a>
@@ -392,7 +392,7 @@ const researchSchema = {
               <rect x="612" y="146" width="192" height="36" rx="2" class="lin-box lin-box-out" />
               <text x="624" y="168" class="lin-lbl">Papers: CARA-FM &rarr;</text>
             </a>
-            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="lin-node" data-kind="out" data-pillars="sw" data-system="dira" data-desc="Open Swahili Dira Corpus & Provenance Portal on SAAIL Lab" aria-label="Open Swahili Dira portal on SAAIL Lab">
+            <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer" class="lin-node" data-kind="out" data-pillars="sw" data-system="dira" data-desc="Open Swahili Dira Corpus & Provenance Portal on SAAIL Lab" aria-label="Open Swahili Dira portal on SAAIL Lab">
               <rect x="612" y="200" width="192" height="36" rx="2" class="lin-box lin-box-out" />
               <text x="624" y="222" class="lin-lbl">Portal: Swahili Dira &#8599;</text>
             </a>
@@ -411,30 +411,30 @@ const researchSchema = {
           <li>
             <a href="#agriculture" class="lin-mob-p">01 &middot; Agriculture &amp; Cloves</a>
             <span class="lin-mob-links">
-              <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener">CLOVES-4603 &#8599;</a> &middot;
-              <a href="https://saaillab.github.io/projects/cashew-ai/" target="_blank" rel="noopener">CashewAI &#8599;</a> &middot;
-              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener">ETRI 2026 XAI &#8599;</a> &middot;
+              <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener noreferrer">CLOVES-4603 &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/projects/cashew-ai/" target="_blank" rel="noopener noreferrer">CashewAI &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener noreferrer">ETRI 2026 XAI &#8599;</a> &middot;
               <a href="/publications/?q=clove">Clove Papers &rarr;</a>
             </span>
           </li>
           <li>
             <a href="#swahili" class="lin-mob-p">02 &middot; Swahili NLP &amp; Dira</a>
             <span class="lin-mob-links">
-              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener">Dira Provenance &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer">Dira Provenance &#8599;</a> &middot;
               <a href="/publications/?q=dgs-bench">DGS-Bench &rarr;</a>
             </span>
           </li>
           <li>
             <a href="#responsible" class="lin-mob-p">03 &middot; Responsible AI &amp; Policy</a>
             <span class="lin-mob-links">
-              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener">DGS-Bench &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener noreferrer">DGS-Bench &#8599;</a> &middot;
               <a href="/publications/?q=cara-fm">CARA-FM Papers &rarr;</a>
             </span>
           </li>
           <li>
             <a href="#healthcare" class="lin-mob-p">04 &middot; Healthcare &amp; Clinical ML</a>
             <span class="lin-mob-links">
-              <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener">PlacentaVision &#8599;</a> &middot;
+              <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener noreferrer">PlacentaVision &#8599;</a> &middot;
               <a href="/publications/?topic=Healthcare">Healthcare Papers &rarr;</a>
             </span>
           </li>
@@ -527,7 +527,7 @@ const researchSchema = {
         <span class="mono-eyebrow">Open Benchmarks, Code &amp; Field Prototypes</span>
         <div class="section-bar">
           <h2 class="section-h">Open Datasets &amp; Live Clove AI Demo</h2>
-          <a href="https://saaillab.github.io/datasets/" target="_blank" rel="noopener" class="text-action">
+          <a href="https://saaillab.github.io/datasets/" target="_blank" rel="noopener noreferrer" class="text-action">
             All SAAIL Datasets &#8599;
           </a>
         </div>
@@ -539,8 +539,8 @@ const researchSchema = {
               Lot-aware Zanzibar commercial clove dataset graded across four ZSTC tiers, paired with an in-browser ONNX grading prototype on SAAIL Lab.
             </p>
             <p class="ds-links">
-              <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener" class="text-action">Dataset Repo &#8599;</a>
-              <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener" class="text-action">Live Demo &#8599;</a>
+              <a href="https://github.com/saaillab/CLOVES-4603" target="_blank" rel="noopener noreferrer" class="text-action">Dataset Repo &#8599;</a>
+              <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener noreferrer" class="text-action">Live Demo &#8599;</a>
             </p>
           </article>
           <article class="ds-card">
@@ -550,8 +550,8 @@ const researchSchema = {
               Two-stage U-Net and ResNet-18 pipeline benchmarked against seven post hoc saliency methods across 4,603 ZSTC clove images (100% Explanation Evidence Ratio).
             </p>
             <p class="ds-links">
-              <a href="https://doi.org/10.4218/etrij.2026-0225" target="_blank" rel="noopener" class="text-action">ETRI Journal DOI &#8599;</a>
-              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener" class="text-action">Paper Portal &#8599;</a>
+              <a href="https://doi.org/10.4218/etrij.2026-0225" target="_blank" rel="noopener noreferrer" class="text-action">ETRI Journal DOI &#8599;</a>
+              <a href="https://saaillab.github.io/papers/clove-xai-etri2026/" target="_blank" rel="noopener noreferrer" class="text-action">Paper Portal &#8599;</a>
             </p>
           </article>
           <article class="ds-card">
@@ -561,8 +561,8 @@ const researchSchema = {
               Deployment-gap evaluation suite and closed-form accuracy-mirage threshold calculators engineered for budget Android deployment constraints.
             </p>
             <p class="ds-links">
-              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener" class="text-action">DGS-Bench &#8599;</a>
-              <a href="https://saaillab.github.io/tools/#calculators" target="_blank" rel="noopener" class="text-action">Calculators &#8599;</a>
+              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener noreferrer" class="text-action">DGS-Bench &#8599;</a>
+              <a href="https://saaillab.github.io/tools/#calculators" target="_blank" rel="noopener noreferrer" class="text-action">Calculators &#8599;</a>
             </p>
           </article>
           <article class="ds-card">
@@ -572,7 +572,7 @@ const researchSchema = {
               Authentic island-written Swahili corpus paired with translationese provenance detection and cultural-alignment benchmarks for East Africa.
             </p>
             <p class="ds-links">
-              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="text-action">Swahili Dira &#8599;</a>
+              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer" class="text-action">Swahili Dira &#8599;</a>
               <a href="/writing/kiunguja-swahili-coastal-dialect-nlp/" class="text-action">Read Essay &rarr;</a>
             </p>
           </article>
@@ -584,7 +584,7 @@ const researchSchema = {
         <span class="mono-eyebrow">Institutional Consortia</span>
         <div class="section-bar">
           <h2 class="section-h">Research Partners</h2>
-          <a href="https://saaillab.github.io/collaborations/" target="_blank" rel="noopener" class="text-action">
+          <a href="https://saaillab.github.io/collaborations/" target="_blank" rel="noopener noreferrer" class="text-action">
             Full Consortium Directory on SAAIL Lab &#8599;
           </a>
         </div>

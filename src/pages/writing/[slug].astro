@@ -5,7 +5,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { WRITING_POSTS, type WritingPost } from '../../data/writing';
 import { ABCS_ENTRIES } from '../../data/abcs-agriculture';
 import { getImageDim } from '../../data/media';
-import { breadcrumbList, personEntity, webPageEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, webPageEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 export function getStaticPaths() {
   return WRITING_POSTS.map((post) => ({
@@ -98,7 +98,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
   tags={post.tags}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
   </Fragment>
 
   <MonographRail currentPage="writing" />
@@ -305,7 +305,7 @@ const relatedPosts = WRITING_POSTS.filter((p) => p.slug !== post.slug)
                         {item.ourResearch.refs.map((ref) => (
                           <li>
                             {ref.href.startsWith('http') ? (
-                              <a href={ref.href} target="_blank" rel="noopener" class="inline-link pub-title">
+                              <a href={ref.href} target="_blank" rel="noopener noreferrer" class="inline-link pub-title">
                                 {ref.title} &#8599;
                               </a>
                             ) : (

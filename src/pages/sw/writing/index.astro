@@ -4,7 +4,7 @@ import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { WRITING_POSTS } from '../../../data/writing';
 import { getImageDim, getThumbSrc } from '../../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/writing/';
 
@@ -145,7 +145,7 @@ const swWritingSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swWritingSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swWritingSchema)} />
   </Fragment>
 
   <MonographRail currentPage="writing" lang="sw" />

@@ -65,6 +65,8 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://www.google.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
     <title>{title}</title>
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

@@ -106,12 +106,12 @@
       });
     }
 
-    function escapeHtml(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function safeHref(raw) {
+      var val = String(raw || '').trim();
+      if (!val) return '/';
+      if (val.charAt(0) === '/' && val.charAt(1) !== '/') return val;
+      if (/^https:\/\//i.test(val) || /^mailto:/i.test(val)) return val;
+      return '/';
     }
 
     function copyTextFallback(text) {
@@ -235,7 +235,10 @@
         if (!filtered.length) {
           activeIdx = -1;
           input.setAttribute('aria-activedescendant', '');
-          resultsEl.innerHTML = '<p class="cmd-hint">No matching monograph records for "' + escapeHtml(query) + '".</p>';
+          var hintEl = document.createElement('p');
+          hintEl.className = 'cmd-hint';
+          hintEl.textContent = 'No matching monograph records for "' + query + '".';
+          resultsEl.replaceChildren(hintEl);
           if (announceEl) announceEl.textContent = 'No matching monograph records.';
           return;
         }
@@ -250,68 +253,68 @@
           byGroup[item.group].push(item);
         });
 
-        var html = '';
+        var frag = document.createDocumentFragment();
         var idxCounter = 0;
         groups.forEach(function (grp, gIdx) {
           var lblId = 'cmdGrp-' + gIdx;
-          html += '<div role="group" aria-labelledby="' + lblId + '">';
-          html += '<div id="' + lblId + '" class="cmd-group-label" role="presentation">' + escapeHtml(grp) + '</div>';
+          var groupWrap = document.createElement('div');
+          groupWrap.setAttribute('role', 'group');
+          groupWrap.setAttribute('aria-labelledby', lblId);
+
+          var grpLabel = document.createElement('div');
+          grpLabel.id = lblId;
+          grpLabel.className = 'cmd-group-label';
+          grpLabel.setAttribute('role', 'presentation');
+          grpLabel.textContent = grp;
+          groupWrap.appendChild(grpLabel);
+
           byGroup[grp].forEach(function (item) {
             var optId = 'cmdOpt-' + idxCounter;
             var isFirst = idxCounter === 0;
-            var selAttr = ' aria-selected="' + (isFirst ? 'true' : 'false') + '"';
+            var titleSpan = document.createElement('span');
+            titleSpan.className = 'cmd-item-title';
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'cmd-item-meta';
+            metaSpan.textContent = item.meta || '';
+
             if (item.actionId) {
-              html +=
-                '<button type="button" id="' +
-                optId +
-                '" tabindex="-1" class="cmd-item cmd-action-item' +
-                (isFirst ? ' is-active' : '') +
-                '" role="option"' +
-                selAttr +
-                ' data-cmd-idx="' +
-                idxCounter +
-                '" data-action-id="' +
-                escapeHtml(item.actionId) +
-                '">' +
-                '<span class="cmd-item-title">' +
-                escapeHtml(item.title) +
-                ' &crarr;</span>' +
-                '<span class="cmd-item-meta">' +
-                escapeHtml(item.meta) +
-                '</span>' +
-                '</button>';
+              var btnEl = document.createElement('button');
+              btnEl.type = 'button';
+              btnEl.id = optId;
+              btnEl.tabIndex = -1;
+              btnEl.className = 'cmd-item cmd-action-item' + (isFirst ? ' is-active' : '');
+              btnEl.setAttribute('role', 'option');
+              btnEl.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+              btnEl.setAttribute('data-cmd-idx', String(idxCounter));
+              btnEl.setAttribute('data-action-id', String(item.actionId));
+              titleSpan.textContent = (item.title || '') + ' \u21B5';
+              btnEl.appendChild(titleSpan);
+              btnEl.appendChild(metaSpan);
+              groupWrap.appendChild(btnEl);
             } else {
-              var extAttr = item.external ? ' target="_blank" rel="noopener"' : '';
-              var arrow = item.external ? ' &#8599;' : ' &rarr;';
-              html +=
-                '<a id="' +
-                optId +
-                '" href="' +
-                escapeHtml(item.url) +
-                '" tabindex="-1" class="cmd-item' +
-                (isFirst ? ' is-active' : '') +
-                '" role="option"' +
-                selAttr +
-                ' data-cmd-idx="' +
-                idxCounter +
-                '"' +
-                extAttr +
-                '>' +
-                '<span class="cmd-item-title">' +
-                escapeHtml(item.title) +
-                arrow +
-                '</span>' +
-                '<span class="cmd-item-meta">' +
-                escapeHtml(item.meta) +
-                '</span>' +
-                '</a>';
+              var aEl = document.createElement('a');
+              aEl.id = optId;
+              aEl.href = safeHref(item.url);
+              aEl.tabIndex = -1;
+              aEl.className = 'cmd-item' + (isFirst ? ' is-active' : '');
+              aEl.setAttribute('role', 'option');
+              aEl.setAttribute('aria-selected', isFirst ? 'true' : 'false');
+              aEl.setAttribute('data-cmd-idx', String(idxCounter));
+              if (item.external) {
+                aEl.target = '_blank';
+                aEl.rel = 'noopener noreferrer';
+              }
+              titleSpan.textContent = (item.title || '') + (item.external ? ' \u2197' : ' \u2192');
+              aEl.appendChild(titleSpan);
+              aEl.appendChild(metaSpan);
+              groupWrap.appendChild(aEl);
             }
             idxCounter += 1;
           });
-          html += '</div>';
+          frag.appendChild(groupWrap);
         });
 
-        resultsEl.innerHTML = html;
+        resultsEl.replaceChildren(frag);
         activeIdx = 0;
         input.setAttribute('aria-activedescendant', 'cmdOpt-0');
         if (announceEl) {

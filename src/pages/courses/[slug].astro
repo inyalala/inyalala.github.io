@@ -4,7 +4,7 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { COURSES, type CourseData } from '../../data/courses';
 import { PROFILE } from '../../data/profile';
-import { breadcrumbList, courseSchemaNode, personEntity, webPageEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, courseSchemaNode, personEntity, webPageEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 export function getStaticPaths() {
   return COURSES.map((course) => ({
@@ -54,7 +54,7 @@ const schemaCourse = {
   canonical={`https://inyalala.github.io/courses/${course.slug}/`}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(schemaCourse)} />
+    <script type="application/ld+json" set:html={safeJsonLd(schemaCourse)} />
   </Fragment>
 
   <MonographRail currentPage="courses" />
@@ -121,21 +121,21 @@ const schemaCourse = {
 
         <div class="course-actions">
           <a href="#materials" class="btn-mono">Weekly Materials &darr;</a>
-          <a href={course.links.teachingSiteHome} target="_blank" rel="noopener" class="btn-mono-outline">
+          <a href={course.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="btn-mono-outline">
             Course Materials Portal &#8599;
           </a>
           {course.links.questionBank && (
-            <a href={course.links.questionBank} target="_blank" rel="noopener" class="btn-mono-outline">
+            <a href={course.links.questionBank} target="_blank" rel="noopener noreferrer" class="btn-mono-outline">
               Question Bank &#8599;
             </a>
           )}
           {course.links.assignments && (
-            <a href={course.links.assignments} target="_blank" rel="noopener" class="btn-mono-outline">
+            <a href={course.links.assignments} target="_blank" rel="noopener noreferrer" class="btn-mono-outline">
               Assignments &#8599;
             </a>
           )}
           {course.links.syllabusPdf && (
-            <a href={course.links.syllabusPdf} target="_blank" rel="noopener" class="text-action">
+            <a href={course.links.syllabusPdf} target="_blank" rel="noopener noreferrer" class="text-action">
               Institute Syllabus PDF &#8599;
             </a>
           )}
@@ -159,7 +159,7 @@ const schemaCourse = {
             <span class="mono-eyebrow">Direct Student Downloads</span>
             <h2 class="section-h">Lectures, Slides, Labs &amp; Notebooks</h2>
           </div>
-          <a href={course.links.githubRepo} target="_blank" rel="noopener" class="text-action">
+          <a href={course.links.githubRepo} target="_blank" rel="noopener noreferrer" class="text-action">
             GitHub Source Folder &#8599;
           </a>
         </div>
@@ -215,7 +215,7 @@ const schemaCourse = {
                       <span class="res-pending">
                         Archived reference module; see active{' '}
                         <a href="/courses/z5007/" class="inline-link">Z5007</a> or the{' '}
-                        <a href={course.links.githubRepo} target="_blank" rel="noopener" class="inline-link">teaching repository &#8599;</a>
+                        <a href={course.links.githubRepo} target="_blank" rel="noopener noreferrer" class="inline-link">teaching repository &#8599;</a>
                       </span>
                     ) : (
                       <span class="res-pending">Verified slide PDFs, LaTeX notes (PDF), and lab files publishing from Classroom</span>
@@ -227,39 +227,38 @@ const schemaCourse = {
                           <>
                             <a
                               href={`https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(sl.href)}`}
-                              target="_blank"
-                              rel="noopener"
+                              target="_blank" rel="noopener noreferrer"
                               class="res-link res-accent"
                             >
                               Preview PPTX &#8599;
                             </a>
-                            <a href={sl.href} target="_blank" rel="noopener" class="res-link">
+                            <a href={sl.href} target="_blank" rel="noopener noreferrer" class="res-link">
                               {sl.label} &#8599;
                             </a>
                           </>
                         ) : (
-                          <a href={sl.href} target="_blank" rel="noopener" class="res-link">
+                          <a href={sl.href} target="_blank" rel="noopener noreferrer" class="res-link">
                             {sl.label} &#8599;
                           </a>
                         )
                       )}
                       {m.labHref && (
-                        <a href={m.labHref} target="_blank" rel="noopener" class="res-link res-accent">
+                        <a href={m.labHref} target="_blank" rel="noopener noreferrer" class="res-link res-accent">
                           Lab Sheet &#8599;
                         </a>
                       )}
                       {m.colabHref && (
-                        <a href={m.colabHref} target="_blank" rel="noopener" class="res-link res-accent">
+                        <a href={m.colabHref} target="_blank" rel="noopener noreferrer" class="res-link res-accent">
                           Open in Colab &#8599;
                         </a>
                       )}
                       {m.notebookHref && (
-                        <a href={m.notebookHref} target="_blank" rel="noopener" class="res-link">
+                        <a href={m.notebookHref} target="_blank" rel="noopener noreferrer" class="res-link">
                           Download .ipynb &#8599;
                         </a>
                       )}
                       {m.portalAnchor && (
-                        <a href={`${course.links.teachingSiteHome}${m.portalAnchor}`} target="_blank" rel="noopener" class="res-link res-accent">
+                        <a href={`${course.links.teachingSiteHome}${m.portalAnchor}`} target="_blank" rel="noopener noreferrer" class="res-link res-accent">
                           Portal Week View &#8599;
                         </a>
                       )}
@@ -277,7 +276,7 @@ const schemaCourse = {
             <span class="mono-eyebrow">Supplementary Course Documents</span>
             <div class="mod-resources" style="margin-top: 0.4rem;">
               {course.supplementaryDocs.map((doc) => (
-                <a href={doc.href} target="_blank" rel="noopener" class="res-link res-accent">
+                <a href={doc.href} target="_blank" rel="noopener noreferrer" class="res-link res-accent">
                   {doc.label} &#8599;
                 </a>
               ))}
@@ -382,7 +381,7 @@ const schemaCourse = {
             {course.onlineResources.map((res) => (
               <div class="online-row">
                 <span class="online-cat">{res.category}</span>
-                <a href={res.href} target="_blank" rel="noopener" class="inline-link">{res.title} &#8599;</a>
+                <a href={res.href} target="_blank" rel="noopener noreferrer" class="inline-link">{res.title} &#8599;</a>
                 <p>{res.description}</p>
               </div>
             ))}
@@ -404,7 +403,7 @@ const schemaCourse = {
         </div>
         <p class="course-license">
           All lecture notes, slides, and laboratory materials for {course.code} are licensed under{' '}
-          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener" class="inline-link">
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" class="inline-link">
             CC BY-NC-SA 4.0
           </a>
           . ShareAlike required; commercial use prohibited without permission.

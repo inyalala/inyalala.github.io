@@ -5,7 +5,7 @@ import SiteFooter from '../../../components/SiteFooter.astro';
 import { COURSES } from '../../../data/courses';
 import { SW_COURSES_MAP } from '../../../data/sw-courses';
 import { PROFILE } from '../../../data/profile';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/courses/';
 const activeCourses = COURSES.filter((c) => c.status === 'active');
@@ -113,7 +113,7 @@ const swCoursesSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swCoursesSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swCoursesSchema)} />
   </Fragment>
 
   <MonographRail currentPage="courses" lang="sw" />
@@ -164,12 +164,12 @@ const swCoursesSchema = {
                   )}
                   <p class="c-links">
                     <a href={`/courses/${c.slug}/`} class="btn-mono">Moduli na Muhtasari (EN) &rarr;</a>
-                    <a href={c.links.teachingSiteHome} target="_blank" rel="noopener" class="row-ext">Tovuti ya Vifaa vya Masomo (EN) &#8599;</a>
+                    <a href={c.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="row-ext">Tovuti ya Vifaa vya Masomo (EN) &#8599;</a>
                     {c.links.questionBank && (
-                      <a href={c.links.questionBank} target="_blank" rel="noopener" class="row-ext">Benki ya Maswali (EN) &#8599;</a>
+                      <a href={c.links.questionBank} target="_blank" rel="noopener noreferrer" class="row-ext">Benki ya Maswali (EN) &#8599;</a>
                     )}
                     {c.links.syllabusPdf && (
-                      <a href={c.links.syllabusPdf} target="_blank" rel="noopener" class="row-ext">Muhtasari wa PDF (EN) &#8599;</a>
+                      <a href={c.links.syllabusPdf} target="_blank" rel="noopener noreferrer" class="row-ext">Muhtasari wa PDF (EN) &#8599;</a>
                     )}
                   </p>
                 </div>
@@ -202,9 +202,9 @@ const swCoursesSchema = {
                   <p class="c-desc">{loc ? loc.summarySw : c.summary}</p>
                   <p class="c-links">
                     <a href={`/courses/${c.slug}/`} class="btn-mono-outline">Kumbukumbu ya Kozi (EN) &rarr;</a>
-                    <a href={c.links.teachingSiteHome} target="_blank" rel="noopener" class="row-ext">Tovuti ya Vifaa vya Masomo (EN) &#8599;</a>
+                    <a href={c.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="row-ext">Tovuti ya Vifaa vya Masomo (EN) &#8599;</a>
                     {c.links.questionBank && (
-                      <a href={c.links.questionBank} target="_blank" rel="noopener" class="row-ext">Benki ya Maswali (EN) &#8599;</a>
+                      <a href={c.links.questionBank} target="_blank" rel="noopener noreferrer" class="row-ext">Benki ya Maswali (EN) &#8599;</a>
                     )}
                   </p>
                 </div>
@@ -234,7 +234,7 @@ const swCoursesSchema = {
             <h3>Leseni ya CC BY-NC-SA 4.0</h3>
             <p>
               Wahadhiri na wanafunzi wanaweza kujifunza, kuboresha, na kushiriki slaidi na laha za maabara kwa matumizi yasiyo ya kibiashara chini ya{' '}
-              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener" class="inline-link">CC BY-NC-SA 4.0</a>.
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" class="inline-link">CC BY-NC-SA 4.0</a>.
             </p>
           </div>
         </div>

@@ -117,7 +117,7 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
         <a href={langPair.en} class:list={['lang-pill', { active: lang === 'en' }]} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
         <a href={langPair.sw} class:list={['lang-pill', { active: lang === 'sw' }]} aria-current={lang === 'sw' ? 'page' : undefined}>SW (Kiswahili)</a>
       </div>
-      <a href="https://saaillab.github.io/" target="_blank" rel="noopener" class="drawer-link drawer-lab">
+      <a href="https://saaillab.github.io/" target="_blank" rel="noopener noreferrer" class="drawer-link drawer-lab">
         {isSw ? 'Maabara ya SAAIL' : 'SAAIL Lab'} &#8599;
       </a>
     </nav>
@@ -159,7 +159,7 @@ const langPair = swPairedKeys[currentPage] || { en: '/', sw: '/sw/' };
     </nav>
 
     <div class="rail-footer">
-      <a href="https://saaillab.github.io/" target="_blank" rel="noopener" class="rail-lab-link">
+      <a href="https://saaillab.github.io/" target="_blank" rel="noopener noreferrer" class="rail-lab-link">
         {isSw ? 'Tovuti ya Maabara ya SAAIL' : 'SAAIL Lab Portal'} &#8599;
       </a>
 

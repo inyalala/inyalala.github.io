@@ -8,10 +8,7 @@ on:
   issues:
     types: [opened, edited, labeled]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 jobs:
   publish:
@@ -19,6 +16,10 @@ jobs:
     # Without the actor check, anyone who can open an issue could queue content.
     if: contains(github.event.issue.labels.*.name, 'news') && github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
 
@@ -54,11 +55,15 @@ jobs:
       - name: Link the pull request back to the issue
         if: steps.pr.outputs.pull-request-number
         uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
         with:
           script: |
+            const prNumber = process.env.PR_NUMBER;
+            if (!prNumber) return;
             await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: 'Queued in #${{ steps.pr.outputs.pull-request-number }}. Merge it to publish.'
+              body: `Queued in #${prNumber}. Merge it to publish.`
             });

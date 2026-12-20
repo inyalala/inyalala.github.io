@@ -4,7 +4,7 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { COURSES } from '../../data/courses';
 import { PROFILE } from '../../data/profile';
-import { breadcrumbList, courseSchemaNode, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, courseSchemaNode, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const activeCourses = COURSES.filter((c) => c.status === 'active');
 const previousCourses = COURSES.filter((c) => c.status === 'previous');
@@ -54,7 +54,7 @@ const coursesSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(coursesSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(coursesSchema)} />
   </Fragment>
 
   <MonographRail currentPage="courses" />
@@ -104,12 +104,12 @@ const coursesSchema = {
                 )}
                 <p class="c-links">
                   <a href={`/courses/${c.slug}/`} class="btn-mono">Course Overview &amp; Syllabus &rarr;</a>
-                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener" class="row-ext">Course Materials Portal &#8599;</a>
+                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="row-ext">Course Materials Portal &#8599;</a>
                   {c.links.questionBank && (
-                    <a href={c.links.questionBank} target="_blank" rel="noopener" class="row-ext">Question Bank &#8599;</a>
+                    <a href={c.links.questionBank} target="_blank" rel="noopener noreferrer" class="row-ext">Question Bank &#8599;</a>
                   )}
                   {c.links.syllabusPdf && (
-                    <a href={c.links.syllabusPdf} target="_blank" rel="noopener" class="row-ext">Syllabus PDF &#8599;</a>
+                    <a href={c.links.syllabusPdf} target="_blank" rel="noopener noreferrer" class="row-ext">Syllabus PDF &#8599;</a>
                   )}
                 </p>
               </div>
@@ -140,9 +140,9 @@ const coursesSchema = {
                 <p class="c-desc">{c.summary}</p>
                 <p class="c-links">
                   <a href={`/courses/${c.slug}/`} class="btn-mono-outline">Course Overview &amp; Archive &rarr;</a>
-                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener" class="row-ext">Course Materials Portal &#8599;</a>
+                  <a href={c.links.teachingSiteHome} target="_blank" rel="noopener noreferrer" class="row-ext">Course Materials Portal &#8599;</a>
                   {c.links.questionBank && (
-                    <a href={c.links.questionBank} target="_blank" rel="noopener" class="row-ext">Question Bank &#8599;</a>
+                    <a href={c.links.questionBank} target="_blank" rel="noopener noreferrer" class="row-ext">Question Bank &#8599;</a>
                   )}
                 </p>
               </div>
@@ -172,7 +172,7 @@ const coursesSchema = {
             <h3>CC BY-NC-SA 4.0 License</h3>
             <p>
               Instructors and students may study, adapt, and redistribute course notes and labs non-commercially with attribution under{' '}
-              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener" class="inline-link">CC BY-NC-SA 4.0</a>.
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer" class="inline-link">CC BY-NC-SA 4.0</a>.
             </p>
           </div>
         </div>

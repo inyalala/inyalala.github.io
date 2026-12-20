@@ -4,7 +4,7 @@ import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { getImageDim, getThumbSrc } from '../../../data/media';
 import metrics from '../../../data/scholar-metrics.json';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/research/';
 
@@ -264,7 +264,7 @@ const swResearchSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swResearchSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swResearchSchema)} />
   </Fragment>
 
   <MonographRail currentPage="research" lang="sw" />
@@ -278,7 +278,7 @@ const swResearchSchema = {
           Tunaunganisha usanifu mwepesi wa kompyuta, ukaguzi wa kina wa takwimu, na matumizi halisi ya uwanjani katika kilimo cha Afrika Mashariki, lugha ya Kiswahili, afya ya uzazi huko Pemba, na sera za utawala wa AI. Kazi zote zinajumuisha machapisho {metrics.totalWorks} yenye Manukuu {metrics.citations.toLocaleString('en-US')}.
         </p>
         <p style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center;">
-          <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener" class="btn-mono">
+          <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener noreferrer" class="btn-mono">
             Jaribu Mfumo wa Karafuu Mtandaoni (EN) &#8599;
           </a>
           <a href="/research/" class="btn-mono-outline">Mchoro Kamili wa Utafiti (EN) &rarr;</a>
@@ -397,7 +397,7 @@ const swResearchSchema = {
           {datasetsSw.map((d) => (
             <div class="ds-card">
               <h3>
-                <a href={d.href} target="_blank" rel="noopener" class="inline-link">
+                <a href={d.href} target="_blank" rel="noopener noreferrer" class="inline-link">
                   {d.code} &#8599;
                 </a>
               </h3>

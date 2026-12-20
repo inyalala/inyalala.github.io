@@ -5,7 +5,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { PROFILE } from '../../data/profile';
 import metrics from '../../data/scholar-metrics.json';
 import { getImageDim } from '../../data/media';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const iitmzDim = getImageDim('/images/brand/iitmz-logo.webp', 857, 291);
 const saailLogoDim = getImageDim('/images/brand/saail-lab-logo.png', 500, 500);
@@ -53,7 +53,7 @@ const mediaSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(mediaSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(mediaSchema)} />
   </Fragment>
 
   <MonographRail currentPage="media-kit" />

@@ -8,7 +8,7 @@ import { COURSES } from '../../data/courses';
 import { SW_COURSES_MAP } from '../../data/sw-courses';
 import { WRITING_POSTS } from '../../data/writing';
 import metrics from '../../data/scholar-metrics.json';
-import { personEntity, webPageEntity, websiteEntity, breadcrumbList } from '../../data/schema';
+import { personEntity, webPageEntity, websiteEntity, breadcrumbList, safeJsonLd } from '../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/';
 const activeCourses = COURSES.filter((c) => c.status === 'active');
@@ -56,7 +56,7 @@ const swSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swSchema)} />
   </Fragment>
 
   <MonographRail currentPage="home" lang="sw" />
@@ -73,7 +73,7 @@ const swSchema = {
             <div class="sw-affils">
               <p>
                 Kitivo cha Uhandisi na Sayansi,{' '}
-                <a href="https://www.iitmz.ac.in/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://www.iitmz.ac.in/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   Chuo Kikuu cha IIT Madras Zanzibar
                 </a>
               </p>
@@ -83,7 +83,7 @@ const swSchema = {
               <p>Mtafiti Shirikishi, Kituo cha Wadhwani (WSAI), IIT Madras, Chennai</p>
               <p>
                 Mwanzilishi na Mkurugenzi wa Utafiti,{' '}
-                <a href="https://saaillab.github.io/" target="_blank" rel="noopener" class="inline-link">
+                <a href="https://saaillab.github.io/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   Maabara ya SAAIL (EN) &#8599;
                 </a>
               </p>
@@ -96,7 +96,7 @@ const swSchema = {
             <div class="sw-actions">
               <a href="/sw/publications/" class="btn-mono">Machapisho ({PUBLICATIONS.length}) &rarr;</a>
               <a href="/sw/courses/" class="btn-mono-outline">Kozi na Slaidi ({COURSES.length})</a>
-              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="btn-mono-outline">Pakua CV (PDF) &#8599;</a>
+              <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" class="btn-mono-outline">Pakua CV (PDF) &#8599;</a>
               <a href="/" class="text-action">Switch to English Edition &rarr;</a>
             </div>
           </div>
@@ -169,7 +169,7 @@ const swSchema = {
               Kwa ushirikiano na Shirika la Biashara la Taifa Zanzibar (<strong>ZSTC</strong>) huko Saateni, tumeunda mkusanyiko wa picha 4,603 za <a href="#gloss-karafuu" class="gloss-ref" aria-expanded="false" aria-controls="glossPopover">karafuu</a> (<strong>CLOVES-4603</strong>) na mfumo wa uchambuzi wa hatua mbili unaopima ubora wa karafuu kwa uwazi (99.45% macro-F1). Sambamba na hayo, mradi wa <strong>CashewAI</strong> unaofadhiliwa na IC&amp;SR IIT Madras unalenga kutambua magonjwa ya mikorosho Tanzania Bara.
             </p>
             <p class="sw-link-row">
-              <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener" class="text-action">Jaribu Mfumo wa Karafuu Mtandaoni (EN) &#8599;</a>
+              <a href="https://saaillab.github.io/tools/#live-demo" target="_blank" rel="noopener noreferrer" class="text-action">Jaribu Mfumo wa Karafuu Mtandaoni (EN) &#8599;</a>
               <a href="/sw/research/" class="text-action">Soma Ajenda ya Utafiti &rarr;</a>
             </p>
           </article>
@@ -181,7 +181,7 @@ const swSchema = {
             </p>
             <p class="sw-link-row">
               <a href="/writing/kiunguja-swahili-coastal-dialect-nlp/" class="text-action">Soma Makala ya Lahaja za Kiswahili (EN) &rarr;</a>
-              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener" class="text-action">Mradi wa Kiswahili Dira (EN) &#8599;</a>
+              <a href="https://saaillab.github.io/projects/swahili-dira/" target="_blank" rel="noopener noreferrer" class="text-action">Mradi wa Kiswahili Dira (EN) &#8599;</a>
             </p>
           </article>
 
@@ -192,7 +192,7 @@ const swSchema = {
             </p>
             <p class="sw-link-row">
               <a href="/writing/accuracy-mirages-field-agricultural-ai/" class="text-action">Kwa Nini Usahihi wa Maabara Hushindwa Shambani (EN) &rarr;</a>
-              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener" class="text-action">Chapisho la DGS-Bench (EN) &#8599;</a>
+              <a href="https://saaillab.github.io/papers/dgs-bench/" target="_blank" rel="noopener noreferrer" class="text-action">Chapisho la DGS-Bench (EN) &#8599;</a>
             </p>
           </article>
 
@@ -202,7 +202,7 @@ const swSchema = {
               Tukishirikiana na Chuo Kikuu cha Penn State (Marekani) na Kituo cha <strong>CPHK Pemba</strong>, tunasimamia tafiti nne za shahada ya uzamivu (PhD) zinazochambua picha 9,883 za <a href="#gloss-kondo-la-uzazi" class="gloss-ref" aria-expanded="false" aria-controls="glossPopover">kondo la uzazi</a> (<strong>PlacentaVision</strong>) pamoja na modeli za ubashiri zinazofafanua hatari ya kuzaliwa kabla ya wakati ili kuwasaidia wataalamu wa afya hospitalini.
             </p>
             <p class="sw-link-row">
-              <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener" class="text-action">Mradi wa PlacentaVision (EN) &#8599;</a>
+              <a href="https://saaillab.github.io/projects/placentavision/" target="_blank" rel="noopener noreferrer" class="text-action">Mradi wa PlacentaVision (EN) &#8599;</a>
               <a href="/writing/zanzibar-seaweed-blue-economy-field-notes/" class="text-action">Makala za Uwandani Zanzibar (EN) &rarr;</a>
             </p>
           </article>

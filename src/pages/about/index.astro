@@ -4,7 +4,7 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { PROFILE } from '../../data/profile';
 import metrics from '../../data/scholar-metrics.json';
-import { breadcrumbList, personEntity, websiteEntity } from '../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../data/schema';
 
 const aboutSchema = {
   '@context': 'https://schema.org',
@@ -44,7 +44,7 @@ const aboutSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(aboutSchema)} />
   </Fragment>
 
   <MonographRail currentPage="about" />
@@ -61,9 +61,9 @@ const aboutSchema = {
             <h1 class="page-title">{PROFILE.fullTitle}</h1>
             <p class="page-lead">{PROFILE.bios.long}</p>
             <div class="about-actions">
-              <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="btn-mono">Download Full CV (PDF) &#8599;</a>
+              <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" class="btn-mono">Download Full CV (PDF) &#8599;</a>
               <a href="/media-kit/" class="btn-mono-outline">Press &amp; Media Kit &rarr;</a>
-              <button type="button" class="btn-mono-outline no-print" onclick="window.print()">Print Dossier</button>
+              <button id="printDossierBtn" type="button" class="btn-mono-outline no-print">Print Dossier</button>
               <a href="/faq/" class="text-action">Read FAQ &rarr;</a>
             </div>
           </div>
@@ -144,7 +144,7 @@ const aboutSchema = {
             <span class="mono-eyebrow">Verification &amp; Output Snapshot (Updated {metrics.updatedAt})</span>
             <p class="snap-line tabular-nums">
               {metrics.citations.toLocaleString()} Google Scholar citations &middot; h-index {metrics.hIndex} &middot; i10-index {metrics.i10Index} &middot; {metrics.totalWorks} published and accepted works ({metrics.journalArticles} journal articles, {metrics.conferencePapers} conference papers, {metrics.openAccessCount} Open Access) &middot; ORCID{' '}
-              <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener" class="inline-link nowrap-link">0000-0002-7969-437X &#8599;</a>
+              <a href="https://orcid.org/0000-0002-7969-437X" target="_blank" rel="noopener noreferrer" class="inline-link nowrap-link">0000-0002-7969-437X &#8599;</a>
             </p>
             <p class="snap-actions">
               <a href="/work-with-me/" class="text-action">Collaboration &amp; Mentorship &rarr;</a>
@@ -160,7 +160,7 @@ const aboutSchema = {
         <span class="mono-eyebrow">Editorial Boards, Program Committees &amp; Reviewing</span>
         <div class="section-bar">
           <h2 class="section-h">Professional Service &amp; Peer Review</h2>
-          <a href={PROFILE.cvUrl} target="_blank" rel="noopener" class="text-action">Full CV (Dec 2026 PDF) &#8599;</a>
+          <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" class="text-action">Full CV (Dec 2026 PDF) &#8599;</a>
         </div>
 
         <div class="service-tree">
@@ -171,7 +171,7 @@ const aboutSchema = {
                 <li>
                   <span class="service-main">
                     {item.url ? (
-                      <a href={item.url} target="_blank" rel="noopener" class="inline-link">{item.title} &#8599;</a>
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="inline-link">{item.title} &#8599;</a>
                     ) : (
                       item.title
                     )}
@@ -232,7 +232,7 @@ const aboutSchema = {
                 <p>{aw.detail}</p>
                 {aw.url && aw.linkLabel && (
                   <p style="margin-top: 0.35rem;">
-                    <a href={aw.url} target="_blank" rel="noopener" class="inline-link">
+                    <a href={aw.url} target="_blank" rel="noopener noreferrer" class="inline-link">
                       {aw.linkLabel} &#8599;
                     </a>
                   </p>
@@ -264,7 +264,7 @@ const aboutSchema = {
                 <span>{idItem.label}</span>
               </dt>
               <dd>
-                <a href={idItem.url} target="_blank" rel="noopener" class="inline-link tabular-nums">
+                <a href={idItem.url} target="_blank" rel="noopener noreferrer" class="inline-link tabular-nums">
                   {idItem.value} &#8599;
                 </a>
               </dd>
@@ -276,6 +276,13 @@ const aboutSchema = {
 
     <SiteFooter />
   </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      var printBtn = document.getElementById('printDossierBtn');
+      printBtn && printBtn.addEventListener('click', function () { window.print(); });
+    });
+  </script>
 </BaseLayout>
 
 <style>

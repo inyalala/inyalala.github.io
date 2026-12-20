@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import metrics from '../../../data/scholar-metrics.json';
-import { breadcrumbList, personEntity, websiteEntity } from '../../../data/schema';
+import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
 const pageUrl = 'https://inyalala.github.io/sw/faq/';
 
@@ -141,7 +141,7 @@ const swFaqSchema = {
   ]}
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(swFaqSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(swFaqSchema)} />
   </Fragment>
 
   <MonographRail currentPage="faq" lang="sw" />
