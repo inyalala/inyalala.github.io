@@ -71,6 +71,12 @@ const clickItems = [
           <button type="button" id="anCsvBtn" class="an-btn">Download CSV</button>
           <span id="anStatus" class="an-status tabular-nums" aria-live="polite">Loading live counters...</span>
         </div>
+        <div class="an-shortcuts" aria-label="Google Analytics and Search Console shortcuts">
+          <a href="https://analytics.google.com/analytics/web/#/p456133374/reports/intelligenthome" target="_blank" rel="noopener noreferrer" class="an-btn">GA4: Personal &#8599;</a>
+          <a href="https://analytics.google.com/analytics/web/#/p492504369/reports/intelligenthome" target="_blank" rel="noopener noreferrer" class="an-btn">GA4: SAAIL Lab &#8599;</a>
+          <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Finyalala.github.io%2F" target="_blank" rel="noopener noreferrer" class="an-btn">Search Console: Personal &#8599;</a>
+          <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fsaaillab.github.io%2F" target="_blank" rel="noopener noreferrer" class="an-btn">Search Console: SAAIL Lab &#8599;</a>
+        </div>
       </header>
 
       <section class="rule-section" style="padding-top: 0;">
@@ -379,14 +385,30 @@ const clickItems = [
     gap: 0.75rem 1rem;
     margin-top: 1.25rem;
   }
+  .an-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
   .an-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     padding: 0.48rem 0.9rem;
     border: 1px solid var(--rule-strong);
     background: var(--bg-surface);
     color: var(--text-primary);
+    text-decoration: none;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .an-btn:hover {
+    border-color: var(--accent-forest);
+    color: var(--accent-forest);
   }
   .an-btn-primary {
     background: var(--accent-forest);
