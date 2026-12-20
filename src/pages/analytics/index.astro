@@ -4,18 +4,14 @@ import MonographRail from '../../components/MonographRail.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { WRITING_POSTS } from '../../data/writing';
 
-const articleItems = [
-  ...WRITING_POSTS.filter((p) => p.slug === 'abcs-of-ai-in-agriculture'),
-  ...WRITING_POSTS.filter((p) => p.slug !== 'abcs-of-ai-in-agriculture')
-].map((p) => ({
+const articleItems = WRITING_POSTS.map((p) => ({
   slug: p.slug,
   pvKey: `pv-writing-${p.slug}`,
   clkKey: p.slug === 'abcs-of-ai-in-agriculture' ? 'clk-abcs-open' : `clk-writing-${p.slug}`,
   likeKey: `like-writing-${p.slug}`,
   shareKey: `clk-share-writing-${p.slug}`,
-  label: p.slug === 'abcs-of-ai-in-agriculture' ? 'The ABCs of AI in Agriculture (Pinned Primer)' : p.shortTitle || p.title,
-  path: `/writing/${p.slug}/`,
-  pinned: p.slug === 'abcs-of-ai-in-agriculture'
+  label: p.shortTitle || p.title,
+  path: `/writing/${p.slug}/`
 }));
 
 const sitePageItems = [
@@ -99,7 +95,7 @@ const clickItems = [
       </section>
 
       <section class="rule-section">
-        <span class="mono-eyebrow">I &middot; Articles Performance (ABCs Pinned First)</span>
+        <span class="mono-eyebrow">I &middot; Articles Performance (Highest to Lowest)</span>
         <h2 class="section-h" style="margin-bottom: 1rem;">Articles Performance (Views, Clicks, Likes &amp; Shares)</h2>
         <div class="an-table-wrap">
           <table class="an-table">
@@ -115,7 +111,7 @@ const clickItems = [
             </thead>
             <tbody id="anArticleRows">
               {articleItems.map((item) => (
-                <tr data-pv-key={item.pvKey} data-clk-key={item.clkKey} data-like-key={item.likeKey} data-share-key={item.shareKey} data-pinned={item.pinned ? 'true' : 'false'}>
+                <tr data-pv-key={item.pvKey} data-clk-key={item.clkKey} data-like-key={item.likeKey} data-share-key={item.shareKey}>
                   <td>{item.label}</td>
                   <td><code>{item.path}</code></td>
                   <td class="num-col tabular-nums" data-pv-cell>...</td>
@@ -256,13 +252,12 @@ const clickItems = [
             } else {
               artClkSum += clk;
             }
-            return { tr: tr, pv: pv, pinned: tr.getAttribute('data-pinned') === 'true' };
+            return { tr: tr, pv: pv, clk: clk, likes: likes, shares: shares };
           });
 
           artRecords
             .sort(function (a, b) {
-              if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-              return b.pv - a.pv;
+              return (b.pv - a.pv) || ((b.clk + b.likes + b.shares) - (a.clk + a.likes + a.shares));
             })
             .forEach(function (rec) {
               if (articleBody) articleBody.appendChild(rec.tr);
