@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "id": "2026-12-15-google-org-cultureseeds-cohort",
+      "date": "2026-12-15",
+      "dateRange": "15 December 2026",
+      "category": "Grant",
+      "featured": true,
+      "headline": "IIT Madras Zanzibar Joins Google.org $1M CultureSEEDS Global AI Safety Consortium",
+      "summary": "Google.org announced IIT Madras Zanzibar and SAAIL Lab among 10 research institutions worldwide in the $1 million CultureSEEDS global AI safety consortium, leading East African evaluations across Kiswahili, Amharic, agriculture, and regional physical safety alongside CeRAI at IIT Madras.",
+      "body": "On 15 December 2026, Google announced CultureSEEDS, a $1 million Google.org global AI safety consortium spanning 10 research institutions across Africa, Asia-Pacific, and Latin America, including both IIT Madras Zanzibar and CeRAI at IIT Madras. Led by Dr. Innocent Nyalala and SAAIL Lab, the East Africa workstream grounds AI safety evaluations beyond literal translation across Tanzanian and Zanzibari Kiswahili and Ethiopian Amharic in Phase 1, followed by Afaan Oromoo in Phase 2, spanning agriculture, everyday livelihoods, and regional physical safety. Working alongside 5 confirmed East African faculty advisors, SUZA, SUA, and Kenyan Kiswahili reviewers, our team has already curated a 70-entry East Africa catalog and a 54-entry safety taxonomy. By mid-2027, CultureSEEDS aims to deliver an open knowledge base of more than 500 expert-validated cultural seeds and open evaluation tools.",
+      "link": "https://saaillab.github.io/projects/cultureseeds/",
+      "linkLabel": "Explore CultureSEEDS Project Page",
+      "image": "/images/news/cultureseeds-google-org-2026.webp",
+      "imageAlt": "Google.org CultureSEEDS global AI safety consortium illustration highlighting East Africa, India, and worldwide partner regions",
+      "focal": "50% 50%",
+      "fit": "contain",
+      "source": "Google Official Announcement",
+      "sourceUrl": "https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/"
+    },
+    {
       "id": "2026-12-11-daraja-5-academic-perspective",
       "date": "2026-12-11",
       "dateRange": "11 December 2026",

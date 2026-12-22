@@ -34,6 +34,7 @@ export const GET: APIRoute = () => {
     `- **Official IITMZ Faculty Profile**: ${PROFILE.facultyProfileUrl}`,
     '',
     '## Signature Systems & Benchmarks',
+    '- **CultureSEEDS (Google.org $1M Global AI Safety Cohort)**: IIT Madras Zanzibar and SAAIL Lab lead East African culturally grounded AI safety evaluations across Kiswahili, Amharic, agriculture, and regional physical safety alongside CeRAI at IIT Madras (https://saaillab.github.io/projects/cultureseeds/)',
     '- **DGS-Bench**: Balanced agricultural evaluation benchmark (Deep Learning Indaba 2026 Best Poster Award, Lagos)',
     '- **CLOVES-4603 & ZSTC Compositional XAI**: Public Zanzibar commercial clove grading dataset (CVPR 2026 CV4A) and 99.45% F1 segmentation-first pipeline (ETRI Journal 2026)',
     '- **CARA-FM**: Resource-aware agricultural foundation models (PMLR Vol. 302; Deep Learning Indaba 2025 Best Poster Award, Kigali)',

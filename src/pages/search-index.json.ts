@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { PUBLICATIONS } from '../data/publications';
 import { COURSES } from '../data/courses';
 import { WRITING_POSTS } from '../data/writing';
+import { ABCS_ENTRIES } from '../data/abcs-agriculture';
 import { THESES } from '../data/theses';
 import newsData from '../data/news.json';
 
@@ -103,9 +104,51 @@ export const GET: APIRoute = () => {
     {
       group: 'Pages',
       title: 'Research Agenda & Grants',
-      meta: 'CashewAI · Agriculture · Swahili NLP · Health ML',
+      meta: 'CultureSEEDS · CashewAI · Agriculture · Swahili NLP · Health ML',
       url: '/research/',
-      keywords: 'research pillars grants cashewai cloves zstc placentavision datasets'
+      keywords: 'research pillars grants cultureseeds google.org ai safety cashewai cloves zstc placentavision datasets'
+    },
+    {
+      group: 'Pages',
+      title: 'CultureSEEDS: East Africa AI Safety Consortium',
+      meta: 'Google.org $1M Global Cohort · Kiswahili · Amharic · Agriculture',
+      url: '/research/#cultureseeds',
+      keywords: 'cultureseeds google.org google deepmind ai safety cultural seeds kiswahili amharic afaan oromoo zanzibar cerai iit madras saail'
+    },
+    {
+      group: 'Pages',
+      title: 'CashewAI: Smallholder Cashew Scouting',
+      meta: 'IC&SR IIT Madras · ERP 2026-27 · Tanzania',
+      url: '/research/#cashewai',
+      keywords: 'cashewai cashew scouting foliar disease pest yield ic&sr mtwara tanzania smallholder'
+    },
+    {
+      group: 'Pages',
+      title: 'CLOVES-4603 & Compositional XAI',
+      meta: 'ETRI Journal 2026 · CVPR 2026 V4A · ZSTC Zanzibar',
+      url: '/research/#agriculture',
+      keywords: 'cloves 4603 zstc clove grading compositional xai saliency etri cvpr u-net resnet zanzibar'
+    },
+    {
+      group: 'Pages',
+      title: 'DGS-Bench Deployment-Gap Suite',
+      meta: 'Deep Learning Indaba 2026 · Best Poster Award',
+      url: '/research/#responsible',
+      keywords: 'dgs-bench dgs bench accuracy mirage deployment gap cassava deep learning indaba best poster'
+    },
+    {
+      group: 'Pages',
+      title: 'CARA-FM Resource-Aware Agricultural Models',
+      meta: 'PMLR Vol. 302 · Deep Learning Indaba 2025 Best Poster',
+      url: '/research/#carafm',
+      keywords: 'cara-fm pmlr 302 agricultural foundation model edge android quantization resource constrained'
+    },
+    {
+      group: 'Pages',
+      title: 'PlacentaVision Clinical Imaging Consortium',
+      meta: 'Penn State & CPHK Pemba · Maternal & Neonatal ML',
+      url: '/research/#healthcare',
+      keywords: 'placentavision placenta cphk pemba penn state maternal health neonatal ultrasound shap bafnet'
     },
     {
       group: 'Pages',
@@ -190,12 +233,16 @@ export const GET: APIRoute = () => {
   }
 
   for (const w of WRITING_POSTS) {
+    const abcsExtra = w.slug === 'abcs-of-ai-in-agriculture'
+      ? ` ${ABCS_ENTRIES.map((e) => `${e.letter} ${e.title} ${e.category}`).join(' ')}`
+      : '';
+    const headingText = (w.headings || []).map((h) => h.text).join(' ');
     entries.push({
       group: 'Writing',
       title: w.title,
       meta: `${w.category} · ${w.date}`,
       url: `/writing/${w.slug}/`,
-      keywords: `${w.title} ${w.summary} ${(w.tags || []).join(' ')}`.toLowerCase()
+      keywords: `${w.title} ${w.summary} ${(w.tags || []).join(' ')} ${(w.keywords || []).join(' ')} ${headingText}${abcsExtra}`.toLowerCase()
     });
   }
 
@@ -205,7 +252,7 @@ export const GET: APIRoute = () => {
       title: n.headline,
       meta: `${n.category} · ${n.dateRange || n.date}`,
       url: `/news/#${n.id}`,
-      keywords: `${n.headline} ${n.summary} ${n.category} ${n.dateRange || ''}`.toLowerCase()
+      keywords: `${n.headline} ${n.summary} ${n.body || ''} ${n.category} ${n.dateRange || ''}`.toLowerCase()
     });
   }
 

@@ -97,7 +97,7 @@ CAUSAL_CONCESSIVE_RE = re.compile(
 PROHIBITED_LITERAL_RE = re.compile(
     r"egerton\.ac\.ke|School of Science and Engineering|\u2014|&mdash;|&#8212;|&#x2014;|"
     r"Maseno University|Zetech University|The East African University|Kabarak University|\[object Object\]|"
-    r"cloves-etri2026-abstract|cropguardnet-architecture|CultureSEEDS|Google\.org|\bunrestricted\b|FedSeaweed",
+    r"cloves-etri2026-abstract|cropguardnet-architecture|\bunrestricted\b|FedSeaweed",
     re.IGNORECASE,
 )
 
@@ -397,10 +397,10 @@ def audit_dist(ci_mode: bool = False) -> dict:
             errors.append("[dist] publications/index.html still contains placeholder thesis notice")
 
     writing_posts = [p for p in (SITE_DIST / "writing").glob("*/index.html")]
-    if not ci_mode and len(writing_posts) != 9:
-        errors.append(f"[dist/writing] Expected 9 writing post pages, found {len(writing_posts)}")
-    elif ci_mode and len(writing_posts) < 9:
-        errors.append(f"[dist/writing] Expected >= 9 writing post pages, found {len(writing_posts)}")
+    if not ci_mode and len(writing_posts) != 10:
+        errors.append(f"[dist/writing] Expected 10 writing post pages, found {len(writing_posts)}")
+    elif ci_mode and len(writing_posts) < 10:
+        errors.append(f"[dist/writing] Expected >= 10 writing post pages, found {len(writing_posts)}")
 
     for path in html_files:
         rel = path.relative_to(SITE_DIST).as_posix()

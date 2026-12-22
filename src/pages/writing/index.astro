@@ -103,7 +103,7 @@ const writingSchema = {
           {WRITING_POSTS.map((post) => {
             const thumb = post.image ? getThumbSrc(post.image) : '';
             const dim = thumb ? getImageDim(thumb, 640, 400) : { width: 640, height: 400 };
-            const searchBlob = `${post.title} ${post.summary} ${post.category} ${post.tags.join(' ')}`.toLowerCase();
+            const searchBlob = `${post.title} ${post.summary} ${post.category} ${post.tags.join(' ')} ${(post.keywords || []).join(' ')} ${(post.headings || []).map((h) => h.text).join(' ')}`.toLowerCase();
             return (
               <li
                 class="essay-row"

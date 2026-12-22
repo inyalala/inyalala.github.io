@@ -23,6 +23,24 @@ interface ResearchProject {
 
 const projects: ResearchProject[] = [
   {
+    id: 'cultureseeds',
+    title: 'CultureSEEDS: East Africa Culturally Grounded AI Safety',
+    venue: 'Google.org · $1M Global Cohort · 10 Institutions',
+    ongoing: true,
+    categories: ['ongoing', 'swahili', 'responsible'],
+    summary:
+      'Selected alongside CeRAI at IIT Madras among 10 institutions worldwide to lead East African culturally grounded AI safety evaluations across Kiswahili, Amharic, Afaan Oromoo, agriculture, and regional physical safety.',
+    image: '/images/news/cultureseeds-google-org-2026.webp',
+    imageAlt: 'Google.org CultureSEEDS global AI safety consortium illustration highlighting East Africa, India, and worldwide partner regions',
+    caption: 'CultureSEEDS East Africa workstream targeting 500+ expert-validated cultural seeds and open evaluation tools by mid-2027.',
+    fit: 'contain',
+    links: [
+      { label: 'SAAIL Project Page', href: 'https://saaillab.github.io/projects/cultureseeds/', external: true },
+      { label: 'Google Announcement', href: 'https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/', external: true },
+      { label: 'News Dispatch', href: '/news/#2026-12-15-google-org-cultureseeds-cohort', external: false }
+    ]
+  },
+  {
     id: 'agriculture',
     title: 'Compositional XAI for Zanzibar Clove Grading',
     venue: 'ETRI Journal 2026 · CVPR 2026 V4A · CLOVES-4603',
@@ -41,6 +59,7 @@ const projects: ResearchProject[] = [
     ]
   },
   {
+    id: 'cashewai',
     title: 'CashewAI: Phenology-Aware Smallholder Cashew Scouting',
     venue: 'IC&SR IIT Madras · ERP 2026-27 (Rs. 9.35 Lakhs)',
     ongoing: true,
@@ -75,6 +94,7 @@ const projects: ResearchProject[] = [
     ]
   },
   {
+    id: 'carafm',
     title: 'CARA-FM: Resource-Aware Agricultural Foundation Models',
     venue: 'PMLR Vol. 302 · Deep Learning Indaba 2025 Best Poster',
     ongoing: true,
@@ -169,6 +189,7 @@ const researchFilters = [
 ];
 
 const partners = [
+  { region: 'Global Consortium (10 Institutions)', name: 'Google.org CultureSEEDS AI Safety Cohort', scope: 'East African culturally grounded AI safety (Kiswahili, Amharic, agriculture) alongside CeRAI IIT Madras' },
   { region: 'Zanzibar, Tanzania', name: 'Zanzibar State Trading Corporation (ZSTC)', scope: 'CLOVES-4603, ZSTC-Clove-V1 & Ubora-AI grading prototype' },
   { region: 'Pemba & India', name: 'Center for Public Health Kinetics (CPHK)', scope: 'Four co-supervised PhD studies in maternal & neonatal clinical ML' },
   { region: 'Chennai, India', name: 'Wadhwani School of Data Science & AI, IIT Madras', scope: 'CARA-FM (PMLR 302) & Global South AI sovereignty (AAAI 2026)' },
@@ -269,6 +290,13 @@ const researchSchema = {
         <span class="mono-eyebrow">Funded Projects &amp; Recent Recognition</span>
         <h2 class="section-h" style="margin-bottom: 1.15rem;">Active Grants &amp; Selected Honors</h2>
         <div class="grants-ledger">
+          <article class="grant-row">
+            <span class="grant-k">Google.org &middot; $1M Global Cohort &middot; 2026-27</span>
+            <h3>CultureSEEDS: East Africa AI Safety Consortium</h3>
+            <p>
+              IIT Madras Zanzibar and SAAIL Lab represent 1 of 10 selected institutions worldwide, leading East African culturally grounded AI safety evaluations across Tanzanian and Zanzibari Kiswahili, Amharic, Afaan Oromoo, agriculture, and regional physical safety alongside CeRAI at IIT Madras.
+            </p>
+          </article>
           <article class="grant-row">
             <span class="grant-k">IC&amp;SR IIT Madras &middot; ERP 2026-27</span>
             <h3>CashewAI: Smallholder Cashew Scouting (Rs. 9.35 Lakhs)</h3>

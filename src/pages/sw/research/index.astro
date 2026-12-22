@@ -24,6 +24,24 @@ interface SwResearchProject {
 
 const projectsSw: SwResearchProject[] = [
   {
+    id: 'cultureseeds',
+    title: 'CultureSEEDS: Usalama wa AI Afrika Mashariki',
+    venue: 'Google.org · Muungano wa Kimataifa wa $1M · Taasisi 10',
+    ongoing: true,
+    categories: ['ongoing', 'swahili', 'responsible'],
+    summary:
+      'IIT Madras Zanzibar na Maabara ya SAAIL pamoja na CeRAI ya IIT Madras zinaongoza tathmini za usalama wa AI katika Kiswahili, Kiamhariki, Afaan Oromoo, kilimo, na usalama wa kijamii Afrika Mashariki.',
+    image: '/images/news/cultureseeds-google-org-2026.webp',
+    imageAlt: 'Mchoro wa Google.org CultureSEEDS unaoonyesha Afrika Mashariki, India, na washirika wa kimataifa',
+    caption: 'CultureSEEDS inalenga kujenga zaidi ya mbegu 500 za kitamaduni zilizothibitishwa na wataalamu na zana wazi za tathmini ifikapo katikati ya 2027.',
+    fit: 'contain',
+    links: [
+      { label: 'Ukurasa wa Mradi (EN)', href: 'https://saaillab.github.io/projects/cultureseeds/', external: true },
+      { label: 'Tangazo la Google', href: 'https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/', external: true },
+      { label: 'Taarifa ya Habari', href: '/news/#2026-12-15-google-org-cultureseeds-cohort', external: false }
+    ]
+  },
+  {
     id: 'kilimo',
     title: 'Uwazi wa AI (XAI) katika Uwekaji Daraja wa Karafuu za Zanzibar',
     venue: 'ETRI Journal 2026 · CVPR 2026 V4A · CLOVES-4603',
@@ -290,6 +308,13 @@ const swResearchSchema = {
         <span class="mono-eyebrow">Miradi Iliyofadhiliwa na Tuzo za Hivi Karibuni</span>
         <h2 class="section-h" style="margin-bottom: 1.15rem;">Ruzuku Hai za Utafiti na Tuzo</h2>
         <div class="grants-ledger">
+          <article class="grant-row">
+            <span class="grant-k">Google.org &middot; Muungano wa Kimataifa $1M &middot; 2026-27</span>
+            <h3>CultureSEEDS: Usalama wa AI Afrika Mashariki</h3>
+            <p>
+              IIT Madras Zanzibar na Maabara ya SAAIL ni moja ya taasisi 10 duniani zinazoongoza tathmini za usalama wa AI katika Kiswahili cha Tanzania na Zanzibar, Kiamhariki, Afaan Oromoo, kilimo, na usalama wa kijamii pamoja na CeRAI ya IIT Madras.
+            </p>
+          </article>
           <article class="grant-row">
             <span class="grant-k">IC&amp;SR IIT Madras &middot; ERP 2026-27</span>
             <h3>CashewAI: Ufuatiliaji wa Mikorosho (Rupia Laki 9.35)</h3>

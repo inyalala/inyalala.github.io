@@ -87,6 +87,10 @@
     "height": 1080,
     "width": 1080
   },
+  "/images/news/cultureseeds-google-org-2026.webp": {
+    "height": 750,
+    "width": 1200
+  },
   "/images/news/daraja-5-academic-perspective-2026.webp": {
     "height": 787,
     "width": 1400
@@ -495,9 +499,17 @@
     "height": 287,
     "width": 640
   },
+  "/images/thumbs/news/cultureseeds-google-org-2026.webp": {
+    "height": 300,
+    "width": 480
+  },
   "/images/thumbs/writing/abcs-ai-agriculture-hero.webp": {
     "height": 480,
     "width": 640
+  },
+  "/images/thumbs/writing/agri-dataset-split-leakage.webp": {
+    "height": 300,
+    "width": 480
   },
   "/images/thumbs/writing/github-git-student-guide.webp": {
     "height": 300,
@@ -638,6 +650,10 @@
   "/images/writing/abcs-ai-agriculture-hero.webp": {
     "height": 780,
     "width": 1040
+  },
+  "/images/writing/agri-dataset-split-leakage.webp": {
+    "height": 750,
+    "width": 1200
   },
   "/images/writing/github-git-student-guide.webp": {
     "height": 750,
