@@ -1,6 +1,73 @@
 {
   "items": [
     {
+      "slug": "aaiac-2026-solar-irradiance",
+      "title": "A Physics-Informed Random Forest Framework for Multi-Decadal Solar Irradiance Forecasting in Tanzanian Off-Grid Mini-Grids",
+      "shortTitle": "Solar Irradiance Forecasting (AAIAC 2026 IEEE)",
+      "authors": [
+        "Patrick Vincent Ndowo",
+        "Innocent Nyalala"
+      ],
+      "venue": "2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC), IEEE",
+      "venueShort": "AAIAC 2026 (IEEE)",
+      "year": 2026,
+      "month": "Dec",
+      "dateISO": "2026-12-26",
+      "category": "conference",
+      "status": "Accepted · IEEE Copyright Completed (eCF 1282401)",
+      "award": "",
+      "impactFactor": "",
+      "citations": 0,
+      "isSaailLab": true,
+      "openAccess": false,
+      "doi": "",
+      "paperUrl": "",
+      "codeUrl": "",
+      "datasetUrl": "",
+      "saailPaperUrl": "https://saaillab.github.io/papers/aaiac-2026-solar-irradiance/",
+      "tldr": "Combines physical solar geometry constraints with Random Forest regression for multi-decadal solar irradiance forecasting in Tanzanian off-grid mini-grids.",
+      "topics": [
+        "Energy",
+        "Machine Learning",
+        "East Africa",
+        "Tanzania"
+      ],
+      "bibtex": "@inproceedings{ndowo2026solar,\n  title={A Physics-Informed Random Forest Framework for Multi-Decadal Solar Irradiance Forecasting in Tanzanian Off-Grid Mini-Grids},\n  author={Ndowo, Patrick Vincent and Nyalala, Innocent},\n  booktitle={2026 Second International Conference on the Advancements of Artificial Intelligence in African Context (AAIAC)},\n  publisher={IEEE},\n  year={2026},\n  note={Accepted; IEEE eCF Paper ID 1282401}\n}"
+    },
+    {
+      "slug": "jems-2026-digital-transformation-ssa",
+      "title": "Between Promise and Practice: Institutional Drivers and Barriers to Digital Transformation in Sub-Saharan African Smallholder Agriculture",
+      "shortTitle": "Digital Transformation in SSA Agriculture (JEMS 2026)",
+      "authors": [
+        "Innocent Nyalala"
+      ],
+      "venue": "Journal of Economics and Management Sciences (JEMS), Vol. 26, Issue 02, University of Setif 1 (ASJP)",
+      "venueShort": "JEMS 2026",
+      "year": 2026,
+      "month": "Dec",
+      "dateISO": "2026-12-03",
+      "category": "journal",
+      "status": "Accepted · ASJP ID 2771682",
+      "award": "",
+      "impactFactor": "",
+      "citations": 0,
+      "isSaailLab": true,
+      "openAccess": true,
+      "doi": "",
+      "paperUrl": "",
+      "codeUrl": "",
+      "datasetUrl": "",
+      "saailPaperUrl": "https://saaillab.github.io/papers/jems-2026-digital-transformation-ssa/",
+      "tldr": "Synthesizes peer-reviewed literature and official policy documents using a PRISMA-guided review to map institutional drivers and barriers behind digital transformation in Sub-Saharan African smallholder agriculture.",
+      "topics": [
+        "Agriculture",
+        "Policy",
+        "Digital Transformation",
+        "East Africa"
+      ],
+      "bibtex": "@article{nyalala2026jems,\n  title={Between Promise and Practice: Institutional Drivers and Barriers to Digital Transformation in Sub-Saharan African Smallholder Agriculture},\n  author={Nyalala, Innocent},\n  journal={Journal of Economics and Management Sciences},\n  volume={26},\n  number={2},\n  year={2026},\n  note={Accepted; ASJP ID 2771682}\n}"
+    },
+    {
       "slug": "dgs-bench",
       "title": "DGS-Bench: Measuring the Deployment Gap in African Agricultural AI Requires Balanced Metrics: A Cassava Case Study",
       "shortTitle": "DGS-Bench (DLI 2026 Best Poster)",

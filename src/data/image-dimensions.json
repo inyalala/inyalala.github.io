@@ -83,13 +83,13 @@
     "height": 1400,
     "width": 990
   },
-  "/images/news/cvpr-cloves-2026.webp": {
-    "height": 1080,
-    "width": 1080
-  },
   "/images/news/cultureseeds-google-org-2026.webp": {
     "height": 750,
     "width": 1200
+  },
+  "/images/news/cvpr-cloves-2026.webp": {
+    "height": 1080,
+    "width": 1080
   },
   "/images/news/daraja-5-academic-perspective-2026.webp": {
     "height": 787,
@@ -174,6 +174,10 @@
   "/images/news/publication-compag-2025.webp": {
     "height": 1058,
     "width": 1106
+  },
+  "/images/news/saail-2026-wrapped.webp": {
+    "width": 1200,
+    "height": 1501
   },
   "/images/news/tais2026-oxford-framework.webp": {
     "height": 538,
@@ -367,6 +371,10 @@
     "height": 707,
     "width": 500
   },
+  "/images/thumbs/news/cultureseeds-google-org-2026.webp": {
+    "height": 300,
+    "width": 480
+  },
   "/images/thumbs/news/cvpr-cloves-2026.webp": {
     "height": 640,
     "width": 640
@@ -447,6 +455,10 @@
     "height": 612,
     "width": 640
   },
+  "/images/thumbs/news/saail-2026-wrapped.webp": {
+    "width": 480,
+    "height": 601
+  },
   "/images/thumbs/news/tais2026-oxford-framework.webp": {
     "height": 287,
     "width": 640
@@ -499,21 +511,9 @@
     "height": 287,
     "width": 640
   },
-  "/images/thumbs/news/cultureseeds-google-org-2026.webp": {
-    "height": 300,
-    "width": 480
-  },
   "/images/thumbs/writing/abcs-ai-agriculture-hero.webp": {
     "height": 480,
     "width": 640
-  },
-  "/images/thumbs/writing/agri-dataset-split-leakage.webp": {
-    "height": 300,
-    "width": 480
-  },
-  "/images/thumbs/writing/github-git-student-guide.webp": {
-    "height": 300,
-    "width": 480
   },
   "/images/thumbs/writing/abcs/a-autonomous-tractors.webp": {
     "height": 250,
@@ -619,6 +619,18 @@
     "height": 250,
     "width": 400
   },
+  "/images/thumbs/writing/agri-dataset-split-leakage.webp": {
+    "height": 300,
+    "width": 480
+  },
+  "/images/thumbs/writing/github-git-student-guide.webp": {
+    "height": 300,
+    "width": 480
+  },
+  "/images/thumbs/writing/int8-onnx-android-vision.webp": {
+    "width": 480,
+    "height": 300
+  },
   "/images/thumbs/writing/kiunguja-swahili-zanzibar.webp": {
     "height": 427,
     "width": 640
@@ -650,14 +662,6 @@
   "/images/writing/abcs-ai-agriculture-hero.webp": {
     "height": 780,
     "width": 1040
-  },
-  "/images/writing/agri-dataset-split-leakage.webp": {
-    "height": 750,
-    "width": 1200
-  },
-  "/images/writing/github-git-student-guide.webp": {
-    "height": 750,
-    "width": 1200
   },
   "/images/writing/abcs/a-autonomous-tractors.webp": {
     "height": 600,
@@ -762,6 +766,18 @@
   "/images/writing/abcs/z-zone-mapping.webp": {
     "height": 600,
     "width": 960
+  },
+  "/images/writing/agri-dataset-split-leakage.webp": {
+    "height": 750,
+    "width": 1200
+  },
+  "/images/writing/github-git-student-guide.webp": {
+    "height": 750,
+    "width": 1200
+  },
+  "/images/writing/int8-onnx-android-vision.webp": {
+    "width": 1200,
+    "height": 750
   },
   "/images/writing/kiunguja-swahili-zanzibar.webp": {
     "height": 747,

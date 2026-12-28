@@ -117,6 +117,28 @@ export const GET: APIRoute = () => {
     },
     {
       group: 'Pages',
+      title: 'FedSeaweed: Blue Economy Seaweed Sensing',
+      meta: 'WSAI ERP · Rs. 15 Lakhs · Zanzibar',
+      url: '/research/#fedseaweed',
+      keywords: 'fedseaweed seaweed ice-ice disease federated learning blue economy zanzibar wsai erp'
+    },
+    {
+      group: 'Pages',
+      title: 'Storytelling & Machine Learning (CISoC)',
+      meta: 'CISoC IIT Madras · 1 of 3 Faculty Awards · Rs. 10 Lakhs',
+      url: '/research/#cisoc',
+      keywords: 'cisoc storytelling machine learning cultural preservation hope mccoy east africa swahili'
+    },
+    {
+      group: 'Pages',
+      title: 'SAAIL Lab 2026 Wrapped',
+      meta: 'Annual Review · 11 Papers · 4 Grants · 15 Researchers',
+      url: 'https://saaillab.github.io/wrapped/2026/',
+      external: true,
+      keywords: 'saail lab 2026 wrapped annual report year in review pdf deck slides milestones'
+    },
+    {
+      group: 'Pages',
       title: 'CashewAI: Smallholder Cashew Scouting',
       meta: 'IC&SR IIT Madras · ERP 2026-27 · Tanzania',
       url: '/research/#cashewai',

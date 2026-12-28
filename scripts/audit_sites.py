@@ -97,7 +97,7 @@ CAUSAL_CONCESSIVE_RE = re.compile(
 PROHIBITED_LITERAL_RE = re.compile(
     r"egerton\.ac\.ke|School of Science and Engineering|\u2014|&mdash;|&#8212;|&#x2014;|"
     r"Maseno University|Zetech University|The East African University|Kabarak University|\[object Object\]|"
-    r"cloves-etri2026-abstract|cropguardnet-architecture|\bunrestricted\b|FedSeaweed",
+    r"cloves-etri2026-abstract|cropguardnet-architecture|\bunrestricted\b",
     re.IGNORECASE,
 )
 
@@ -148,16 +148,16 @@ def check_data_invariants(errors: list[str], ci_mode: bool = False) -> dict:
     if not ci_mode:
         if cit < 1281:
             errors.append(f"[data] scholar-metrics.json citations={cit} < 1281")
-        if tw != 36:
-            errors.append(f"[data] scholar-metrics.json totalWorks={tw} != 36")
-        if ja != 24:
-            errors.append(f"[data] scholar-metrics.json journalArticles={ja} != 24")
+        if tw != 38:
+            errors.append(f"[data] scholar-metrics.json totalWorks={tw} != 38")
+        if ja != 25:
+            errors.append(f"[data] scholar-metrics.json journalArticles={ja} != 25")
         if pw != 21:
             errors.append(f"[data] scholar-metrics.json priorWorksCount={pw} != 21")
         if sum(cpy.values()) < 1263:
             errors.append(f"[data] scholar-metrics.json sum(citationsPerYear)={sum(cpy.values())} < 1263")
-        if len(pub_items) != 36:
-            errors.append(f"[data] publications.json count={len(pub_items)} != 36")
+        if len(pub_items) != 38:
+            errors.append(f"[data] publications.json count={len(pub_items)} != 38")
 
     if not (SITE_ROOT / "src" / "data" / "theses.ts").exists():
         errors.append("[data] Missing src/data/theses.ts")
@@ -397,10 +397,10 @@ def audit_dist(ci_mode: bool = False) -> dict:
             errors.append("[dist] publications/index.html still contains placeholder thesis notice")
 
     writing_posts = [p for p in (SITE_DIST / "writing").glob("*/index.html")]
-    if not ci_mode and len(writing_posts) != 10:
-        errors.append(f"[dist/writing] Expected 10 writing post pages, found {len(writing_posts)}")
-    elif ci_mode and len(writing_posts) < 10:
-        errors.append(f"[dist/writing] Expected >= 10 writing post pages, found {len(writing_posts)}")
+    if not ci_mode and len(writing_posts) != 11:
+        errors.append(f"[dist/writing] Expected 11 writing post pages, found {len(writing_posts)}")
+    elif ci_mode and len(writing_posts) < 11:
+        errors.append(f"[dist/writing] Expected >= 11 writing post pages, found {len(writing_posts)}")
 
     for path in html_files:
         rel = path.relative_to(SITE_DIST).as_posix()
