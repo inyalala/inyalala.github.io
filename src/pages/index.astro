@@ -5,13 +5,16 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { PROFILE } from '../data/profile';
 import metrics from '../data/scholar-metrics.json';
 import newsData from '../data/news.json';
+import { getActiveNewsItems, isWrapped2026Live } from '../data/wrapped-window';
 import { COURSES } from '../data/courses';
 import { PUBLICATIONS } from '../data/publications';
 import { WRITING_POSTS } from '../data/writing';
 import { getImageDim, getThumbSrc } from '../data/media';
 import { personEntity, websiteEntity, safeJsonLd } from '../data/schema';
 
-const latestNews = [...newsData.items]
+const activeNewsItems = getActiveNewsItems(newsData.items);
+const showWrapped = isWrapped2026Live();
+const latestNews = [...activeNewsItems]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 4);
 
@@ -241,7 +244,14 @@ const schemaGraph = {
         <span class="mono-eyebrow">II &middot; Latest Updates</span>
         <div class="section-bar">
           <h2 class="section-h">Recent Dispatches</h2>
-          <a href="/news/" class="text-action">All {newsData.items.length} Updates &rarr;</a>
+          {showWrapped ? (
+            <div style="display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;">
+              <a href="https://saaillab.github.io/wrapped/2026/" target="_blank" rel="noopener noreferrer" class="text-action">2026 Wrapped &#8599;</a>
+              <a href="/news/" class="text-action">All {activeNewsItems.length} Updates &rarr;</a>
+            </div>
+          ) : (
+            <a href="/news/" class="text-action">All {activeNewsItems.length} Updates &rarr;</a>
+          )}
         </div>
 
         <div class="dispatch-list">

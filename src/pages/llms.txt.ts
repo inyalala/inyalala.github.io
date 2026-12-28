@@ -5,6 +5,7 @@ import { PUBLICATIONS } from '../data/publications';
 import { COURSES } from '../data/courses';
 import { THESES } from '../data/theses';
 import { WRITING_POSTS } from '../data/writing';
+import { isWrapped2026Live } from '../data/wrapped-window';
 
 export const GET: APIRoute = () => {
   const cCount = metrics.citations.toLocaleString('en-US');
@@ -37,6 +38,9 @@ export const GET: APIRoute = () => {
     '- **CultureSEEDS (Google.org $1M Global AI Safety Cohort)**: IIT Madras Zanzibar and SAAIL Lab lead East African culturally grounded AI safety evaluations across Kiswahili, Amharic, agriculture, and regional physical safety alongside CeRAI at IIT Madras (https://saaillab.github.io/projects/cultureseeds/)',
     '- **FedSeaweed (WSAI ERP, Rs. 15 Lakhs)**: Privacy-preserving federated few-shot learning for early-stage Ice-Ice disease detection in Zanzibar coastal seaweed farms (https://saaillab.github.io/projects/seaweed-blue-economy/)',
     '- **CISoC Storytelling & Machine Learning (Rs. 10 Lakhs, 1 of 3 Faculty Awards)**: Co-PI with Hope K. McCoy studying cultural preservation and machine learning in East Africa (https://saaillab.github.io/projects/swahili-dira/)',
+    ...(isWrapped2026Live()
+      ? ['- **SAAIL Lab 2026 Wrapped**: Annual review covering 11 peer-reviewed papers, 4 competitive grants, 15 researchers and alumni, and 39,000+ audited images (https://saaillab.github.io/wrapped/2026/)']
+      : []),
     '- **DGS-Bench**: Balanced agricultural evaluation benchmark (Deep Learning Indaba 2026 Best Poster Award, Lagos)',
     '- **CLOVES-4603 & ZSTC Compositional XAI**: Public Zanzibar commercial clove grading dataset (CVPR 2026 CV4A) and 99.45% F1 segmentation-first pipeline (ETRI Journal 2026)',
     '- **CARA-FM**: Resource-aware agricultural foundation models (PMLR Vol. 302; Deep Learning Indaba 2025 Best Poster Award, Kigali)',

@@ -5,6 +5,7 @@ import { WRITING_POSTS } from '../data/writing';
 import { ABCS_ENTRIES } from '../data/abcs-agriculture';
 import { THESES } from '../data/theses';
 import newsData from '../data/news.json';
+import { getActiveNewsItems } from '../data/wrapped-window';
 
 interface SearchEntry {
   group: 'Pages' | 'Publications' | 'Courses' | 'Writing' | 'News';
@@ -260,7 +261,7 @@ export const GET: APIRoute = () => {
     });
   }
 
-  for (const n of newsData.items) {
+  for (const n of getActiveNewsItems(newsData.items)) {
     entries.push({
       group: 'News',
       title: n.headline,

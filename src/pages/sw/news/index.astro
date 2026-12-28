@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MonographRail from '../../../components/MonographRail.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import newsData from '../../../data/news.json';
+import { getActiveNewsItems } from '../../../data/wrapped-window';
 import { getImageDim, getThumbSrc } from '../../../data/media';
 import { breadcrumbList, personEntity, websiteEntity, safeJsonLd } from '../../../data/schema';
 
@@ -193,7 +194,7 @@ const SW_NEWS_MAP: Record<string, { headline: string; body: string; linkLabel?: 
   }
 };
 
-const sortedItems = ([...newsData.items] as NewsEntry[]).sort((a, b) => b.date.localeCompare(a.date));
+const sortedItems = (getActiveNewsItems(newsData.items) as NewsEntry[]).sort((a, b) => b.date.localeCompare(a.date));
 
 const invitedTalksSw = [
   {

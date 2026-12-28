@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import newsData from '../data/news.json';
+import { getActiveNewsItems } from '../data/wrapped-window';
 import { WRITING_POSTS } from '../data/writing';
 import rawImageDims from '../data/image-dimensions.json';
 
@@ -32,7 +33,7 @@ function toAbsUrl(pathOrUrl: string): string {
 }
 
 export const GET: APIRoute = () => {
-  const newsEntries = newsData.items.map((it) => {
+  const newsEntries = getActiveNewsItems(newsData.items).map((it) => {
     const canonicalLink = `https://inyalala.github.io/news/#${it.id}`;
     const extLink = it.link ? toAbsUrl(it.link) : '';
     const rawIt = it as { image?: string; imageAlt?: string; gallery?: { src: string; alt?: string }[] };
