@@ -129,10 +129,10 @@ const collabSchema = {
           <div>
             <h2 class="section-h" style="margin-bottom: 0.75rem;">What to Include in Your First Message</h2>
             <p class="section-intro">
-              Writing directly to <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a> with a focused subject line keeps scheduling fast across time zones (EAT, UTC+3).
+              Route your inquiry directly to the right desk for a prompt response in East Africa Time, UTC+3: prospective MTech, PhD, and postdoc applicants write to <a href={`mailto:${PROFILE.labEmail}`} class="inline-link">{PROFILE.labEmail}</a>; industry placements and student internships write to <a href={`mailto:${PROFILE.placementEmail}`} class="inline-link">{PROFILE.placementEmail}</a>; academic, joint grant, field partnership, and speaking inquiries write to <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a>.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center;">
-              <a href={`mailto:${PROFILE.email}?subject=Collaboration%20or%20Supervision%20Inquiry`} class="btn-mono">
+              <a href={`mailto:${PROFILE.email}?subject=Collaboration%20or%20Speaking%20Inquiry`} class="btn-mono">
                 Email {PROFILE.email}
               </a>
               <a href="/contact/" class="text-action">Contact &amp; Campus Map &rarr;</a>
@@ -140,10 +140,11 @@ const collabSchema = {
           </div>
 
           <ul class="check-list">
-            <li>Prospective MTech/PhD students: attach your CV, transcript summary, GitHub/Scholar links, and one paragraph naming two SAAIL Lab papers closely related to your goals.</li>
-            <li>Research partners: specify target deadline, funding scheme (e.g., IC&amp;SR, NRF, Horizon, bilateral call), dataset availability, and shared deliverables.</li>
-            <li>Industry/NGO teams: outline deployment hardware, target commodity or clinic workflow, and desired timeline.</li>
-            <li>Invited speakers: share dates, format (in-person at Zanzibar/regional or remote), and audience background.</li>
+            <li>Prospective MTech/PhD/postdoc applicants to <a href={`mailto:${PROFILE.labEmail}`} class="inline-link">{PROFILE.labEmail}</a>: attach your CV, transcript summary, GitHub or Scholar links, and one paragraph naming two SAAIL Lab papers closely related to your goals.</li>
+            <li>Placements and internship teams to <a href={`mailto:${PROFILE.placementEmail}`} class="inline-link">{PROFILE.placementEmail}</a>: share role descriptions, cohort level, timeline, and compensation or stipend terms.</li>
+            <li>Research partners to <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a>: specify target deadline, funding scheme such as IC&amp;SR, NRF, Horizon, or bilateral calls, dataset availability, and shared deliverables.</li>
+            <li>Industry/NGO teams to <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a>: outline deployment hardware, target commodity or clinic workflow, and desired timeline.</li>
+            <li>Invited speakers and event organizers to <a href={`mailto:${PROFILE.email}`} class="inline-link">{PROFILE.email}</a>: share dates, format in Zanzibar or remote, and audience background.</li>
           </ul>
         </div>
       </section>

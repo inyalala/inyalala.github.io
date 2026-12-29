@@ -141,7 +141,19 @@ const swContactSchema = {
                 </div>
                 <div>
                   <dt>Maabara ya Utafiti</dt>
-                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">Maabara ya SAAIL ({PROFILE.labEmail}) &#8599;</a></dd>
+                  <dd>
+                    <a href={`mailto:${PROFILE.labEmail}`} class="inline-link">{PROFILE.labEmail}</a>
+                    <span aria-hidden="true"> &middot; </span>
+                    <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">Maabara ya SAAIL &#8599;</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Ajira na Mafunzo</dt>
+                  <dd>
+                    <a href={`mailto:${PROFILE.placementEmail}`} class="inline-link">{PROFILE.placementEmail}</a>
+                    <span aria-hidden="true"> &middot; </span>
+                    <a href="/sw/work-with-me/#placements" class="inline-link">Fursa za 2027 &rarr;</a>
+                  </dd>
                 </div>
                 <div>
                   <dt>Ofisi ya Kampasi</dt>

@@ -193,16 +193,17 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
       </>
     )}
 
-    <!-- Preload Self-Hosted Monograph Typography (Zero FOUT Flash) -->
+    <!-- Preload Self-Hosted Monograph Typography (All 10 Unique Faces for Zero FOUT & Zero CLS) -->
     <link rel="preload" href="/fonts/cormorant-garamond-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond-600-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    {preloadDisplayFonts && (
-      <>
-        <link rel="preload" href="/fonts/cormorant-garamond-600-italic.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/pinyon-script-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-      </>
-    )}
+    <link rel="preload" href="/fonts/ibm-plex-mono-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pinyon-script-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Day/Night Theme Initialization (Zero Flash) -->
     <script is:inline>
@@ -304,48 +305,24 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
   @font-face {
     font-family: 'Cormorant Garamond';
     font-style: italic;
-    font-weight: 400;
-    font-display: optional;
-    src: url(/fonts/cormorant-garamond-400-italic.woff2) format('woff2');
-    unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Cormorant Garamond';
-    font-style: italic;
-    font-weight: 600;
-    font-display: optional;
+    font-weight: 400 700;
+    font-display: block;
     src: url(/fonts/cormorant-garamond-600-italic.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: 'Cormorant Garamond';
     font-style: normal;
-    font-weight: 500;
-    font-display: optional;
-    src: url(/fonts/cormorant-garamond-500-normal.woff2) format('woff2');
-    unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Cormorant Garamond';
-    font-style: normal;
-    font-weight: 600;
-    font-display: optional;
+    font-weight: 400 700;
+    font-display: block;
     src: url(/fonts/cormorant-garamond-600-normal.woff2) format('woff2');
-    unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Cormorant Garamond';
-    font-style: normal;
-    font-weight: 700;
-    font-display: optional;
-    src: url(/fonts/cormorant-garamond-700-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
     font-family: 'IBM Plex Mono';
     font-style: normal;
     font-weight: 400;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/ibm-plex-mono-400-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -353,7 +330,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'IBM Plex Mono';
     font-style: normal;
     font-weight: 500;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/ibm-plex-mono-500-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -361,7 +338,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'IBM Plex Mono';
     font-style: normal;
     font-weight: 600;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/ibm-plex-mono-600-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -369,7 +346,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'Newsreader';
     font-style: italic;
     font-weight: 400;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/newsreader-400-italic.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -377,7 +354,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'Newsreader';
     font-style: normal;
     font-weight: 400;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/newsreader-400-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -385,7 +362,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'Newsreader';
     font-style: normal;
     font-weight: 500;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/newsreader-500-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -393,7 +370,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'Newsreader';
     font-style: normal;
     font-weight: 600;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/newsreader-600-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
@@ -401,7 +378,7 @@ const ogLocale = lang === 'sw' ? 'sw_TZ' : 'en_US';
     font-family: 'Pinyon Script';
     font-style: normal;
     font-weight: 400;
-    font-display: optional;
+    font-display: block;
     src: url(/fonts/pinyon-script-400-normal.woff2) format('woff2');
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }

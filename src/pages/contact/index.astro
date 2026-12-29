@@ -134,7 +134,19 @@ const contactSchema = {
                 </div>
                 <div>
                   <dt>Research Group</dt>
-                  <dd><a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">SAAIL Lab ({PROFILE.labEmail}) &#8599;</a></dd>
+                  <dd>
+                    <a href={`mailto:${PROFILE.labEmail}`} class="inline-link">{PROFILE.labEmail}</a>
+                    <span aria-hidden="true"> &middot; </span>
+                    <a href={PROFILE.labUrl} target="_blank" rel="noopener noreferrer" class="inline-link">SAAIL Lab &#8599;</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Placements &amp; Careers</dt>
+                  <dd>
+                    <a href={`mailto:${PROFILE.placementEmail}`} class="inline-link">{PROFILE.placementEmail}</a>
+                    <span aria-hidden="true"> &middot; </span>
+                    <a href="/work-with-me/#placements" class="inline-link">2027 Hiring Windows &rarr;</a>
+                  </dd>
                 </div>
                 <div>
                   <dt>Campus Office</dt>
