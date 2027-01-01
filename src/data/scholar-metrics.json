@@ -2,9 +2,9 @@
   "scholarId": "jYVzIZUAAAAJ",
   "orcid": "0000-0002-7969-437X",
   "openalexId": "A5013656785",
-  "updatedAt": "2026-12-28",
-  "citations": 1317,
-  "citationsSince2021": 1246,
+  "updatedAt": "2027-01-01",
+  "citations": 1319,
+  "citationsSince2021": 1248,
   "citationsSinceYear": 2021,
   "hIndex": 15,
   "i10Index": 17,
@@ -27,5 +27,5 @@
     "2026": 276
   },
   "citationsPerYearExact": true,
-  "source": "Google Scholar Live Profile"
+  "source": "SAAIL Lab Peer Sync"
 }
